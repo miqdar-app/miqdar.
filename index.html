@@ -381,7 +381,7 @@ h1{color:#3F5A2B}
 .kz-mo{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.kz-mo button{padding:7px 14px;font-size:13px}
 .kz-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.kz-acts button{flex:1;min-width:140px}
 .kz-pl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.kz-pl>div{background:#F7F4EA;border:1px solid var(--bd);border-radius:14px;padding:10px;text-align:center}.kz-pl b{display:block;font-size:18px;color:var(--g2)}.kz-pl span{font-size:11.5px;color:var(--mu)}
-#cf-fu input[type=date]{min-height:46px;width:100%;direction:ltr}
+#cf-fu .fud{grid-column:1/-1;font-size:inherit;font-weight:inherit;color:inherit}.dsel{display:grid;grid-template-columns:.8fr 1.4fr 1fr;gap:8px;margin-top:6px}.dsel select{width:100%;min-width:0}#cf-fu input[type=date]{min-height:46px;width:100%;direction:ltr}
 </style>
 </head>
 <body>
@@ -1439,6 +1439,11 @@ const PALS=[['خامل',1.2],['خفيف',1.375],['متوسط',1.55],['نشيط',
 let cmode='list',cid=null;
 const cases=()=>S.cases||(S.cases=[]);
 const cget=id=>cases().find(c=>c.id===id);
+const DMON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function dateSel(id,v){const [y,m,d]=v.split('-').map(Number),Y=new Date().getFullYear(),dm=new Date(y,m,0).getDate(),op=(a,b,sel,lab)=>{let h='';for(let i=a;i<=b;i++)h+=`<option value="${i}"${i===sel?' selected':''}>${lab?lab(i):i}</option>`;return h};
+ return `<div class="dsel" data-dsel="${id}"><select id="${id}-d" aria-label="اليوم">${op(1,dm,d)}</select><select id="${id}-m" aria-label="الشهر">${op(1,12,m,i=>DMON[i-1])}</select><select id="${id}-y" aria-label="السنة">${op(Math.min(y,Y-1),Math.max(y,Y+1),y)}</select><input type="hidden" id="${id}" value="${v}"></div>`}
+function dateSync(id){const y=+$('#'+id+'-y').value,m=+$('#'+id+'-m').value,ds=$('#'+id+'-d'),dm=new Date(y,m,0).getDate();let d=Math.max(1,Math.min(+ds.value||1,dm));if(ds.options.length!==dm){ds.innerHTML=Array.from({length:dm},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}ds.value=d;try{csEnh(ds)}catch(e){}const z=n=>String(n).padStart(2,'0');$('#'+id).value=y+'-'+z(m)+'-'+z(d)}
+document.addEventListener('change',e=>{const t=e.target,w=t.closest&&t.closest('.dsel');if(w)dateSync(w.dataset.dsel)});
 const cToday=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
 const cDate=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(v||'');return m?m[3]+'/'+m[2]+'/'+m[1]:''};
 const cLast=c=>c.fu.length?c.fu[c.fu.length-1]:null;
@@ -1523,7 +1528,7 @@ function cDetail(c){const w=cWt(c),g=cGoal(c),pc=cPct(c,w),L=c.fu,last=cLast(c),
  <div class="kz-ph" style="margin-top:8px">«تحديث خطة الحصص» يستبدل ملفك الشخصي وجدول حصصك الحالي بما يناسب بيانات هذه الحالة (وتُحفظ الخطة في ملفها).</div>${c.plan?`<div class="kz-ph" style="margin-top:4px">الخطة المحفوظة: ${cDate(c.plan.at)} • ${c.plan.k} سعرة</div>`:''}</div>
  <div class="card"><h2>سجل المتابعة</h2>${tl.join('')}</div>
  <div class="card" id="cf-fu"><h2>تسجيل ${nxt<=c.months?'متابعة الشهر '+nxt:'زيارة إضافية'}</h2><div class="g2">
- <label class="f">تاريخ المتابعة<input id="fu-d" type="date" lang="en" dir="ltr" value="${cToday()}"></label>
+ <div class="f fud">تاريخ المتابعة${dateSel('fu-d',cToday())}</div>
  <label class="f">الوزن الجديد (كجم)<input id="fu-w" type="number" inputmode="decimal" placeholder="${w}"></label>
  <label class="f">محيط الخصر (سم) — اختياري<input id="fu-c" type="number" inputmode="decimal"></label></div>
  <label class="f">ملاحظات (الالتزام بالحصص، التعديلات المقترحة)<textarea id="fu-n" rows="3" maxlength="500" style="width:100%"></textarea></label>
