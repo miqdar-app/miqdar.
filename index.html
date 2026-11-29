@@ -818,20 +818,26 @@ function waNorm(ph){let d=String(ph||'').replace(/[^0-9]/g,'');if(d.startsWith('
 function waLink(msg,phone){return 'https://wa.me/'+waNorm(phone)+'?text='+encodeURIComponent(msg)}
 const markD=(id,f)=>admAct(()=>rpc('admin_mark_delivered',{p_admin:ADM_PASS,p_id:id,p_flag:f}));
 /* ---- نافذة الاشتراك للطالبة ---- */
-let subKind='',subProof='',subDraft={n:'',c:'',r:''},subMsg='';
+let subKind='',subPlan='',subProof='',subDraft={n:'',c:'',r:''},subMsg='';
 function subSave(){const g=id=>{const e=$('#'+id);return e?e.value:''};if($('#s-n')){subDraft={n:g('s-n'),c:g('s-c'),r:g('s-r')}}}
 function subRender(){const d=$('#sdlg');if(!d)return;subSave();d.innerHTML=subHTML(false)}
 const priceB=v=>{const p=pSplit(v);return esc(p.y)+(p.d?`<small style="display:block;font-weight:600;color:var(--mu);font-size:12px;text-align:left">${esc(p.d)}</small>`:'')};
 const pSplit=v=>{const a=String(v||'').split('|');return{y:(a[0]||'').trim(),d:(a[1]||'').trim()}};
-function subPrice(pi){return subKind==='specialist'?(pi.price_spec||pi.price||''):(pi.price_student||pi.price||'')}
+/* الأسعار: الشهري في price_student / price_spec، والأسبوعي في price بصيغة «طالبات~أخصائيات»، وكل سعر بصيغة «دولار|ريال» */
+const planPrices=(pi,k)=>{const raw=String(pi.price||''),w=raw.includes('~')?raw.split('~'):[],leg=raw&&!raw.includes('~')?raw:'';return{w:((k==='specialist'?w[1]:w[0])||'').trim(),m:((k==='specialist'?pi.price_spec:pi.price_student)||leg||'').trim()}};
+const planList=(pi,k)=>{const p=planPrices(pi,k),l=[];if(p.w)l.push(['w','أسبوعي',p.w]);if(p.m)l.push(['m','شهري',p.m]);return l.length?l:[['m','شهري','']]};
+function subPrice(pi){const p=planPrices(pi,subKind);return subPlan==='w'?p.w:p.m}
 function subHTML(done){const pi=payInfo||{},num=jNum(),pr=subPrice(pi),st=subKind==='student';
  if(done)return `<h2>تم إرسال طلبك ✅</h2><div class="qres"><small>سنراجع الحوالة ثم يصلك كود الاشتراك على رقم التواصل الذي كتبتِه. بعد وصوله ارجعي لصفحة الدخول واكتبيه.</small></div><div class="acts"><button data-act="sclose">تم</button><button class="s" data-act="swa">واتساب الأدمن</button></div>`;
  if(!subKind)return `<div class="sdl"><h2>الاشتراك في مِقدار</h2><div class="sdh"><small>اختاري نوع الاشتراك</small></div>
- <button type="button" class="opt" data-act="sk" data-v="student"><span>اشتراك الطالبات</span><b>${priceB(pi.price_student||pi.price)}</b></button>
- <button type="button" class="opt" data-act="sk" data-v="specialist"><span>اشتراك الأخصائيات</span><b>${priceB(pi.price_spec||pi.price)}</b></button>
+ <button type="button" class="opt" data-act="sk" data-v="student"><span>اشتراك الطالبات</span></button>
+ <button type="button" class="opt" data-act="sk" data-v="specialist"><span>اشتراك الأخصائيات</span></button>
  <div class="acts" style="margin-top:14px"><button class="s" data-act="sclose">إغلاق</button></div>
  <button type="button" class="lnk full" data-act="swa" style="margin-top:6px;text-align:center">للمساعدة: التواصل مع الأدمن عبر واتساب</button></div>`;
- return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطالبات':'اشتراك الأخصائيات'}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div>
+ if(!subPlan)return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطالبات':'اشتراك الأخصائيات'}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div><div class="sdh"><small>اختاري المدة</small></div>
+ ${planList(pi,subKind).map(x=>`<button type="button" class="opt" data-act="sp" data-v="${x[0]}"><span>${x[1]}</span><b>${priceB(x[2])}</b></button>`).join('')}
+ <div class="acts" style="margin-top:14px"><button class="s" data-act="sclose">إغلاق</button></div></div>`;
+ return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطالبات':'اشتراك الأخصائيات'}${planList(pi,subKind).length>1?' — '+(subPlan==='w'?'أسبوعي':'شهري'):''}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div>
  <div class="tbx jbx">${num?`<div class="jb-t">حوّلي ${(()=>{const p=pSplit(pr);return p.y?'<b>'+esc(p.y)+'</b> '+(p.d?'<span style="color:var(--mu)">(ما يعادل '+esc(p.d)+')</span> ':''):''})()}عبر «جيب» إلى الحساب التالي</div><div class="jb-c"><div class="jb-top"><span class="jb-l">حساب جيب</span><span class="jb-chip"></span></div><div class="jb-row"><div class="jb-n" id="jn">${/^\d{5,}$/.test(num)?num.replace(/\B(?=(\d{3})+$)/g,' '):esc(num)}</div><button type="button" class="jb-cp" data-act="jcopy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>نسخ الرقم</button></div></div>`:`<div class="warn">لم يُضف رقم حساب جيب بعد. تواصلي مع الأدمن لمعرفة رقم التحويل.</div>`}<div class="ok2" id="jmsg"></div></div>
  <label class="f">الاسم<input id="s-n" autocomplete="name" value="${esc(subDraft.n)}"></label>
  <label class="f">رقم التواصل (واتساب)<input id="s-c" inputmode="tel" autocomplete="tel" style="direction:ltr;text-align:left" placeholder="مثال: 967777123456" value="${esc(subDraft.c)}"></label>
@@ -852,7 +858,7 @@ async function subSend(b){if(!subKind)return;const e=$('#s-e'),n=$('#s-n').value
  if(subKind==='student'&&!subProof){e.textContent=SERR.proof;return}
  if(r.replace(/\s/g,'').length<4){e.textContent=SERR.ref;return}
  b.disabled=true;b.textContent='جارٍ الإرسال…';
- try{const q=await rpc('submit_request',{p_name:n,p_contact:c,p_ref:r,p_kind:subKind,p_proof:subKind==='student'?subProof:''});if(q&&q.ok){subProof='';subDraft={n:'',c:'',r:''};$('#sdlg').innerHTML=subHTML(true)}else{e.textContent=SERR[q&&q.err]||'تعذّر إرسال الطلب.'}}
+ try{const q=await rpc('submit_request',{p_name:n,p_contact:c,p_ref:'['+(subPlan==='w'?'أسبوعي':'شهري')+'] '+r.slice(0,60),p_kind:subKind,p_proof:subKind==='student'?subProof:''});if(q&&q.ok){subProof='';subDraft={n:'',c:'',r:''};$('#sdlg').innerHTML=subHTML(true)}else{e.textContent=SERR[q&&q.err]||'تعذّر إرسال الطلب.'}}
  catch(x){e.textContent=NETM}finally{b.disabled=false;b.textContent='إرسال الطلب'}}
 /* ---- لوحة المشرف ---- */
 const fshort=t=>t?new Date(t).toLocaleDateString('ar',{month:'short',day:'numeric'}):'';
@@ -860,9 +866,9 @@ function pSubs(){
  if(reqErr==='sql')return `\u0001req\u0002<div class="card"><h2>الاشتراك والأكواد</h2><div class="warn">${isOwner()?'لم يُشغَّل ملف قاعدة البيانات الجديد بعد (miqdar-supabase-v54.sql). شغّليه مرة واحدة في Supabase ثم أعيدي الدخول لتظهر طلبات الاشتراك والمشرفون المساعدون.':'قاعدة البيانات تحتاج تحديثاً من المشرف العام.'}</div></div>`;
  const pi=payInfo||{},byId=id=>A.users.find(u=>u.id===id);
  const nw=reqs.filter(q=>q.status==='new'),rest=reqs.filter(q=>q.status!=='new');
- const reqRow=q=>{const u=q.sub_id?byId(q.sub_id):null;
-  const st=q.status==='new'?'<span class="bd nw">جديد</span>':q.status==='approved'?'<span class="bd">تمت الموافقة</span>':'<span class="bd" style="background:var(--rd2);color:#B04A43">مرفوض</span>',kd=`<span class="bd">${q.kind==='specialist'?'أخصائية':'طالبة'}</span>`;
-  return `<div class="fi" style="align-items:flex-start"><div><b>${esc(q.name)}</b>${st}${kd}<small>📞 <span dir="ltr">${esc(q.contact)}</span>${q.ref?' • مرجع الحوالة: <span dir="ltr">'+esc(q.ref)+'</span>':''}</small><small>${fshort(q.created_at)}</small>${q.processed_by&&q.status!=='new'?`<small>✅ بواسطة: <b>${esc(q.processed_by)}</b></small>`:''}${u?`<small>الكود: <span class="codev">${esc(u.pass)}</span> ${u.dlv?'<span class="bd dl">سُلِّم ✓</span>':'<span class="bd nw">لم يُسلَّم</span>'}</small>`:''}</div>
+ const reqRow=q=>{const u=q.sub_id?byId(q.sub_id):null,pm=/^\[(أسبوعي|شهري)\]\s*/.exec(q.ref||''),rf=pm?(q.ref||'').slice(pm[0].length):(q.ref||'');
+  const st=q.status==='new'?'<span class="bd nw">جديد</span>':q.status==='approved'?'<span class="bd">تمت الموافقة</span>':'<span class="bd" style="background:var(--rd2);color:#B04A43">مرفوض</span>',kd=`<span class="bd">${q.kind==='specialist'?'أخصائية':'طالبة'}</span>`+(pm?`<span class="bd" style="background:#F6E7BF;color:#8A6A1F">${pm[1]}</span>`:'');
+  return `<div class="fi" style="align-items:flex-start"><div><b>${esc(q.name)}</b>${st}${kd}<small>📞 <span dir="ltr">${esc(q.contact)}</span>${rf?' • مرجع الحوالة: <span dir="ltr">'+esc(rf)+'</span>':''}</small><small>${fshort(q.created_at)}</small>${q.processed_by&&q.status!=='new'?`<small>✅ بواسطة: <b>${esc(q.processed_by)}</b></small>`:''}${u?`<small>الكود: <span class="codev">${esc(u.pass)}</span> ${u.dlv?'<span class="bd dl">سُلِّم ✓</span>':'<span class="bd nw">لم يُسلَّم</span>'}</small>`:''}</div>
   <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">${q.status==='new'&&can('activate')?`<button data-act="rq-ok" data-id="${q.id}">موافقة وتوليد الكود</button><button class="r" data-act="rq-no" data-id="${q.id}">رفض</button>`:''}
   ${u&&canAny('activate','codes')?`<button class="s xs2" data-act="ccode" data-id="${u.id}">نسخ الكود</button><button class="s xs2" data-act="cwa" data-id="${u.id}" data-ph="${esc(q.contact)}">واتساب</button>`:''}
   ${q.has_proof&&can('activate')?`<button class="s xs2" data-act="rq-pf" data-id="${q.id}">🖼️ الإثبات</button>`:''}
@@ -882,8 +888,12 @@ function pSubs(){
   <label class="f">رقم حساب جيب<input id="st-n" inputmode="numeric" style="direction:ltr;text-align:left" value="${esc(pi.jeeb_number||DEF_JEEB)}"></label>
   <label class="f">رقم واتساب الأدمن (للتواصل مع الطالبات)<input id="st-w" inputmode="numeric" style="direction:ltr;text-align:left" value="${esc(pi.admin_wa||DEF_WA)}" placeholder="مثال: 967779500107"></label>
   <label class="f">اسم صاحب الحساب (اختياري)<input id="st-nm" value="${esc(pi.jeeb_name||'')}"></label>
-  <div class="g2"><label class="f">الطالبات — السعر بالدولار<input id="st-ps" value="${esc(pSplit(pi.price_student||pi.price).y)}" placeholder="مثال: 6 دولار"></label><label class="f">الطالبات — ما يعادله بالريال اليمني<input id="st-psd" value="${esc(pSplit(pi.price_student||pi.price).d)}" placeholder="مثال: 3000 ريال يمني"></label></div>
-  <div class="g2"><label class="f">الأخصائيات — السعر بالدولار<input id="st-pa" value="${esc(pSplit(pi.price_spec).y)}" placeholder="مثال: 12 دولار"></label><label class="f">الأخصائيات — ما يعادله بالريال اليمني<input id="st-pad" value="${esc(pSplit(pi.price_spec).d)}" placeholder="مثال: 6000 ريال يمني"></label></div>
+  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الطالبات</div>
+  <div class="g2"><label class="f">أسبوعي — بالدولار<input id="st-psw" value="${esc(pSplit(planPrices(pi,'student').w).y)}" placeholder="مثال: 2 دولار"></label><label class="f">أسبوعي — ما يعادله بالريال<input id="st-pswd" value="${esc(pSplit(planPrices(pi,'student').w).d)}" placeholder="مثال: 1000 ريال"></label></div>
+  <div class="g2"><label class="f">شهري — بالدولار<input id="st-ps" value="${esc(pSplit(planPrices(pi,'student').m).y)}" placeholder="مثال: 6 دولار"></label><label class="f">شهري — ما يعادله بالريال<input id="st-psd" value="${esc(pSplit(planPrices(pi,'student').m).d)}" placeholder="مثال: 3000 ريال"></label></div>
+  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الأخصائيات</div>
+  <div class="g2"><label class="f">أسبوعي — بالدولار<input id="st-paw" value="${esc(pSplit(planPrices(pi,'specialist').w).y)}" placeholder="مثال: 2 دولار"></label><label class="f">أسبوعي — ما يعادله بالريال<input id="st-pawd" value="${esc(pSplit(planPrices(pi,'specialist').w).d)}" placeholder="مثال: 1000 ريال"></label></div>
+  <div class="g2"><label class="f">شهري — بالدولار<input id="st-pa" value="${esc(pSplit(planPrices(pi,'specialist').m).y)}" placeholder="مثال: 6 دولار"></label><label class="f">شهري — ما يعادله بالريال<input id="st-pad" value="${esc(pSplit(planPrices(pi,'specialist').m).d)}" placeholder="مثال: 3000 ريال"></label></div>
   <label class="f">رابط التطبيق للطالبات (يظهر في رسالة الكود)<input id="st-u" style="direction:ltr;text-align:left" value="${esc(pi.app_url||'')}"></label>
   <button class="full" data-act="stsave">حفظ الإعدادات</button><div class="err" id="st-e"></div></div>`:''}${isOwner()?'\u0001team\u0002'+pSAdm():''}`}
 
@@ -980,13 +990,15 @@ function subAct(b){const a=b.dataset.act,id=b.dataset.id,u=id?A.users.find(x=>x.
  if(a==='jcopy'){jcopy();return true}
  if(a==='jopen'){jopen();return true}
  if(a==='sreq'){subSend(b);return true}
- if(a==='sk'){subKind=b.dataset.v==='specialist'?'specialist':'student';subMsg='';subRender();return true}
- if(a==='skb'){subSave();subKind='';subMsg='';subRender();return true}
+ if(a==='sk'){subKind=b.dataset.v==='specialist'?'specialist':'student';subMsg='';{const L=planList(payInfo||{},subKind);subPlan=L.length===1?L[0][0]:''}subRender();return true}
+ if(a==='sp'){subPlan=b.dataset.v==='w'?'w':'m';subMsg='';subRender();return true}
+ if(a==='skb'){subSave();subKind='';subPlan='';subMsg='';subRender();return true}
  if(a==='sprf'){const f=$('#s-p');if(f)f.click();return true}
  if(a==='sprd'){subProof='';subMsg='';subRender();return true}
  if(a==='rq-pf'){const w=b;w.disabled=true;rpc('admin_request_proof',{p_admin:ADM_PASS,p_id:id}).then(r=>{if(r&&r.ok&&r.proof){const o=document.createElement('div');o.className='pvo';o.innerHTML='<div class="pvb"><img alt="الإثبات"><button class="s">إغلاق</button></div>';o.querySelector('img').src=r.proof;o.onclick=ev=>{if(ev.target===o||ev.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}else toast('تعذّر عرض الإثبات',2200,1)}).catch(()=>toast('تعذّر عرض الإثبات',2200,1)).finally(()=>{w.disabled=false});return true}
  if(a==='rq-ok'){const q=reqs.find(z=>z.id===id)||{},w=window.open('about:blank','_blank');
-  admAct(async()=>{const r=await rpc('admin_approve_request',{p_admin:ADM_PASS,p_id:id,p_months:2});
+  admAct(async()=>{const pm=/^\[(أسبوعي|شهري)\]/.exec(q.ref||''),wk=!!pm&&pm[1]==='أسبوعي';let r=await rpc('admin_approve_request',{p_admin:ADM_PASS,p_id:id,p_months:pm?1:2});
+   if(r&&r.ok&&r.sub&&wk){try{const r2=await rpc('admin_save_sub',{p_admin:ADM_PASS,p_id:r.sub.id,p_name:null,p_phone:null,p_code:null,p_active:null,p_months:-7});if(r2&&r2.ok&&r2.sub)r={ok:true,sub:r2.sub}}catch(e){}}
    if(r&&r.ok&&r.sub){toast('تمت الموافقة ✓ — جارٍ فتح واتساب بالرسالة الجاهزة');const url=waLink(codeMsg(r.sub.code,q.name||r.sub.name,r.sub.trial_days||0,r.sub.months),q.contact||r.sub.phone);
     try{await rpc('admin_mark_delivered',{p_admin:ADM_PASS,p_id:r.sub.id,p_flag:true})}catch(e){}
     if(w){try{w.location.href=url}catch(e){window.open(url,'_blank')}}else{toast('تمت الموافقة ✓ — اضغطي زر «واتساب» بجانب الطلب لإرسال الكود')}}
@@ -1016,8 +1028,8 @@ function subAct(b){const a=b.dataset.act,id=b.dataset.id,u=id?A.users.find(x=>x.
  if(a==='pmsave'){pmRead();let un=null;if(pmF.until){const q=pmF.until.split('-').map(Number);un=new Date(q[0],q[1]-1,q[2]+1,0,0,0).toISOString()}let fr=null;if(pmF.from){const q=pmF.from.split('-').map(Number);fr=new Date(q[0],q[1]-1,q[2],0,0,0).toISOString()}
   b.disabled=true;(async()=>{try{const r=await rpc('admin_promo_save',{p_admin:ADM_PASS,p_id:pmF.id,p_code:pmF.code,p_label:pmF.label,p_days:pmF.days,p_max:pmF.max||0,p_until:un,p_active:pmF.active,p_from:fr});
    if(r&&r.ok){pmF=null;pmErr='';toast('تم حفظ العرض ✓');await admRefresh();rr()}else{pmErr=ERRM[(r||{}).err]||'تعذّر الحفظ. تأكدي من تشغيل ملف SQL الجديد.';const e=$('#pm-e');if(e)e.textContent=pmErr;b.disabled=false}}catch(x){pmErr='تعذّر الاتصال بالسحابة.';const e=$('#pm-e');if(e)e.textContent=pmErr;b.disabled=false}})();return true}
- if(a==='stsave'){const m={jeeb_number:'#st-n',admin_wa:'#st-w',jeeb_name:'#st-nm',price_student:'#st-ps',price_spec:'#st-pa',app_url:'#st-u'},e=$('#st-e');b.disabled=true;
-  (async()=>{try{for(const [k,sel] of Object.entries(m)){const v0=$(sel).value.replace(/\|/g,' ').trim(),dd=k==='price_student'?$('#st-psd'):k==='price_spec'?$('#st-pad'):null,v1=dd?dd.value.replace(/\|/g,' ').trim():'';const r=await rpc('admin_set_setting',{p_admin:ADM_PASS,p_key:k,p_value:v1?v0+'|'+v1:v0});if(!r||!r.ok)throw new Error('x')}await loadPay();toast('تم حفظ الإعدادات ✓')}catch(x){e.style.color='var(--rd)';e.textContent='تعذّر الحفظ. تأكدي من تشغيل ملف SQL الجديد.'}finally{b.disabled=false}})();return true}
+ if(a==='stsave'){const m={jeeb_number:'#st-n',admin_wa:'#st-w',jeeb_name:'#st-nm',price_student:'#st-ps',price_spec:'#st-pa',price:'#st-psw',app_url:'#st-u'},e=$('#st-e');b.disabled=true;
+  (async()=>{try{for(const [k,sel] of Object.entries(m)){const cl=x=>($(x)?$(x).value:'').replace(/[|~]/g,' ').trim(),jn=(x,y)=>{const a=cl(x),d=cl(y);return a||d?(d?a+'|'+d:a):''};if(k==='price'){const sw=jn('#st-psw','#st-pswd'),pw=jn('#st-paw','#st-pawd');const r0=await rpc('admin_set_setting',{p_admin:ADM_PASS,p_key:'price',p_value:(sw||pw)?sw+'~'+pw:''});if(!r0||!r0.ok)throw new Error('x');continue}const v0=$(sel).value.replace(/\|/g,' ').trim(),dd=k==='price_student'?$('#st-psd'):k==='price_spec'?$('#st-pad'):null,v1=dd?dd.value.replace(/\|/g,' ').trim():'';const r=await rpc('admin_set_setting',{p_admin:ADM_PASS,p_key:k,p_value:v1?v0+'|'+v1:v0});if(!r||!r.ok)throw new Error('x')}await loadPay();toast('تم حفظ الإعدادات ✓')}catch(x){e.style.color='var(--rd)';e.textContent='تعذّر الحفظ. تأكدي من تشغيل ملف SQL الجديد.'}finally{b.disabled=false}})();return true}
  return false}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='bk-n'){const v=Math.round(+e.target.value);if(v>=1&&v<=100)bkN=v}});
 /* كود التفعيل المختصر: بيانات مصفوفية قصيرة + ضغط LZW خفيف؛ والأكواد الطويلة القديمة ما زالت تُقرأ كما هي */
