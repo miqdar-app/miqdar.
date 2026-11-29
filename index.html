@@ -387,6 +387,21 @@ h1{color:#3F5A2B}
 .sdt{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.sdt h2{margin:0}
 .tbx{background:#F6F2E4;border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:14px}.tbx b{color:#8E6B25}.tbx small{display:block;color:var(--mu);margin-top:2px}
 .trw{display:flex;align-items:center;justify-content:space-between;margin-top:6px}.trw .jn{font-size:22px;font-weight:800;letter-spacing:1px;color:var(--g2);direction:ltr}.jcp{width:auto;padding:5px 16px;font-size:13px;border-radius:8px}
+.tbx.jbx{background:none;border:0;padding:0}.jb-t{font-size:14px;line-height:1.7;margin-bottom:10px;color:var(--tx)}.jb-t b{color:#8E6B25;font-size:17px;font-weight:800}
+.jb-c{position:relative;overflow:hidden;padding:14px 16px 14px;border-radius:18px;border:1.5px solid transparent;color:#fff;
+background:linear-gradient(145deg,#68884C 0%,#58773F 45%,#44602F 100%) padding-box,linear-gradient(135deg,#F6E5A8,#B88A32 35%,#F6E5A8 55%,#A97B28) border-box;
+box-shadow:0 16px 28px -14px rgba(68,96,47,.85),0 2px 0 rgba(255,255,255,.5) inset}
+.jb-c:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 9px),radial-gradient(90% 120% at 100% 0%,rgba(255,236,170,.22),transparent 60%);pointer-events:none}
+.jb-c:after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:jbs 5s ease-in-out infinite;pointer-events:none}
+@keyframes jbs{0%,55%{left:-80px}100%{left:115%}}@media(prefers-reduced-motion:reduce){.jb-c:after{animation:none;display:none}}
+.jb-top{display:flex;justify-content:space-between;align-items:center;position:relative}
+.jb-l{font-size:12px;font-weight:700;letter-spacing:.4px;color:#F0DDA3}
+.jb-chip{width:30px;height:22px;border-radius:5px;background:linear-gradient(135deg,#F7E7AE,#C79A3E 60%,#E5C77C);box-shadow:inset 0 0 0 1px rgba(60,40,0,.25);position:relative}
+.jb-chip:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid rgba(60,40,0,.3)}.jb-chip:before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid rgba(60,40,0,.3)}
+.jb-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;position:relative}
+.jb-n{direction:ltr;font-size:27px;font-weight:800;letter-spacing:2.5px;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;background:linear-gradient(180deg,#FFF4CC 0%,#EBCB7A 55%,#CFA444 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.jb-cp{flex:none;display:flex;align-items:center;gap:6px;width:auto;margin:0;padding:9px 14px;font-size:13px;border-radius:10px;background:linear-gradient(180deg,#F8E9B4,#D9B65E);color:#2A4A2C;border:1px solid #F4E2A0;box-shadow:0 6px 12px -6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.6);font-weight:800}
+.jb-cp svg{width:15px;height:15px;stroke:#2A4A2C;fill:none;stroke-width:2}
 .pfb2{width:100%;padding:10px;font-size:14px;border-radius:10px;margin-bottom:2px}
 .pfv{display:flex;align-items:center;gap:12px;border:1px solid var(--bd);background:#fff;border-radius:10px;padding:8px}.pfv img{width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--bd)}.pfv b{display:block;color:var(--g2);font-size:14px}
 .lnk{background:none;border:0;box-shadow:none;color:#8E6B25;font-size:13px;font-weight:700;padding:4px 0;font-family:inherit;cursor:pointer;width:auto;text-decoration:underline}.lnk.full{width:100%}
@@ -817,11 +832,11 @@ function subHTML(done){const pi=payInfo||{},num=jNum(),pr=subPrice(pi),st=subKin
  <div class="acts" style="margin-top:14px"><button class="s" data-act="sclose">إغلاق</button></div>
  <button type="button" class="lnk full" data-act="swa" style="margin-top:6px;text-align:center">للمساعدة: التواصل مع الأدمن عبر واتساب</button></div>`;
  return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطالبات':'اشتراك الأخصائيات'}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div>
- <div class="tbx">${num?`<div>حوّلي ${(()=>{const p=pSplit(pr);return p.y?'<b>'+esc(p.y)+'</b> '+(p.d?'<span style="color:var(--mu)">(ما يعادل '+esc(p.d)+')</span> ':''):''})()}إلى حساب «جيب»</div><div class="trw"><span class="jn" id="jn">${esc(num)}</span><button type="button" class="jcp" data-act="jcopy">نسخ</button></div>${pi.jeeb_name?`<small>باسم: ${esc(pi.jeeb_name)}</small>`:''}`:`<div class="warn">لم يُضف رقم حساب جيب بعد. تواصلي مع الأدمن لمعرفة رقم التحويل.</div>`}<div class="ok2" id="jmsg"></div></div>
+ <div class="tbx jbx">${num?`<div class="jb-t">حوّلي ${(()=>{const p=pSplit(pr);return p.y?'<b>'+esc(p.y)+'</b> '+(p.d?'<span style="color:var(--mu)">(ما يعادل '+esc(p.d)+')</span> ':''):''})()}عبر «جيب» إلى الحساب التالي</div><div class="jb-c"><div class="jb-top"><span class="jb-l">حساب جيب</span><span class="jb-chip"></span></div><div class="jb-row"><div class="jb-n" id="jn">${/^\d{5,}$/.test(num)?num.replace(/\B(?=(\d{3})+$)/g,' '):esc(num)}</div><button type="button" class="jb-cp" data-act="jcopy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>نسخ الرقم</button></div></div>`:`<div class="warn">لم يُضف رقم حساب جيب بعد. تواصلي مع الأدمن لمعرفة رقم التحويل.</div>`}<div class="ok2" id="jmsg"></div></div>
  <label class="f">الاسم<input id="s-n" autocomplete="name" value="${esc(subDraft.n)}"></label>
  <label class="f">رقم التواصل (واتساب)<input id="s-c" inputmode="tel" autocomplete="tel" style="direction:ltr;text-align:left" placeholder="مثال: 967777123456" value="${esc(subDraft.c)}"></label>
  ${st?`<div class="f">بطاقة الجامعة أو أي إثبات</div>${subProof?`<div class="pfv"><img src="${subProof}" alt="الإثبات"><div><b>تم إرفاق الصورة</b><button type="button" class="lnk" data-act="sprd">تغيير</button></div></div>`:`<button type="button" class="s pfb2" data-act="sprf">إرفاق صورة</button>`}<input type="file" id="s-p" accept="image/*" hidden>${subMsg?`<div class="err" style="margin-top:6px">${esc(subMsg)}</div>`:''}`:''}
- <label class="f" style="margin-top:10px">رقم الحوالة (اختياري)<input id="s-r" style="direction:ltr;text-align:left" value="${esc(subDraft.r)}"></label>
+ <label class="f" style="margin-top:10px">رقم الحوالة (بعد التحويل)<input id="s-r" inputmode="numeric" placeholder="اكتبي رقم الحوالة" style="direction:ltr;text-align:left" value="${esc(subDraft.r)}"></label>
  <div class="err" id="s-e"></div><div class="acts"><button data-act="sreq">إرسال الطلب</button><button class="s" data-act="sclose">إغلاق</button></div></div>`}
 function subProofRead(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const m=1100,k=Math.min(1,m/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*k)),h=Math.max(1,Math.round(im.height*k)),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let q=.72,u=c.toDataURL('image/jpeg',q);while(u.length>380000&&q>.35){q-=.1;u=c.toDataURL('image/jpeg',q)}u.indexOf('data:image/jpeg')===0&&u.length<600000?res(u):rej(new Error('big'))};im.src=fr.result};fr.readAsDataURL(file)})}
 document.addEventListener('change',async e=>{const t=e.target;if(!t||t.id!=='s-p'||!t.files||!t.files[0])return;const f=t.files[0];
@@ -831,10 +846,11 @@ async function jcopy(){const n=jNum();if(!n)return false;const ok=await copyTxt(
 async function jopen(){const lk=((payInfo&&payInfo.jeeb_link)||'').trim(),m=$('#jmsg');await jcopy();
  if(lk){m.textContent='جارٍ فتح جيب… إن لم يفتح تلقائياً افتحي التطبيق يدوياً والصقي الرقم (تم نسخه).';try{location.href=lk}catch(e){}setTimeout(()=>{if(!document.hidden&&m)m.textContent='لم يفتح التطبيق تلقائياً. افتحي تطبيق «جيب» يدوياً ثم الصقي الرقم المنسوخ في خانة التحويل.'},2200)}
  else m.textContent='تم نسخ الرقم ✓ افتحي تطبيق «جيب» من جوالك ثم الصقي الرقم في خانة التحويل.'}
-const SERR={name:'اكتبي اسمك (حرفان على الأقل).',contact:'اكتبي رقم تواصل صحيح (6 أرقام على الأقل).',too_many:'أرسلتِ عدة طلبات اليوم. انتظري موافقة الأدمن.',busy:'الخادم مشغول الآن، أعيدي المحاولة بعد قليل.',proof:'أرفقي صورة الإثبات (بطاقة الجامعة أو أي إثبات).',proof_bad:'تعذّر قبول الصورة، جرّبي صورة أخرى.',kind:'تعذّر تحديد نوع الاشتراك.'};
+const SERR={ref:'اكتبي رقم الحوالة بعد التحويل. لا يُفعَّل الكود إلا بعد التأكد من الحوالة.',name:'اكتبي اسمك (حرفان على الأقل).',contact:'اكتبي رقم تواصل صحيح (6 أرقام على الأقل).',too_many:'أرسلتِ عدة طلبات اليوم. انتظري موافقة الأدمن.',busy:'الخادم مشغول الآن، أعيدي المحاولة بعد قليل.',proof:'أرفقي صورة الإثبات (بطاقة الجامعة أو أي إثبات).',proof_bad:'تعذّر قبول الصورة، جرّبي صورة أخرى.',kind:'تعذّر تحديد نوع الاشتراك.'};
 async function subSend(b){if(!subKind)return;const e=$('#s-e'),n=$('#s-n').value.trim(),c=$('#s-c').value.trim(),r=$('#s-r').value.trim();e.style.color='var(--rd)';
  if(n.length<2){e.textContent=SERR.name;return}if(c.replace(/[^0-9]/g,'').length<6){e.textContent=SERR.contact;return}
  if(subKind==='student'&&!subProof){e.textContent=SERR.proof;return}
+ if(r.replace(/\s/g,'').length<4){e.textContent=SERR.ref;return}
  b.disabled=true;b.textContent='جارٍ الإرسال…';
  try{const q=await rpc('submit_request',{p_name:n,p_contact:c,p_ref:r,p_kind:subKind,p_proof:subKind==='student'?subProof:''});if(q&&q.ok){subProof='';subDraft={n:'',c:'',r:''};$('#sdlg').innerHTML=subHTML(true)}else{e.textContent=SERR[q&&q.err]||'تعذّر إرسال الطلب.'}}
  catch(x){e.textContent=NETM}finally{b.disabled=false;b.textContent='إرسال الطلب'}}
