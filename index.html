@@ -83,7 +83,7 @@ dialog::backdrop{background:rgba(60,45,30,.45)}
 .acts{display:flex;gap:8px;margin-top:8px}.acts button{flex:1}
 .mls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.mls label{background:var(--m1);border-radius:10px;padding:6px 10px;font-size:13px;color:var(--g2);font-weight:600;display:flex;gap:6px;align-items:center}
 .mls input{accent-color:var(--g2);margin:0}
-.opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.opts.opg{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin-bottom:4px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.opts.opg::-webkit-scrollbar{display:none}.opts.opg button{flex:none;white-space:nowrap;padding:7px 14px;font-size:13px;font-weight:700;border-radius:999px;box-shadow:none}.opgh{font-size:11.5px;color:var(--mu);margin:0 0 10px}.opts button{background:var(--m2);color:var(--g2);border:1px solid var(--bd);padding:8px 12px;font-size:14px}.opts button.on{background:var(--g2);color:#fff;border-color:var(--g2)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.opts.opg{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;margin-bottom:6px;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}.opts.opg::-webkit-scrollbar{display:none}.opts.opg.ov{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}.opts.opg button{flex:none;scroll-snap-align:center;white-space:nowrap;padding:8px 16px;font-size:13px;font-weight:700;border-radius:999px;box-shadow:none;letter-spacing:.1px}.opts.opg button.on{box-shadow:0 4px 10px -4px rgba(68,96,47,.55)}.opgh{display:none;font-size:11.5px;color:var(--mu);margin:0 0 10px}.opgh.on{display:block}.opts button{background:var(--m2);color:var(--g2);border:1px solid var(--bd);padding:8px 12px;font-size:14px}.opts button.on{background:var(--g2);color:#fff;border-color:var(--g2)}
 .qres{background:var(--m1);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin:4px 0 12px;color:var(--g2)}.qres small{display:block;color:var(--mu);font-size:13px}
 #wm{position:sticky;top:env(safe-area-inset-top,0px);z-index:22;height:32px;line-height:32px;text-align:center;background:var(--m1);border-bottom:1px solid var(--bd);color:var(--g2);font-size:13px;font-weight:700;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 textarea{min-height:76px;margin:6px 0;resize:vertical}
@@ -121,6 +121,7 @@ h1{color:#6B4F33}
 .codev{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:17px;letter-spacing:2px;direction:ltr;display:inline-block;color:var(--g2)}
 .bd.dl{background:#E8EDF7;color:#44587F}.bd.nw{background:#FCEFD6;color:#9A6A1E}
 button.xs2{padding:6px 10px;font-size:12px}
+.toast{white-space:pre-line}.hb.sx b{font-style:normal;font-family:inherit;animation:none;font-size:13px}.hb.sx{margin:8px 0 0}.svr{display:flex;justify-content:space-between;gap:10px;background:#FBF6EA;border:1px solid rgba(176,150,100,.38);border-radius:14px;padding:10px 12px;margin:0 0 8px}.svr b{display:block;font-size:14.5px;color:#43382E}.svr small{display:block;color:#6b6250;font-size:12px;line-height:1.6}.svr .svk{white-space:nowrap;font-weight:800;color:#3f5a2a;font-size:13px}.svt{background:#EEF1E1;border-radius:14px;padding:10px 12px;font-size:13px;color:#2f4a1d;font-weight:700;line-height:1.7}.sve{text-align:center;color:#6b6250;padding:22px 8px;font-size:14px}.cs-ls.sv{overflow:auto;padding:4px 14px 14px}
 .toast.terr{background:#9B2C2C}.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#3a3a2c;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;z-index:300;max-width:88vw;text-align:center}
 dialog#sdlg{max-height:92vh;overflow:auto}
 .sgrp{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;align-items:center}
@@ -1042,7 +1043,7 @@ function cCode(g,t){if(g==='oth')return 'ك. أخرى';if(g==='meat'&&t==='vl')r
 const cX=f=>isC(f)?f.mac.x.filter(a=>a&&(a[0]==='oth'||GR[a[0]])&&+a[2]>0):[];
 function cAdj(f){const a=(f&&f.mac&&f.mac.adj)||{};return{c:+a.c||0,p:+a.p||0,f:+a.f||0}}
 function cIv(f){let k=0,c=0,p=0,x=0;cX(f).forEach(([g,t,n])=>{const v=cV(g,t);k+=v.k*n;c+=v.c*n;p+=v.p*n;x+=v.f*n});const a=cAdj(f);c=Math.max(0,c+a.c);p=Math.max(0,p+a.p);x=Math.max(0,x+a.f);k+=mk4(a.c,a.p,a.f);return{k:+Math.max(0,k).toFixed(1),c:+c.toFixed(1),p:+p.toFixed(1),f:+x.toFixed(1)}}
-const pIn=(f,g)=>isC(f)?cX(f).reduce((s,[a,,n])=>(a===g||(a==='oth'&&g===f.g))?s+(+n):s,0):(f&&f.g===g?1:0);
+const pIn=(f,g)=>isC(f)?(f.g===g&&GR[g]&&GR[g].nv?1:cX(f).reduce((s,[a,,n])=>(a===g||(a==='oth'&&g===f.g))?s+(+n):s,0)):(f&&f.g===g?1:0);
 const cLabel=(f,q)=>{const l=cX(f).map(([g,t,n])=>nf(n*(q||1))+' '+cCode(g,t)).join(' + '),a=cAdj(f),e=[];if(a.c)e.push((a.c>0?'+':'')+fm(a.c)+' كارب');if(a.p)e.push((a.p>0?'+':'')+fm(a.p)+' بروتين');if(a.f)e.push((a.f>0?'+':'')+fm(a.f)+' دهون');return l+(e.length?(l?' • ':'')+'تعديل: '+e.join(' ، ')+' غم':'')};
 
 let op={},eid=null,lastTog=null,anim=true;
@@ -1091,12 +1092,12 @@ function totals(){
  const add=(g,t,n,v0)=>{if(!(n>0))return;const v=v0||gv(g,t),x=per[g];x.n+=n;['k','c','p','f'].forEach(z=>{x[z]+=v[z]*n;T[z]+=v[z]*n})};
  const e=ex();
  // رفع عدد حصص المجموعة تلقائياً ليطابق مجموع حصص أصنافها إن تجاوزته
- {let ch=false;Object.keys(GR).forEach(g=>{let sm=0;Object.entries(e.items).forEach(([id,n])=>{const f=byId(id);if(f&&n>0)sm+=n*pIn(f,g)});sm=+sm.toFixed(2);const q=qg(g);if(sm>q.n){q.n=sm;ch=true}});if(ch)save()}
+ {let ch=false;Object.keys(GR).forEach(g=>{let sm=0,so=0;Object.entries(e.items).forEach(([id,n])=>{const f=byId(id);if(f&&n>0){sm+=n*pIn(f,g);so+=n*(isC(f)?cX(f).reduce((z,[a,,m])=>(a===g||(a==='oth'&&g===f.g))?z+(+m):z,0):(f.g===g?1:0))}});sm=+sm.toFixed(2);so=+so.toFixed(2);const q=qg(g);if(sm>q.n){q.n=sm;if(GR[g].nv)q.au=1;ch=true}else if(GR[g].nv&&q.n>sm&&(q.au||(q.au===undefined&&+(+q.n).toFixed(2)===so))){q.n=sm;q.au=1;ch=true}});if(ch)save()}
  Object.keys(GR).forEach(g=>{const q=e.q[g]||{t:GR[g].ty?Object.keys(GR[g].ty)[0]:'',n:0},x=per[g];x.N=+q.n||0;x.t=q.t;x.sum=0});
  Object.entries(e.items).forEach(([id,n])=>{const f=byId(id);if(f&&n>0){
   if(isC(f)){const xs=cX(f),P=per[f.g],v=iv(f);
    ['k','c','p','f'].forEach(z=>{P[z]+=v[z]*n;T[z]+=v[z]*n});
-   xs.forEach(([g,t,q])=>{const m=q*n,g2=g==='oth'?f.g:g;per[g2].sum+=m;per[g2].cx+=m;if(g2!==f.g)per[g2].items.push(f.name+' ('+nf(m)+' حصة من تركيب — سعراتها محسوبة في «'+GR[f.g].n+'»)')});
+   const nvG=!!(GR[f.g]&&GR[f.g].nv);if(nvG){P.sum+=n;P.cx+=n}xs.forEach(([g,t,q])=>{if(g==='oth'&&nvG)return;const m=q*n,g2=g==='oth'?f.g:g;per[g2].sum+=m;per[g2].cx+=m;if(g2!==f.g)per[g2].items.push(f.name+' ('+nf(m)+' حصة من تركيب — سعراتها محسوبة في «'+GR[f.g].n+'»)')});
    P.items.push(f.name+' ('+n+')')}
   else{add(f.g,f.t,n,iv(f));per[f.g].sum+=n;per[f.g].items.push((VEGS[id]||isVv(f))&&f.g==='veg'?vegFull(id,n,iv(f),f):f.g==='free'?f.name+' ('+fd(f.d)+' • '+nf(n)+' حصة) — '+R(iv(f).k*n)+' سعرة':f.name+' ('+n+')')}}});
  Object.keys(GR).forEach(g=>{const x=per[g],rest=x.N-x.sum;if(rest>0)add(g,x.t,rest,gvA(g,x.t,rest));x.over=Math.max(0,x.sum-x.N);x.n=Math.max(x.N,x.sum)});
@@ -1164,6 +1165,12 @@ function csListMerged_unused(g,q,G){const raw=csRaw(g,q,G),cl={},out=[];
  return out}
 function csSel(g,l){return l.find(f=>f.id===pk[g])||l[0]||null}
 const csLab=f=>f&&f._m?`<span class="n">${esc(f.name)}</span><span class="m">${R(f._v.k)} سعرة • ${fm(f._v.c)} كارب • ${fm(f._v.p)} بروتين • ${fm(f._v.f)} دهون<i class="hide"> ${esc(f._names.join(' '))}</i></span>`:f?`<span class="n">${esc(fd(f.name))}</span><span class="m">${esc(fd(f.d))}${vegSt(f)?' • '+esc(vegSt(f)):''}${f.rng&&f.rng.k?' • '+fm(f.rng.k[0])+'–'+fm(f.rng.k[1])+' سعرة':''}</span>`:'<span class="n">لا توجد أصناف لهذا النوع</span>';
+function selOpen(g){csClose();const its=Object.entries(ex().items).map(([id,n])=>[byId(id),n]).filter(([f,n])=>f&&f.g===g&&n>0);let T={k:0,c:0,p:0,f:0};
+ const rows=its.map(([f,n])=>{const v=iv(f);T.k+=v.k*n;T.c+=v.c*n;T.p+=v.p*n;T.f+=v.f*n;return `<div class="svr"><div><b>${esc(fd(f.name))}</b><small>${nf(n)} حصة · ${esc(tot(f.d,n))}<br>كارب ${fm(v.c*n)} • بروتين ${fm(v.p*n)} • دهون ${fm(v.f*n)} غم</small></div><span class="svk">${R(v.k*n)} سعرة</span></div>`}).join('');
+ const ov=document.createElement('div');ov.className='cs-ov';ov.id='csov';
+ ov.innerHTML=`<div class="cs-sh"><div class="cs-hd"><b>الأكلات المختارة — ${esc(GR[g].n)}</b><button type="button" class="cs-x">إغلاق</button></div><div class="cs-ls sv">${its.length?rows+`<div class="svt">المجموع: ${R(T.k)} سعرة · كارب ${fm(T.c)} • بروتين ${fm(T.p)} • دهون ${fm(T.f)} غم</div>`:'<div class="sve">لم تختاري أي أكلة من هذه المجموعة بعد</div>'}</div></div>`;
+ ov.addEventListener('click',e=>{if(e.target===ov||e.target.classList.contains('cs-x'))csClose()});
+ document.body.appendChild(ov);requestAnimationFrame(()=>ov.classList.add('in'))}
 function csPick(g,q,G){const l=csList(g,q,G),c=csSel(g,l);
  return `<select id="sel-${g}" class="hide" tabindex="-1" aria-hidden="true">${l.length?l.map(f=>`<option value="${f.id}"${c&&c.id===f.id?' selected':''}>${esc(f.name)}</option>`).join(''):'<option value="" disabled selected></option>'}</select><button type="button" class="cs-b cs-w" id="csb-${g}" data-act="cso" data-g="${g}"${l.length?'':' disabled'} aria-haspopup="listbox">${csLab(c)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`}
 function csPanel(g,q,G){const l=csList(g,q,G),c=csSel(g,l);if(!l.length)return'';
@@ -1200,12 +1207,13 @@ function gcard(g,x){
  if(op[g]){
   h+=`<div class="gb${lastTog===g?' opn':''}">`;
   if(g==='free')h+=hintBox('free',`<b>الأطعمة الحرة:</b> أقل من 20 سعرة أو ≤ 5 غم كارب للحصة — يُفضّل ألا تتجاوز 3 حصص يومياً موزعة خلال اليوم للأطعمة ذات الحصة المحددة، وغير محددة للخالية من الطاقة.<br>قيمها صفرية افتراضياً (0 سعرة • 0 كارب • 0 بروتين • 0 دهون) ولا تُخصم من حصص المجموعات الأخرى. لإدخال قيمة فعلية لصنف معيّن في حالة خاصة استخدمي «إضافة صنف جديد» ثم اختاري الإدخال اليدوي.`);
-  if(G.ty)h+=`<div class="f" style="margin-top:10px">نوع الحصص غير المخصصة لأصناف</div><div class="opts${Object.keys(G.ty).length>4?' opg':''}">${Object.entries(G.ty).map(([k,a])=>`<button class="${q.t===k?'on':''}" data-act="gty" data-g="${g}" data-t="${k}">${a[0]}</button>`).join('')}</div>${Object.keys(G.ty).length>4?'<div class="opgh">اسحبي لرؤية بقية الأنواع ←</div>':''}`;
+  if(G.ty)h+=`<div class="f" style="margin-top:10px">نوع الحصص غير المخصصة لأصناف</div><div class="opts opg">${Object.entries(G.ty).map(([k,a])=>`<button class="${q.t===k?'on':''}" data-act="gty" data-g="${g}" data-t="${k}">${a[0]}</button>`).join('')}</div><div class="opgh">اسحبي لرؤية بقية الأنواع ←</div>`;
   {const gi=gInfo(g,q.t);if(gi.r){const tt=gT(gi.key,gi.r),v=gvT(gi,tt);h+=`<div class="vr"><div class="vrl"><span>نطاق تقديري للحصة</span><b>${esc(gRtxt(gi))}</b></div><input type="range" class="vrs" min="0" max="100" step="1" value="${Math.round(tt*100)}" data-key="${esc(gi.key)}" aria-label="ضبط القيمة داخل النطاق"><div class="vrv" id="gv-${esc(gi.key)}">${vChips(v)}</div>${hintBox('rg-'+gi.key,`للحصص العامة غير المخصصة لأصناف فقط — الافتراضي: ${gi.r.def==='min'?'الحد الأدنى':'المنتصف'}`)}${gpUi(g,gi,x)}</div>`}}
   h+=(GR[g].nv?'<div class="std">القيم تُحسب حسب كل صنف يُضاف</div>':`<div class="std">الحصة الواحدة: ${std(q.t)}</div>`)+`<div class="it"><div><b>عدد حصص المجموعة</b><small>تحددينه أنتِ، والأصناف أدناه تُحسب ضمنه</small></div><div class="q"><button data-act="qm" data-g="${g}">−</button><b class="qn">${q.n}</b><button data-act="qp" data-g="${g}">+</button></div></div>`;
   Object.entries(ex().items).forEach(([id,n])=>{const f=byId(id);if(!f||(f.g!==g&&!(isC(f)&&pIn(f,g)>0)))return;if(f.g!==g){const pn=pIn(f,g)*n;h+=`<div class="it"><div><b>${esc(fd(f.name))}</b> <span class="bd">من تركيب حصص</span><small>${nf(pn)} حصة من هذه المجموعة ضمن تركيب الصنف، تُخصم من رصيدها وسعراتها محسوبة في «${esc(GR[f.g].n)}» (للتعديل: من هناك)</small></div></div>`;return}const v=iv(f);
    h+=`<div class="it"><div><b>${esc(fd(f.name))}</b>${isC(f)?' <span class="bd">تركيب حصص</span>':f.mac?' <span class="bd">ماكروز معدّلة</span>':''}<small>الحصة الواحدة = ${esc(fd(f.d))}${f.t?' · '+tn(g,f.t):''}${isC(f)?'<br>التركيب: '+esc(cLabel(f,n))+(n!==1?' (لـ '+nf(n)+' حصة)':''):''}<br><b class="tq">المقدار الكلي: ${esc(tot(f.d,n))}</b> — ${R(v.k*n)} سعرة${f.mac?'<br>كارب '+fm(v.c*n)+' • بروتين '+fm(v.p*n)+' • دهون '+fm(v.f*n)+' غم':''}</small></div><div class="q"><button data-act="im" data-id="${id}">−</button><b class="qn">${n}</b><button data-act="ip" data-id="${id}">+</button><button class="del" data-act="irm" data-id="${id}" aria-label="حذف">×</button></div></div>${f.rng?`<div class="vr"><div class="vrl">${esc(rgTxt(f,n))}</div><input type="range" class="vrs" min="0" max="100" step="1" value="${Math.round(rgT(f)*100)}" data-id="${id}" aria-label="ضبط القيمة داخل النطاق"><div class="vrv" id="rv-${id}">القيمة المحددة: <b>${R(v.k)}</b> سعرة للحصة — <b>${R(v.k*n)}</b> سعرة لـ ${nf(n)} حصة</div></div>`:''}`});
   h+=x.over>0?`<div class="warn">الأصناف المختارة (${+x.sum.toFixed(2)} حصة) تتجاوز حصص المجموعة المحددة (${x.N}). لم يتغيّر العدد المحدد، والزيادة محسوبة في السعرات؛ زيدي حصص المجموعة أو قلّلي الأصناف.</div>`:`<div class="std">موزّع على أصناف: ${+x.sum.toFixed(2)} من ${x.N} — غير مخصص: ${+(x.N-x.sum).toFixed(2)}${x.N-x.sum>0&&G.ty?' (يُحسب بنوع '+tn(g,q.t)+')':''}${g==='veg'&&x.N>0?'<br><b class="tq">المقدار الكلي للمجموعة: '+vegSz({d:q.t==='vr'?'1 كوب':'½ كوب'},x.N)+'</b>':''}</div>`;
+  {const sc=Object.entries(ex().items).filter(([id,n])=>{const f=byId(id);return f&&f.g===g&&n>0}).length;h+=`<div class="hnt"><button type="button" class="hb sx" data-act="selv" data-g="${g}" aria-label="الأكلات المختارة"><b>${sc}</b><span>الأكلات المختارة</span><i>◂</i></button></div>`}
   h+=`<div class="pick">${csPick(g,q,G)}<select id="sn-${g}">${[.5,1,1.5,2,3].map(n=>`<option${n===1?' selected':''}>${n}</option>`).join('')}</select><button data-act="iadd" data-g="${g}">إضافة</button>${macPanel(g,q,G)}${csPanel(g,q,G)}</div>`;
   h+='</div>';
  }
@@ -1570,7 +1578,19 @@ function render(){
  if(page==='me'&&editing)qzRes();
  if(page==='me'&&!editing&&S.profile)mUpd('');
  lastTog=null;
+ chkFull();
 }
+let fullSnap=null,fullS=null;
+/* إشعار عند اكتمال حصص مجموعة (أو تجاوزها) بعد إضافة أصناف — لا يمنع الإضافة */
+function chkFull(){try{if(!S||!S.profile)return;if(S!==fullS){fullSnap=null;fullS=S}
+ const per=totals().per,cur={},msg=[];
+ Object.keys(GR).forEach(g=>{const x=per[g];if(!x)return;const sum=+(+x.sum).toFixed(2),N=+(+x.N).toFixed(2),p=fullSnap&&fullSnap[g];let cap=N;
+  if(p){cap=sum>p.N+.001?(p.cap||p.N):N;
+   if(sum>p.sum+.001&&p.cap>0){
+    if(p.sum<p.cap-.01&&Math.abs(sum-p.cap)<.01)msg.push('✅ اكتملت حصص '+GR[g].n+' ('+nf(sum)+' من '+nf(p.cap)+') — لا تزيدي عليها');
+    else if(sum>p.cap+.01)msg.push('⚠️ تجاوزتِ حصص '+GR[g].n+': '+nf(sum)+' من '+nf(p.cap))}}
+  cur[g]={sum,N,cap}});
+ fullSnap=cur;if(msg.length)toast(msg.join('\n'),4200)}catch(e){}}
 function arm(b,fn){if(b.dataset.a){fn();return}b.dataset.a=1;const o=b.textContent;b.textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{if(b.isConnected){delete b.dataset.a;b.textContent=o}},3000)}
 document.addEventListener('input',e=>{
  if(e.target.id==='fq'){fq=e.target.value;fList()}
@@ -1637,7 +1657,7 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='mauto'){S.mv={};save();rr()}
  else if(a==='tog'){op[b.dataset.g]=!op[b.dataset.g];lastTog=op[b.dataset.g]?b.dataset.g:null;rr()}
  else if(a==='gty'){qg(b.dataset.g).t=b.dataset.t;save();rr()}
- else if(a==='qp'||a==='qm'){const q=qg(b.dataset.g);q.n=Math.max(0,+(q.n+(a==='qp'?.5:-.5)).toFixed(2));save();rr()}
+ else if(a==='qp'||a==='qm'){const q=qg(b.dataset.g);q.au=0;q.n=Math.max(0,+(q.n+(a==='qp'?.5:-.5)).toFixed(2));save();rr()}
  else if(a==='ip'||a==='im'){const e=ex(),id=b.dataset.id,v=Math.max(0,+((e.items[id]||0)+(a==='ip'?.5:-.5)).toFixed(2));if(v)e.items[id]=v;else delete e.items[id];save();rr()}
  else if(a==='irm'){delete ex().items[b.dataset.id];save();rr()}
  else if(a==='autod'){const t=targets(S.profile);if(!(t.k>0))return;const run=()=>{autoApply(t);rr()},has=Object.keys(GR).some(g=>qg(g).n>0)||Object.values(ex().items).some(n=>n>0);if(has)arm(b,run);else run()}
@@ -1647,6 +1667,7 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='gpt'){const k=b.dataset.key;gpOpen[k]=!gpOpen[k];rr()}
  else if(a==='gmv'){const ks=Object.keys(GR),i=ks.indexOf(b.dataset.g),j=i+(+b.dataset.d);if(i>=0&&j>=0&&j<ks.length){const t=ks[i];ks[i]=ks[j];ks[j]=t;A.cfg.order=ks;saveA();rebuildGR();rr()}}
  else if(a==='msel'){mSel=+b.dataset.i||0;rr()}
+ else if(a==='selv'){selOpen(b.dataset.g)}
  else if(a==='hint'){const k=b.dataset.k;hintOpen[k]=!hintOpen[k];rr()}
  else if(a==='comp'){compOpen=!compOpen;rr()}
  else if(a==='iadd'){const g=b.dataset.g,s=$('#sel-'+g);if(s&&s.value){let sid=s.value;if(g==='veg'){const f0=byId(sid);if(f0&&f0.d===VEGD)sid=mkVeg(f0)}const n=+$('#sn-'+g).value||1,r=macAdd(g,sid,n);if(r===null)return;if(r===false){if(String(sid).indexOf('gen|')===0){const q0=qg(g);q0.n=+(q0.n+n).toFixed(2);save()}else addItem(sid,n)}save();rr()}}
@@ -1795,7 +1816,7 @@ function csOpen(sel){
 function csClose(){const o=$('#csov');if(o)o.remove()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#csov')){e.stopPropagation();e.preventDefault();csClose()}},true);
 new MutationObserver(()=>csAll()).observe(document.body,{childList:true,subtree:true});
-function opgFix(){document.querySelectorAll('.opg').forEach(c=>{if(c._fx)return;c._fx=1;const b=c.querySelector('button.on');if(!b)return;const r=b.getBoundingClientRect(),cr=c.getBoundingClientRect();c.scrollLeft+=(r.left+r.width/2)-(cr.left+cr.width/2)})}
+function opgFix(){document.querySelectorAll('.opg').forEach(c=>{if(c._fx)return;c._fx=1;const ov=c.scrollWidth>c.clientWidth+2;c.classList.toggle('ov',ov);const h=c.nextElementSibling;if(h&&h.classList.contains('opgh'))h.classList.toggle('on',ov);const b=c.querySelector('button.on');if(!b)return;const r=b.getBoundingClientRect(),cr=c.getBoundingClientRect();c.scrollLeft+=(r.left+r.width/2)-(cr.left+cr.width/2)})}
 new MutationObserver(()=>opgFix()).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')csEnh(e.target)},true);
 csAll();
