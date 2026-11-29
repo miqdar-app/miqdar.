@@ -317,7 +317,7 @@ h1{color:#3F5A2B}
 .atabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 12px;margin:0 -2px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.atabs::-webkit-scrollbar{display:none}
 .atabs button{flex:0 0 auto;white-space:nowrap;background:var(--w);color:var(--g2);border:1px solid var(--bd);border-radius:999px;padding:9px 14px;font-size:14px;box-shadow:none}
 .atabs button.on{background:linear-gradient(180deg,#58773F,#44602F);color:#fff;border-color:transparent}
-.pmform{display:block;margin:8px 0 12px;padding:14px;border:1px solid var(--bd);border-radius:18px;background:var(--m2)}.pmform>b{display:block;margin-bottom:6px;font-size:17px}.pmform .f{display:block;margin-top:10px}.pmform .f input,.pmform .f select{width:100%;box-sizing:border-box}.pmform .sgrp{margin:10px 0 0}.pmform input[type=date]{font:inherit;font-size:16px;padding:12px 14px;min-height:50px;border:1px solid var(--bd);border-radius:14px;background:#FBF6EA;color:var(--tx);direction:ltr;text-align:right}
+.pmform{display:block;margin:8px 0 12px;padding:14px;border:1px solid var(--bd);border-radius:18px;background:var(--m2)}.pmform>b{display:block;margin-bottom:6px;font-size:17px}.pmform .f{display:block;margin-top:10px}.pmform .f input,.pmform .f select{width:100%;box-sizing:border-box}.pmform div.f{font-size:13px;font-weight:700;color:var(--mu)}.pmform .sgrp{margin:10px 0 0}.pmform input[type=date]{font:inherit;font-size:16px;padding:12px 14px;min-height:50px;border:1px solid var(--bd);border-radius:14px;background:#FBF6EA;color:var(--tx);direction:ltr;text-align:right}
 .wabox{display:flex;gap:6px;align-items:center;padding:6px 0 10px}.wabox input{flex:1;min-width:0}.wabox button{flex:0 0 auto}
 
 .tyl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(176,150,100,.3);font-size:13px;line-height:1.6}
@@ -544,7 +544,7 @@ function who(){if(A.sess==='admin')return ADM_PASS?{admin:true,sub:stfSub(),name
 const gen=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[n%31]).join('');
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function toks(v){const a=[nz(v)];String(v||'').split(/[^A-Za-z0-9٠-٩۰-۹]+/).forEach(t=>{if(nz(t))a.push(nz(t))});return a}
-const ERRM={forbidden:'ليست لديك صلاحية لهذا الإجراء.',off:'هذا الحساب موقوف. تواصلي مع المشرف العام.',taken:'اسم المستخدم مستخدم من قبل.',reserved:'هذا الاسم محجوز، اختاري اسماً آخر.',bad_user:'اسم المستخدم: من 2 إلى 30 حرفاً بلا مسافات ولا نقطتين (:).',bad_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً فقط.',invalid:'الكود غير صالح.',not_found:'كود الاشتراك غير صحيح. تأكدي منه أو تواصلي مع الأدمن.',inactive:'هذا الاشتراك موقوف حالياً. تواصلي مع الأدمن لتفعيله.',expired:'انتهى اشتراكك. تواصلي مع الأدمن لتجديده.',device_locked:NDEV,promo_full:'اكتمل عدد المستفيدين من هذا العرض. تواصلي مع الأدمن.',promo_ended:'انتهى هذا العرض. تواصلي مع الأدمن.',short_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً.',code_taken:'هذا الكود مستخدم من قبل.',not_bound:'يجب تفعيل الكود على هذا الجهاز أولاً.',locked:'محاولات خاطئة كثيرة. حاولي بعد 10 دقائق.',bad:'كلمة سر المشرف غير صحيحة.'};
+const ERRM={forbidden:'ليست لديك صلاحية لهذا الإجراء.',off:'هذا الحساب موقوف. تواصلي مع المشرف العام.',taken:'اسم المستخدم مستخدم من قبل.',reserved:'هذا الاسم محجوز، اختاري اسماً آخر.',bad_user:'اسم المستخدم: من 2 إلى 30 حرفاً بلا مسافات ولا نقطتين (:).',bad_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً فقط.',invalid:'الكود غير صالح.',not_found:'كود الاشتراك غير صحيح. تأكدي منه أو تواصلي مع الأدمن.',inactive:'هذا الاشتراك موقوف حالياً. تواصلي مع الأدمن لتفعيله.',expired:'انتهى اشتراكك. تواصلي مع الأدمن لتجديده.',device_locked:NDEV,promo_full:'اكتمل عدد المستفيدين من هذا العرض. تواصلي مع الأدمن.',promo_ended:'انتهى هذا العرض. تواصلي مع الأدمن.',promo_not_started:'لم يبدأ هذا العرض بعد. تابعي الحساب لمعرفة موعد البدء.',bad_window:'آخر يوم لازم يكون بعد يوم البداية.',short_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً.',code_taken:'هذا الكود مستخدم من قبل.',not_bound:'يجب تفعيل الكود على هذا الجهاز أولاً.',locked:'محاولات خاطئة كثيرة. حاولي بعد 10 دقائق.',bad:'كلمة سر المشرف غير صحيحة.'};
 const NETM='تعذّر الاتصال بالإنترنت أو بالخادم. تأكدي من الاتصال ثم أعيدي المحاولة.';
 async function rpc(fn,args){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{}),signal:c.signal});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&(j.message||j.hint))||('HTTP '+r.status));return j}finally{clearTimeout(t)}}
 // ---- تحويل الأصناف/المجموعات بين السحابة والنموذج المحلي (طبقة فوق الأصناف الافتراضية) ----
@@ -866,12 +866,13 @@ function saAct(b){const a=b.dataset.act,id=b.dataset.id,x=id?saList.find(y=>y.id
  return false}
 let admTab='',waRow=null;
 
+function pmDateS(t){if(!t)return '';const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function pmDate(t){if(!t)return '';const d=new Date(t);d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function pmMsg(p){return 'مرحباً 🌿\nعرض خاص من تطبيق مِقدار | MIQDAR 🎁\n\n🔑 كود العرض: '+p.code+'\n⏳ مدة الاستخدام: '+p.days+(p.days===1?' يوم':p.days<=10?' أيام':' يوماً')+' مجاناً (تبدأ من لحظة أول دخول)'+(p.until_at?'\n📅 العرض متاح للدخول حتى: '+pmDate(p.until_at):'')+'\n\nطريقة التفعيل:\n1) افتحي الرابط: '+appUrl()+'\n2) اكتبي الكود في خانة «كود الاشتراك / كلمة المرور» ثم اضغطي «دخول».\n\n⚠️ الكود يعمل على جهاز واحد لكل شخص، والعرض لعدد محدود.'}
-function pmState(p){if(!p.active)return['موقوف','nw'];if(p.until_at&&Date.parse(p.until_at)<=Date.now())return['انتهى الوقت','nw'];if(p.max_uses&&p.used>=p.max_uses)return['اكتمل العدد','nw'];return['يعمل ✓','dl']}
-function pmRead(){if(!pmF||!$('#pm-c'))return;pmF.code=cl($('#pm-c').value).replace(/[^A-Za-z0-9]/g,'').toUpperCase();pmF.label=cl($('#pm-l').value);pmF.days=Math.max(1,Math.min(365,Math.round(+$('#pm-d').value)||pmF.days||7));const m=Math.round(+$('#pm-x').value);pmF.max=m>0?m:0;pmF.until=$('#pm-u').value||'';pmF.active=$('#pm-a').value==='1'}
+function pmMsg(p){return 'مرحباً 🌿\nعرض خاص من تطبيق مِقدار | MIQDAR 🎁\n\n🔑 كود العرض: '+p.code+'\n⏳ مدة الاستخدام: '+p.days+(p.days===1?' يوم':p.days<=10?' أيام':' يوماً')+' مجاناً (تبدأ من لحظة أول دخول)'+(p.starts_at?'\n📅 يبدأ العرض من: '+pmDateS(p.starts_at):'')+(p.until_at?'\n📅 العرض متاح حتى: '+pmDate(p.until_at):'')+'\n\nطريقة التفعيل:\n1) افتحي الرابط: '+appUrl()+'\n2) اكتبي الكود في خانة «كود الاشتراك / كلمة المرور» ثم اضغطي «دخول».\n\n⚠️ الكود يعمل على جهاز واحد لكل شخص، والعرض لعدد محدود.'}
+function pmState(p){if(!p.active)return['موقوف','nw'];if(p.starts_at&&Date.parse(p.starts_at)>Date.now())return['لم يبدأ بعد','nw'];if(p.until_at&&Date.parse(p.until_at)<=Date.now())return['انتهى الوقت','nw'];if(p.max_uses&&p.used>=p.max_uses)return['اكتمل العدد','nw'];return['يعمل ✓','dl']}
+function pmRead(){if(!pmF||!$('#pm-c'))return;pmF.code=cl($('#pm-c').value).replace(/[^A-Za-z0-9]/g,'').toUpperCase();pmF.label=cl($('#pm-l').value);pmF.days=Math.max(1,Math.min(365,Math.round(+$('#pm-d').value)||pmF.days||7));const m=Math.round(+$('#pm-x').value);pmF.max=m>0?m:0;pmF.until=$('#pm-u').value||'';pmF.from=($('#pm-f')||{}).value||'';pmF.active=$('#pm-a').value==='1'}
 function pmCard(){
- const row=p=>{const st=pmState(p);return `<div class="fi" style="padding:10px 0;align-items:flex-start"><div><span class="codev">${esc(p.code)}</span> <span class="bd ${st[1]}">${st[0]}</span>${p.label?`<div style="font-weight:700;margin-top:2px">${esc(p.label)}</div>`:''}<div class="mm"><span>المدة: <b>${p.days}</b> يوم</span><span>الدخول: <b>${p.used}</b>${p.max_uses?' / '+p.max_uses:' (بلا حد)'}</span><span>ما زال يعمل: <b>${p.live}</b></span>${p.until_at?`<span>آخر يوم: <b>${pmDate(p.until_at)}</b></span>`:''}</div></div>
+ const row=p=>{const st=pmState(p);return `<div class="fi" style="padding:10px 0;align-items:flex-start"><div><span class="codev">${esc(p.code)}</span> <span class="bd ${st[1]}">${st[0]}</span>${p.label?`<div style="font-weight:700;margin-top:2px">${esc(p.label)}</div>`:''}<div class="mm"><span>المدة: <b>${p.days}</b> يوم</span><span>الدخول: <b>${p.used}</b>${p.max_uses?' / '+p.max_uses:' (بلا حد)'}</span><span>ما زال يعمل: <b>${p.live}</b></span>${p.starts_at?`<span>يبدأ: <b>${pmDateS(p.starts_at)}</b></span>`:''}${p.until_at?`<span>آخر يوم: <b>${pmDate(p.until_at)}</b></span>`:''}</div></div>
   <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="xs2" data-act="pmcp" data-id="${p.id}">نسخ</button><button class="s xs2" data-act="pmwa" data-id="${p.id}">واتساب</button><button class="s xs2" data-act="pmed" data-id="${p.id}">تعديل</button><button class="s xs2" data-act="pmtg" data-id="${p.id}">${p.active?'إيقاف':'تشغيل'}</button><button class="r xs2" data-act="pmdel" data-id="${p.id}">حذف</button></div></div>`};
  const f=pmF?`<div class="pmform"><b>${pmF.id?'تعديل العرض':'عرض جديد'}</b>
   <label class="f">الكود (اتركيه فارغاً ليُولَّد تلقائياً)<input id="pm-c" style="direction:ltr;text-align:left;text-transform:uppercase" maxlength="24" value="${esc(pmF.code)}" placeholder="مثال: EID2026"></label>
@@ -879,11 +880,12 @@ function pmCard(){
   <div class="sgrp">${[2,7,14,30,60].map(n=>`<button type="button" class="chp${pmF.days===n?' on':''}" data-act="pmd" data-v="${n}">${n} يوم</button>`).join('')}</div>
   <label class="f">مدة الاستخدام المجانية لكل شخص (بالأيام)<input id="pm-d" type="number" inputmode="numeric" min="1" max="365" value="${pmF.days}"></label>
   <label class="f">أقصى عدد أشخاص (اتركيه فارغاً = بلا حد)<input id="pm-x" type="number" inputmode="numeric" min="1" value="${pmF.max||''}" placeholder="مثال: 50"></label>
-  <label class="f">آخر يوم يمكن الدخول فيه بالكود (اختياري)<input id="pm-u" type="date" style="direction:ltr" value="${esc(pmF.until)}"></label>
+  <div class="f">يفتح الكود من يوم (اختياري)${dateSelO('pm-f',pmF.from)}</div>
+  <div class="f">يقفل الكود بنهاية يوم (اختياري)${dateSelO('pm-u',pmF.until)}</div>
   <label class="f">الحالة<select id="pm-a"><option value="1"${pmF.active?' selected':''}>يعمل</option><option value="0"${pmF.active?'':' selected'}>موقوف</option></select></label>
   <div class="qres"><small id="pm-e" style="color:var(--rd)">${esc(pmErr)}</small></div>
   <div style="display:flex;gap:6px"><button class="full" data-act="pmsave">حفظ</button><button class="s full" data-act="pmcancel">إلغاء</button></div></div>`:'';
- return `<div class="card"><h2>🎁 كود عروض (يدخل به أكثر من شخص)</h2><div class="qres"><small>انشري كوداً واحداً فقط. كل شخص يدخل به على جهازه فتبدأ مدته المجانية من لحظة دخوله، ويتوقف الدخول الجديد تلقائياً عند اكتمال العدد أو انتهاء آخر يوم. من دخل قبل ذلك يكمل مدته. «إيقاف» يمنع الدخول الجديد فقط، أما «حذف» فيحذف الكود ويُنهي وصول كل من دخل به.</small></div>
+ return `<div class="card"><h2>🎁 كود عروض (يدخل به أكثر من شخص)</h2><div class="qres"><small>انشري كوداً واحداً فقط. كل شخص يدخل به على جهازه فتبدأ مدته المجانية من لحظة دخوله، ولا يعمل قبل يوم البداية ولا بعد نهاية آخر يوم. «إيقاف» أو انتهاء آخر يوم يقفل الكود على الجميع، حتى من دخل سابقاً (يخرجون خلال دقيقة ونصف تقريباً من فتحهم للموقع)، و«تشغيل» يعيد فتحه. عند اكتمال العدد يتوقف الدخول الجديد فقط. «حذف» يحذف الكود ويُنهي وصول كل من دخل به.</small></div>
   ${f}${pmF?'':`<button class="full" data-act="pmnew" style="margin:6px 0">+ إنشاء كود عروض</button>`}
   ${promos.length?promos.map(row).join(''):'<div style="color:var(--mu);text-align:center;padding:8px">لا توجد عروض بعد.</div>'}</div>`}
 function admTabs(){const nw=reqs.filter(q=>q.status==='new').length,t=[];
@@ -928,16 +930,16 @@ function subAct(b){const a=b.dataset.act,id=b.dataset.id,u=id?A.users.find(x=>x.
     if(!r||!r.ok){for(const d of ids){await rpc('admin_delete_sub',{p_admin:ADM_PASS,p_id:d})}r={ok:true}}
     toast('تم حذف الأكواد المتاحة ✓');return r})});return true}
  if(a==='bulk'){const n=Math.max(1,Math.min(100,Math.round(+($('#bk-n').value)||bkN)));bkN=n;admAct(async()=>{const r=await rpc('admin_bulk_create',{p_admin:ADM_PASS,p_count:n,p_months:(()=>{const v=parseInt(($('#bk-m')||{}).value,10);bkM=isNaN(v)?2:v;return bkM})()});if(r&&r.ok)toast('تم توليد '+r.made+' كوداً ✓');return r});return true}
- if(a==='pmnew'){pmF={id:null,code:'',label:'',days:7,max:50,until:'',active:true};pmErr='';rr();return true}
+ if(a==='pmnew'){pmF={id:null,code:'',label:'',days:7,max:50,until:'',from:'',active:true};pmErr='';rr();return true}
  if(a==='pmcancel'){pmF=null;pmErr='';rr();return true}
  if(a==='pmd'){pmRead();pmF.days=+b.dataset.v;rr();return true}
- if(a==='pmed'){const p=promos.find(z=>z.id===id);if(p){pmF={id:p.id,code:p.code,label:p.label||'',days:p.days,max:p.max_uses||0,until:pmDate(p.until_at),active:p.active};pmErr='';rr()}return true}
+ if(a==='pmed'){const p=promos.find(z=>z.id===id);if(p){pmF={id:p.id,code:p.code,label:p.label||'',days:p.days,max:p.max_uses||0,until:pmDate(p.until_at),from:pmDateS(p.starts_at),active:p.active};pmErr='';rr()}return true}
  if(a==='pmcp'){const p=promos.find(z=>z.id===id);if(p)copyTxt(p.code).then(ok=>toast(ok?'تم نسخ الكود ✓':'تعذّر النسخ'));return true}
  if(a==='pmwa'){const p=promos.find(z=>z.id===id);if(p)window.open(waLink(pmMsg(p),''),'_blank');return true}
- if(a==='pmtg'){const p=promos.find(z=>z.id===id);if(p)admAct(()=>rpc('admin_promo_save',{p_admin:ADM_PASS,p_id:p.id,p_code:p.code,p_label:p.label||'',p_days:p.days,p_max:p.max_uses||0,p_until:p.until_at||null,p_active:!p.active}));return true}
+ if(a==='pmtg'){const p=promos.find(z=>z.id===id);if(p)admAct(()=>rpc('admin_promo_save',{p_admin:ADM_PASS,p_id:p.id,p_code:p.code,p_label:p.label||'',p_days:p.days,p_max:p.max_uses||0,p_until:p.until_at||null,p_active:!p.active,p_from:p.starts_at||null}));return true}
  if(a==='pmdel'){arm(b,()=>admAct(()=>rpc('admin_promo_delete',{p_admin:ADM_PASS,p_id:id})));return true}
- if(a==='pmsave'){pmRead();let un=null;if(pmF.until){const q=pmF.until.split('-').map(Number);un=new Date(q[0],q[1]-1,q[2]+1,0,0,0).toISOString()}
-  b.disabled=true;(async()=>{try{const r=await rpc('admin_promo_save',{p_admin:ADM_PASS,p_id:pmF.id,p_code:pmF.code,p_label:pmF.label,p_days:pmF.days,p_max:pmF.max||0,p_until:un,p_active:pmF.active});
+ if(a==='pmsave'){pmRead();let un=null;if(pmF.until){const q=pmF.until.split('-').map(Number);un=new Date(q[0],q[1]-1,q[2]+1,0,0,0).toISOString()}let fr=null;if(pmF.from){const q=pmF.from.split('-').map(Number);fr=new Date(q[0],q[1]-1,q[2],0,0,0).toISOString()}
+  b.disabled=true;(async()=>{try{const r=await rpc('admin_promo_save',{p_admin:ADM_PASS,p_id:pmF.id,p_code:pmF.code,p_label:pmF.label,p_days:pmF.days,p_max:pmF.max||0,p_until:un,p_active:pmF.active,p_from:fr});
    if(r&&r.ok){pmF=null;pmErr='';toast('تم حفظ العرض ✓');await admRefresh();rr()}else{pmErr=ERRM[(r||{}).err]||'تعذّر الحفظ. تأكدي من تشغيل ملف SQL الجديد.';const e=$('#pm-e');if(e)e.textContent=pmErr;b.disabled=false}}catch(x){pmErr='تعذّر الاتصال بالسحابة.';const e=$('#pm-e');if(e)e.textContent=pmErr;b.disabled=false}})();return true}
  if(a==='stsave'){const m={jeeb_number:'#st-n',admin_wa:'#st-w',jeeb_name:'#st-nm',price:'#st-p',app_url:'#st-u'},e=$('#st-e');b.disabled=true;
   (async()=>{try{for(const [k,sel] of Object.entries(m)){const r=await rpc('admin_set_setting',{p_admin:ADM_PASS,p_key:k,p_value:$(sel).value});if(!r||!r.ok)throw new Error('x')}await loadPay();toast('تم حفظ الإعدادات ✓')}catch(x){e.style.color='var(--rd)';e.textContent='تعذّر الحفظ. تأكدي من تشغيل ملف SQL الجديد.'}finally{b.disabled=false}})();return true}
@@ -1395,13 +1397,12 @@ function ulogHtml(u,r,cs){const now=Date.now(),ex=u.exp&&u.exp<now,tr=u.td&&u.td
  if(u.seen)ev.push({t:typeof u.seen==='number'?u.seen:Date.parse(u.seen),a:'آخر ظهور'});
  const L=ev.filter(e=>e.t>0).sort((a,b)=>b.t-a.t);
  let cb;
- if(!cs||cs.ok===false)cb='<div class="warn">تعذّر جلب الحالات. تأكدي من تشغيل ملف v63.sql في Supabase.</div>';
- else if(!(cs.cases||[]).length)cb='<div class="qres"><small>لا توجد سجلات إضافية بعد — لم تُضِف هذه المشتركة أي حالة.</small></div>';
- else cb=cs.cases.map(o=>ucaseHtml(o)).join('');
+ if(!cs||cs.ok===false)cb='<div class="warn">تعذّر جلب عدد الحالات. تأكدي من تشغيل ملف v63.sql في Supabase.</div>';
+ else{const n=(cs.cases||[]).length;cb='<div class="qres"><small><b>عدد الحالات المستخدمة:</b> '+n+'</small></div>'}
  return '<h2>سجل '+esc(u.name||'المشتركة')+'</h2><div class="qres"><small><b>حالة الاشتراك:</b> '+stt+' • '+typ+(u.exp?' • '+(ex?'انتهى في ':'ينتهي في ')+fdate(u.exp):'')+'</small></div>'+
- '<h3 style="font-size:14px;margin:14px 0 6px;color:var(--g2)">الحالات'+(cs&&cs.cases?' ('+cs.cases.length+')':'')+'</h3>'+cb+
+ cb+
  (L.length?'<h3 style="font-size:14px;margin:14px 0 6px;color:var(--g2)">نشاط الحساب</h3>'+L.map(e=>'<div class="lg"><span>'+hDate(e.t)+'</span><b>'+e.a+'</b></div>').join(''):'')+
- '<div class="acts"><button class="s" data-act="meas" data-id="'+esc(u.id)+'">القياسات</button><button class="s" data-act="sclose">إغلاق</button></div>'}
+ '<div class="acts"><button class="s" data-act="sclose">إغلاق</button></div>'}
 function ucaseHtml(o){const f=(o.followups||[]).map(x=>({no:+x.no,t:x.at?Date.parse(x.at):0,w:x.w!=null?+x.w:0,wc:x.wc!=null?+x.wc:0,note:x.note||'',k:x.k||0})),
   c={sex:o.sex||'f',a:+o.age,h:+o.height,pal:+o.pal,w0:+o.w0,wt:+o.wt,months:+o.months,fu:f},last=f.filter(x=>x.w).pop(),w=last?last.w:c.w0;
  let pl=null;try{pl=cPlan(c,w,f.length)}catch(e){}
@@ -1443,7 +1444,12 @@ const DMON=['يناير','فبراير','مارس','أبريل','مايو','يو
 function dateSel(id,v){const [y,m,d]=v.split('-').map(Number),Y=new Date().getFullYear(),dm=new Date(y,m,0).getDate(),op=(a,b,sel,lab)=>{let h='';for(let i=a;i<=b;i++)h+=`<option value="${i}"${i===sel?' selected':''}>${lab?lab(i):i}</option>`;return h};
  return `<div class="dsel" data-dsel="${id}"><select id="${id}-d" aria-label="اليوم">${op(1,dm,d)}</select><select id="${id}-m" aria-label="الشهر">${op(1,12,m,i=>DMON[i-1])}</select><select id="${id}-y" aria-label="السنة">${op(Math.min(y,Y-1),Math.max(y,Y+1),y)}</select><input type="hidden" id="${id}" value="${v}"></div>`}
 function dateSync(id){const y=+$('#'+id+'-y').value,m=+$('#'+id+'-m').value,ds=$('#'+id+'-d'),dm=new Date(y,m,0).getDate();let d=Math.max(1,Math.min(+ds.value||1,dm));if(ds.options.length!==dm){ds.innerHTML=Array.from({length:dm},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}ds.value=d;try{csEnh(ds)}catch(e){}const z=n=>String(n).padStart(2,'0');$('#'+id).value=y+'-'+z(m)+'-'+z(d)}
-document.addEventListener('change',e=>{const t=e.target,w=t.closest&&t.closest('.dsel');if(w)dateSync(w.dataset.dsel)});
+document.addEventListener('change',e=>{const t=e.target,w=t.closest&&t.closest('.dsel[data-dsel]');if(w)dateSync(w.dataset.dsel)});
+function dateSelO(id,v){const q=(v||'').split('-').map(Number),y=q[0]||0,m=q[1]||0,d=q[2]||0,Y=new Date().getFullYear(),ye=[Y,Y+1,Y+2];if(y&&ye.indexOf(y)<0)ye.push(y);
+ const op=(arr,sel,lab)=>'<option value="">—</option>'+arr.map(i=>`<option value="${i}"${i===sel?' selected':''}>${lab?lab(i):i}</option>`).join('');
+ return `<div class="dsel" data-dselo="${id}"><select id="${id}-d" aria-label="اليوم">${op(Array.from({length:31},(_,i)=>i+1),d)}</select><select id="${id}-m" aria-label="الشهر">${op(Array.from({length:12},(_,i)=>i+1),m,i=>DMON[i-1])}</select><select id="${id}-y" aria-label="السنة">${op(ye,y)}</select><input type="hidden" id="${id}" value="${v||''}"></div>`}
+function dateSyncO(id){const y=+$('#'+id+'-y').value,m=+$('#'+id+'-m').value;let d=+$('#'+id+'-d').value;const h=$('#'+id);if(!y||!m||!d){h.value='';return}const dm=new Date(y,m,0).getDate();if(d>dm){d=dm;$('#'+id+'-d').value=String(d);try{csEnh($('#'+id+'-d'))}catch(e){}}const z=n=>String(n).padStart(2,'0');h.value=y+'-'+z(m)+'-'+z(d)}
+document.addEventListener('change',e=>{const w=e.target.closest&&e.target.closest('.dsel[data-dselo]');if(w)dateSyncO(w.dataset.dselo)});
 const cToday=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
 const cDate=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(v||'');return m?m[3]+'/'+m[2]+'/'+m[1]:''};
 const cLast=c=>c.fu.length?c.fu[c.fu.length-1]:null;
