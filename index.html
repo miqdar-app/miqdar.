@@ -368,6 +368,7 @@ h1{color:#3F5A2B}
 .kz-it{display:block;width:100%;text-align:right;background:var(--w);border:1px solid var(--bd);border-radius:20px;padding:14px;margin-bottom:10px;box-shadow:0 6px 16px -10px rgba(110,85,45,.35);color:var(--tx)}
 .kz-h{display:flex;align-items:center;gap:10px}.kz-av{width:42px;height:42px;border-radius:14px;background:linear-gradient(180deg,#EEF1E0,#DCE6C6);color:#44602F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
 .kz-h b{font-size:16px;display:block}.kz-h small{color:var(--mu);font-size:12.5px}
+.kz-sync{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:700;background:#E3EFD6;color:#3C5A27;line-height:1.5}.kz-sync i{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;flex:none}.kz-sync.no{background:#FBE9E4;color:#9B3A2A}#cbar{margin-bottom:12px}#cbar:empty{display:none}#cbar button{margin-top:8px}
 .kz-chip{display:inline-block;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:700;background:#E3EFD6;color:#3C5A27}.kz-chip.g{background:#F7E6C9;color:#8A5A12}.kz-chip.k{background:#E8E5D8;color:#5B5A44}
 .kz-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 8px}.kz-nums>div{background:#F7F4EA;border:1px solid var(--bd);border-radius:14px;padding:9px 4px;text-align:center}.kz-nums b{display:block;font-size:19px;color:var(--g2)}.kz-nums span{font-size:11.5px;color:var(--mu)}
 .kz-bar{height:10px;border-radius:8px;background:#E9E3D2;overflow:hidden;margin:6px 0 4px}.kz-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#7C9A5A,#44602F)}.kz-bar.t i{background:linear-gradient(90deg,#E2C285,#C9A24E)}
@@ -409,25 +410,82 @@ box-shadow:0 16px 28px -14px rgba(68,96,47,.85),0 2px 0 rgba(255,255,255,.5) ins
 #prt{display:none}
 @media print{@page{size:A4;margin:10mm}html,body{background:#fff!important}body>*:not(#prt){display:none!important}
 #prt{display:block;direction:rtl;font-family:Cairo,system-ui,Tahoma,sans-serif;color:#1f2a17;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12.5px;line-height:1.5}
-#prt .pr-pg{border:2px solid #2C4423;outline:1px solid #C9A04E;outline-offset:-6px;padding:14px 16px 10px}
+#prt .pr-pg{border:1.5px solid #2C4423;padding:0 16px 8px}#prt .pr-pg.pc{border:0;padding:0}
+#prt .pr-pg:not(.pc):before{content:"";display:block;height:8px;margin:0 -16px 12px;background:linear-gradient(90deg,#2C4423,#6F8B4E 62%,#C9A04E)}
 #prt table{width:100%;border-collapse:collapse}
-#prt .pr-h{display:flex;justify-content:space-between;align-items:center;border-bottom:3px double #2C4423;padding-bottom:10px;margin-bottom:10px}
-#prt .pr-hl{display:flex;align-items:center;gap:10px;width:32%}#prt .pr-lg{width:46px;height:46px}
+#prt tr{break-inside:avoid;page-break-inside:avoid}
+#prt .pr-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid #2C4423;box-shadow:0 3px 0 #fff,0 4px 0 #C9A04E}
+#prt .pr-hl{display:flex;align-items:center;gap:10px;width:32%}#prt .pr-lg{width:50px;height:50px}
 #prt .pr-b{font-family:'Reem Kufi',Cairo,sans-serif;font-size:24px;font-weight:700;line-height:1.1;color:#2C4423}#prt .pr-bs{font-size:9.5px;color:#8E7442;font-weight:600}
-#prt .pr-ht{text-align:center;flex:1}#prt .pr-t1{font-family:'Reem Kufi',Cairo,sans-serif;font-size:28px;font-weight:700;color:#2C4423;line-height:1.2;letter-spacing:.5px}#prt .pr-t2{font-size:12px;color:#8E7442;font-weight:700}
-#prt .pr-hd{width:32%;text-align:left;font-size:12px}#prt .pr-hd span{display:block;color:#8E7442;font-size:10.5px}#prt .pr-hd b{font-size:14px}
-#prt .pr-pt{margin-bottom:8px}#prt .pr-pt th{width:20%;background:#2C4423;color:#fff;font-size:13px;padding:8px 12px;border:1px solid #2C4423}
-#prt .pr-nm{border:1px solid #2C4423;padding:6px 16px;font-size:22px;font-weight:800;color:#1f2a17;height:44px}
-#prt .pr-tg{margin-bottom:10px}#prt .pr-tg th{background:#E9EFDC;border:1px solid #2C4423;font-size:11px;padding:4px;color:#2C4423;text-align:center}#prt .pr-tg td{border:1px solid #2C4423;text-align:center;font-size:19px;font-weight:800;padding:3px;color:#2C4423}
-#prt .pr-mt{border:1.5px solid #2C4423}#prt .pr-mt thead th{background:#2C4423;color:#fff;font-size:12.5px;padding:6px 10px;border:1px solid #2C4423;text-align:center}
+#prt .pr-ht{text-align:center;flex:1}#prt .pr-t1{font-family:'Reem Kufi',Cairo,sans-serif;font-size:27px;font-weight:700;color:#2C4423;line-height:1.2}#prt .pr-t2{font-size:11.5px;color:#8E7442;font-weight:700;letter-spacing:.3px}
+#prt .pr-hd{width:32%;text-align:left;font-size:12px}#prt .pr-hd span{display:block;color:#8E7442;font-size:10.5px}#prt .pr-hd b{font-size:14px;color:#2C4423}
+#prt .pr-st{margin:11px 0 6px;padding:4px 10px;background:#E9EFDC;border-right:4px solid #2C4423;font-size:12.5px;font-weight:800;color:#2C4423}
+#prt .pr-if{table-layout:fixed}#prt .pr-if th{width:17%;background:#F3F6EC;color:#2C4423;font-size:11.5px;font-weight:700;text-align:right;padding:6px 10px;border:1px solid #9FB08A}
+#prt .pr-if td{border:1px solid #9FB08A;padding:6px 12px;font-size:13px;font-weight:700;min-height:26px;height:30px}
+#prt .pr-nm{font-size:18px!important;font-weight:800!important;color:#1f2a17}
+#prt .pr-tg th{background:#F3F6EC;border:1px solid #9FB08A;font-size:11px;padding:5px 4px;color:#2C4423;text-align:center;font-weight:700}#prt .pr-tg td{border:1px solid #9FB08A;text-align:center;font-size:19px;font-weight:800;padding:4px;color:#2C4423}
+#prt .pr-mt{border:1.5px solid #2C4423}#prt .pr-mt thead th{background:#2C4423;color:#fff;font-size:12.5px;padding:7px 10px;border:1px solid #2C4423;text-align:center}
 #prt .pr-mb{break-inside:avoid;page-break-inside:avoid;border-top:1.5px solid #2C4423}
-#prt .pr-mn{background:#E9EFDC;border:1px solid #2C4423;text-align:center;vertical-align:middle;width:17%;padding:6px 4px}#prt .pr-mn b{display:block;font-size:16px;color:#2C4423}#prt .pr-mn small{display:block;font-size:10.5px;color:#8E7442;font-weight:700}
-#prt .pr-it{border:1px solid #9FB08A;padding:2.5px 12px;font-size:12px;line-height:1.35}#prt .pr-it small{display:block;font-size:10px;color:#7A6A47}
-#prt .pr-q{border:1px solid #9FB08A;padding:2.5px 10px;width:26%;text-align:center;font-weight:800;color:#2C4423}
-#prt .pr-tt td{background:#FBF6E6;border:1px solid #C9A04E;font-size:10.5px;color:#5A4A25;padding:3px 12px}#prt .pr-tt b{color:#2C4423}
-#prt .pr-n{margin-top:10px;border:1px solid #2C4423;padding:6px 12px;break-inside:avoid}#prt .pr-n b{font-size:11.5px;color:#2C4423}#prt .pr-n i{display:block;height:20px;border-bottom:1px dotted #8E7442}
-#prt .pr-sg{margin-top:12px}#prt .pr-sg td{width:50%;font-size:11.5px;font-weight:700;color:#2C4423;padding:6px 6px 0}#prt .pr-sg span{display:inline-block;width:62%;border-bottom:1px solid #2C4423;margin-right:8px}
-#prt .pr-f{margin-top:10px;text-align:center;font-size:9.5px;color:#7A6A47;border-top:1px solid #C9A04E;padding-top:5px}#prt .pr-e{padding:20px;text-align:center;color:#7A6A47}}
+#prt .pr-mn{background:#E9EFDC;border:1px solid #9FB08A;text-align:center;vertical-align:middle;width:17%;padding:6px 4px}#prt .pr-mn b{display:block;font-size:16px;color:#2C4423}#prt .pr-mn small{display:block;font-size:10.5px;color:#8E7442;font-weight:700}
+#prt .pr-it{border:1px solid #B9C7A6;padding:2.5px 12px;font-size:12px;line-height:1.4}#prt .pr-it small{display:block;font-size:10px;color:#7A6A47}
+#prt .pr-q{border:1px solid #B9C7A6;padding:2.5px 10px;width:26%;text-align:center;font-weight:800;color:#2C4423}
+#prt .pr-tt td{background:#FBF6E6;border:1px solid #D9BE7C;font-size:10.5px;color:#5A4A25;padding:3px 12px}#prt .pr-tt b{color:#2C4423}
+#prt .pr-ft{border:1.5px solid #2C4423}#prt .pr-ft thead th{background:#2C4423;color:#fff;font-size:11.5px;padding:6px 4px;border:1px solid #2C4423;text-align:center}
+#prt .pr-ft td{border:1px solid #B9C7A6;text-align:center;font-size:12px;padding:5px 4px;height:27px}#prt .pr-ft tr:nth-child(even) td{background:#FAFCF6}#prt .pr-ft td.pr-l{text-align:right;padding-right:8px}#prt .pr-ft td b{color:#2C4423}
+#prt .pr-up{color:#9B3A2A}#prt .pr-dn{color:#2C6B2A}
+#prt .pc{color:#1F2A24;font-size:12px;line-height:1.5}
+#prt .pc-bar{height:5px;margin-bottom:12px;background:linear-gradient(90deg,#2F5D3A,#8FB08A 65%,#B8934A)}
+#prt .pc-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #E3E8DE}
+#prt .pc-br{display:flex;align-items:center;gap:9px}#prt .pc-br svg{width:40px;height:40px}#prt .pc-br b{display:block;font-family:'Reem Kufi',Cairo,sans-serif;font-size:21px;line-height:1.1;color:#2F5D3A}#prt .pc-br small{display:block;font-size:9px;color:#8A7A4E;font-weight:600}
+#prt .pc-dt{text-align:left;font-size:10.5px;color:#6B7568}#prt .pc-dt b{display:block;font-size:12.5px;color:#1F2A24}
+#prt .pc-hero{margin-top:13px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+#prt .pc-ttl small{font-size:11px;font-weight:700;color:#B8934A;letter-spacing:.4px}#prt .pc-ttl h1{margin:2px 0 8px;font-family:'Reem Kufi',Cairo,sans-serif;font-size:32px;line-height:1.25;color:#1F2A24;font-weight:700}
+#prt .pc-ch span{display:inline-block;margin-left:6px;margin-bottom:4px;padding:2px 11px;border-radius:99px;background:#F2F6EF;color:#2F5D3A;font-size:11px;font-weight:700}#prt .pc-ch span.g{background:#2F5D3A;color:#fff}
+#prt .pc-ring{position:relative;width:96px;height:96px;flex:none}#prt .pc-ring svg{width:96px;height:96px}#prt .pc-ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}#prt .pc-ring b{font-size:22px;color:#2F5D3A}#prt .pc-ring small{font-size:8.5px;color:#6B7568;margin-top:2px}
+#prt .pc-k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+#prt .pc-k div{border:1px solid #E3E8DE;border-radius:12px;padding:10px 13px;background:#fff}#prt .pc-k small{display:block;font-size:10px;color:#6B7568;font-weight:600}#prt .pc-k b{display:block;font-size:25px;line-height:1.25;color:#2F5D3A}#prt .pc-k b em{font-size:10.5px;font-style:normal;color:#6B7568;margin-right:4px;font-weight:600}
+#prt .pc-k div.hl{background:#2F5D3A;border-color:#2F5D3A}#prt .pc-k .hl small,#prt .pc-k .hl b em{color:#CFE0C8}#prt .pc-k .hl b{color:#fff}
+#prt .pc-h{margin:13px 0 7px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#1F2A24}#prt .pc-h:before{content:"";width:6px;height:6px;border-radius:50%;background:#B8934A}#prt .pc-h:after{content:"";flex:1;height:1px;background:#E3E8DE}
+#prt .pc-cht{border:1px solid #E3E8DE;border-radius:12px;padding:6px 8px 2px}#prt .pc-cht svg{width:100%;height:auto;display:block}
+#prt .pc-pl{display:grid;grid-template-columns:1fr 2.1fr;gap:10px}
+#prt .pc-kc{border-radius:12px;background:#FBF6E6;border:1px solid #EADBAE;padding:10px 14px;display:flex;flex-direction:column;justify-content:center}#prt .pc-kc small{font-size:10px;color:#8A7A4E;font-weight:700}#prt .pc-kc b{font-size:34px;line-height:1.15;color:#2F5D3A}#prt .pc-kc b em{font-size:11px;font-style:normal;color:#8A7A4E;margin-right:4px}
+#prt .pc-mx{border:1px solid #E3E8DE;border-radius:12px;padding:10px 14px}#prt .pc-sb{display:flex;height:11px;border-radius:99px;overflow:hidden;margin:2px 0 9px}#prt .pc-sb i{display:block;height:100%}
+#prt .pc-lg{display:flex;justify-content:space-between;gap:8px}#prt .pc-lg div{font-size:10.5px;color:#6B7568;font-weight:600}#prt .pc-lg b{display:block;font-size:17px;color:#1F2A24;line-height:1.2}#prt .pc-lg u{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px;text-decoration:none}
+#prt .pc-nt{margin-top:7px;font-size:10.5px;color:#6B7568;line-height:1.7}
+#prt .pc-t{width:100%;border-collapse:collapse;font-size:11.5px}#prt .pc-t th{font-size:10px;color:#8A7A4E;font-weight:700;text-align:center;padding:6px 4px;border-bottom:1.5px solid #2F5D3A}#prt .pc-t td{padding:5px 4px;text-align:center;border-bottom:1px solid #EDF0E9}#prt .pc-t td:first-child{font-weight:700;color:#2F5D3A}#prt .pc-t td.l{text-align:right;color:#4A5547;padding-right:8px}#prt .pc-t td b{color:#1F2A24}#prt .pc-t tr.em td{color:#C3C9BD}
+#prt .pc-t .dn{color:#2C7A3A;font-weight:700}#prt .pc-t .up{color:#B2432F;font-weight:700}
+#prt .pc-nb{margin-top:10px;border:1px solid #E3E8DE;border-radius:12px;padding:8px 14px;break-inside:avoid}#prt .pc-nb b{font-size:11px;color:#8A7A4E}#prt .pc-nb i{display:block;height:19px;border-bottom:1px dotted #C9CFC2}
+#prt .pc-sg{display:flex;gap:40px;margin-top:16px;font-size:11px;color:#6B7568;font-weight:600}#prt .pc-sg span{flex:1;border-top:1px solid #9AA595;padding-top:5px;text-align:center}
+#prt .pc-f{margin-top:14px;text-align:center;font-size:9px;color:#8A9186}
+#prt .pm-id{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:10px;margin-top:12px}#prt .pm-id div{border:1px solid #E3E8DE;border-radius:10px;padding:6px 12px;min-height:46px}#prt .pm-id small{display:block;font-size:10px;color:#8A7A4E;font-weight:700}#prt .pm-id b{display:block;font-size:16px;line-height:1.4;color:#1F2A24;min-height:22px}
+#prt .pm-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+#prt .pm-c{border:1px solid #E3E8DE;border-radius:12px;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+#prt .pm-ch{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#F2F6EF;border-bottom:1px solid #E3E8DE}#prt .pm-ch b{font-family:'Reem Kufi',Cairo,sans-serif;font-size:17px;color:#2F5D3A;line-height:1.2}#prt .pm-ch span{background:#2F5D3A;color:#fff;border-radius:99px;padding:1px 11px;font-size:11px;font-weight:700}
+#prt .pm-mx{padding:4px 12px;font-size:9.5px;color:#6B7568;font-weight:600;border-bottom:1px solid #EDF0E9;background:#FBFCFA}#prt .pm-mx b{color:#1F2A24}
+#prt .pm-r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 12px;border-bottom:1px solid #F0F3EC;font-size:11px;line-height:1.4}#prt .pm-r:last-child{border-bottom:0}#prt .pm-r span{color:#1F2A24}#prt .pm-r small{display:block;font-size:9px;color:#8A9186}#prt .pm-r b{flex:none;color:#2F5D3A;font-weight:800;font-size:11px;text-align:left}
+#prt .pw-h{position:relative;border-radius:18px;padding:14px 22px 48px;color:#fff;background:linear-gradient(135deg,#17301E 0%,#2F5D3A 60%,#3F7D4F 100%);overflow:hidden}
+#prt .pw-h:before{content:"";position:absolute;left:-46px;top:-52px;width:230px;height:230px;border-radius:50%;border:36px solid rgba(255,255,255,.05)}
+#prt .pw-h:after{content:"";position:absolute;right:-70px;bottom:-110px;width:260px;height:260px;border-radius:50%;background:rgba(201,160,78,.18)}
+#prt .pw-r1,#prt .pw-r2{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}
+#prt .pw-br{display:flex;align-items:center;gap:9px}#prt .pw-br svg{width:38px;height:38px}#prt .pw-br b{display:block;font-family:'Reem Kufi',Cairo,sans-serif;font-size:20px;line-height:1.1;color:#F6E3A1}#prt .pw-br small{display:block;font-size:9px;color:#CFE0C8;font-weight:600}
+#prt .pw-dt{font-size:10.5px;color:#CFE0C8;text-align:left}#prt .pw-dt b{display:block;font-size:12.5px;color:#fff}
+#prt .pw-r2{margin-top:6px}#prt .pw-t small{font-size:11px;font-weight:700;color:#E2BE6A;letter-spacing:.5px}#prt .pw-t h1{margin:0;font-family:'Reem Kufi',Cairo,sans-serif;font-size:40px;line-height:1.25;color:#fff;font-weight:700}#prt .pw-t h1 span{color:#F6E3A1}
+#prt .pw-pn{display:inline-block;margin-top:6px;padding:3px 16px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(246,227,161,.55);font-size:12.5px;font-weight:700;color:#fff}
+#prt .pw-dn{position:relative;width:118px;height:118px;flex:none}#prt .pw-dn svg{width:118px;height:118px}#prt .pw-dn div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}#prt .pw-dn b{font-size:22px;color:#fff}#prt .pw-dn small{font-size:9px;color:#CFE0C8;margin-top:2px}
+#prt .pw-k{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:9px;margin:-34px 14px 0}
+#prt .pw-k div{background:#fff;border:1px solid #E3E8DE;border-radius:14px;padding:8px 12px 10px;box-shadow:0 5px 14px rgba(23,48,30,.14);position:relative;overflow:hidden}#prt .pw-k small{display:block;font-size:10px;color:#6B7568;font-weight:700}#prt .pw-k b{display:block;font-size:25px;line-height:1.25;color:#1F2A24}#prt .pw-k b em{font-size:10.5px;font-style:normal;color:#6B7568;margin-right:4px;font-weight:600}#prt .pw-k i{position:absolute;left:0;right:0;bottom:0;height:4px}
+#prt .pw-k div.hl{background:linear-gradient(135deg,#B8934A,#E0C16F);border-color:#B8934A}#prt .pw-k .hl small,#prt .pw-k .hl b,#prt .pw-k .hl b em{color:#fff}
+#prt .pw-id{display:grid;grid-template-columns:2.4fr 1fr 1fr 1fr;gap:10px;margin-top:12px}#prt .pw-id div.nm{border:1.5px solid #2F5D3A;background:#fff}#prt .pw-id .nm small{color:#2F5D3A}#prt .pw-id .nm b{display:block;font-size:20px;line-height:1.35;color:#1F2A24;min-height:28px}#prt .pw-id div{border:1px dashed #C9CFC2;border-radius:10px;padding:5px 12px;min-height:38px;background:#FBFCFA}#prt .pw-id small{display:block;font-size:10px;color:#8A7A4E;font-weight:700}
+#prt .pw-g{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:start;margin-top:12px}
+#prt .pw-c{border:1px solid #E3E8DE;border-top:5px solid var(--a);border-radius:14px;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+#prt .pw-ch{display:flex;align-items:center;gap:9px;padding:8px 12px 6px}#prt .pw-ic{width:30px;height:30px;border-radius:50%;background:var(--a);display:grid;place-items:center;flex:none}#prt .pw-ic svg{width:17px;height:17px}
+#prt .pw-ch b{font-family:'Reem Kufi',Cairo,sans-serif;font-size:18px;line-height:1.2;color:var(--a)}#prt .pw-ch span{margin-right:auto;background:var(--a);color:#fff;border-radius:99px;padding:1px 12px;font-size:11.5px;font-weight:800}
+#prt .pw-mx{padding:0 12px 6px;font-size:9.5px;color:#6B7568;font-weight:600}#prt .pw-mx b{color:#1F2A24}
+#prt .pw-r{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 12px;font-size:11px;line-height:1.4}#prt .pw-r:nth-child(odd){background:var(--t)}#prt .pw-r span{color:#1F2A24}#prt .pw-r small{display:block;font-size:9px;color:#8A9186}#prt .pw-r b{flex:none;color:var(--a);font-weight:800;font-size:11px;text-align:left}
+#prt .pr-nt{margin-top:10px;padding:6px 12px;border:1px solid #D9BE7C;background:#FBF6E6;font-size:11px;color:#5A4A25;line-height:1.7}
+#prt .pr-n{margin-top:10px;border:1px solid #9FB08A;padding:6px 12px;break-inside:avoid}#prt .pr-n b{font-size:11.5px;color:#2C4423}#prt .pr-n i{display:block;height:21px;border-bottom:1px dotted #8E7442}
+#prt .pr-sg{margin-top:14px}#prt .pr-sg td{width:50%;font-size:11.5px;font-weight:700;color:#2C4423;padding:6px 6px 0}#prt .pr-sg span{display:inline-block;width:62%;border-bottom:1px solid #2C4423;margin-right:8px}
+#prt .pr-f{margin-top:12px;text-align:center;font-size:9.5px;color:#7A6A47;border-top:1px solid #C9A04E;padding-top:6px}#prt .pr-e{padding:20px;text-align:center;color:#7A6A47}}
 </style>
 </head>
 <body>
@@ -1425,24 +1483,32 @@ function mealSum(D){const rows=MEALS.map(([k,n,ic],i)=>{const m=D[i],names=[];
 let mSel=0;
 let prName='';
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='pr-n')prName=e.target.value});
-function prCard(){return `<div class="card prc"><h2>جدول للمريض</h2><div class="hint">جدول مرتب بالوجبات والأصناف والكميات، جاهز للطباعة أو الحفظ كملف PDF.</div><label class="f">اسم المريض (اختياري)<input id="pr-n" type="text" maxlength="60" value="${esc(prName)}" autocomplete="off"></label><button class="full" data-act="prt">طباعة / حفظ PDF</button></div>`}
+function prCard(){return `<div class="card prc"><h2>جدول للمريض</h2><div class="hint">جدول مرتب بالوجبات والأصناف والكميات، جاهز للطباعة أو الحفظ كملف PDF.</div><div class="hint" style="margin-top:-2px">للحصول على الألوان كاملة عند الطباعة: في نافذة الطباعة افتحي «إعدادات إضافية» (More settings) وفعّلي خيار «الرسومات في الخلفية» (Background graphics).</div><label class="f">اسم المريض (اختياري)<input id="pr-n" type="text" maxlength="60" value="${esc(prName)}" autocomplete="off"></label><button class="full" data-act="prt">طباعة / حفظ PDF</button></div>`}
 function prQty(g,f,n){if(isC(f))return f.d?tot(f.d,n):nf(n)+' حصة';if(g==='veg'&&(VEGS[f.id]||isVv(f)))return vegSz(f,n);if(g==='free')return nf(n)+' حصة ('+fd(f.d)+')';return tot(f.d,n)}
+const PR_LG='<svg class="pr-lg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2C4423"/><circle cx="32" cy="32" r="26" fill="none" stroke="#C9A04E" stroke-width="1.6"/><path d="M32 46V30" stroke="#F6E3A1" stroke-width="3" stroke-linecap="round"/><path d="M32 32C22 32 18 25 19 18c8-1 14 3 13 14zM32 32c10 0 14-7 13-14-8-1-14 3-13 14z" fill="#C9D9AE"/></svg>';
+const prHead=(t1,t2)=>`<div class="pr-h"><div class="pr-hl">${PR_LG}<div><div class="pr-b">مِقدار</div><div class="pr-bs">لحساب الحصص والبدائل الغذائية</div></div></div><div class="pr-ht"><div class="pr-t1">${t1}</div><div class="pr-t2">${t2}</div></div><div class="pr-hd"><span>التاريخ</span><b>${cDate(cToday())}</b></div></div>`;
+const PW_IC={b:'<path d="M3 18h18M6.5 18a5.5 5.5 0 0111 0M12 5v3M4.6 10l2 2M19.4 10l-2 2"/>',l:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',d:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',s:'<path d="M12 8c-2-2.4-6.5-1.4-6.5 3.6 0 4 2.2 8.4 4.4 8.4 1 0 1.4-.6 2.1-.6s1.1.6 2.1.6c2.2 0 4.4-4.4 4.4-8.4C18.5 6.6 14 5.6 12 8zM12 8c0-2 1-3.4 3-4"/>'};
+const PW_CL={b:['#B8934A','#FAF5E8'],l:['#2F6B42','#F1F7F2'],d:['#1F4B3A','#EEF4F1'],s:['#7E8F4E','#F5F7EC']};
 function prHTML(){
  const D=dist(),T=D.reduce((a,m)=>({k:a.k+m.k,c:a.c+m.c,p:a.p+m.p,f:a.f+m.f}),{k:0,c:0,p:0,f:0}),nm=(prName||'').trim();
- const LG='<svg class="pr-lg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#2C4423"/><circle cx="32" cy="32" r="26" fill="none" stroke="#C9A04E" stroke-width="1.6"/><path d="M32 46V30" stroke="#F6E3A1" stroke-width="3" stroke-linecap="round"/><path d="M32 32C22 32 18 25 19 18c8-1 14 3 13 14zM32 32c10 0 14-7 13-14-8-1-14 3-13 14z" fill="#C9D9AE"/></svg>';
- const body=MEALS.map(([k,n],i)=>{const m=D[i],rows=[];
+ const ck=T.c*4,pk=T.p*4,fk=T.f*9,tk=(ck+pk+fk)||1,cp=Math.round(ck/tk*100),pp=Math.round(pk/tk*100),fp=Math.max(0,100-cp-pp),C=2*Math.PI*44;
+ const seg=(pc,off,col)=>`<circle cx="60" cy="60" r="44" fill="none" stroke="${col}" stroke-width="13" stroke-dasharray="${(C*pc/100-2).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-C*off/100).toFixed(1)}" transform="rotate(-90 60 60)"/>`;
+ const cards=MEALS.map(([k,n],i)=>{const m=D[i],rows=[],cl=PW_CL[k]||PW_CL.l;
   Object.entries(m.g).forEach(([g,x])=>{
    x.items.forEach(y=>{const f=y.f,t=(VEGS[f.id]&&g==='veg')?vegLbl(f.id):f.name;rows.push([t,prQty(g,f,y.n),(isC(f)?cLabel(f,y.n):'')])});
    if(x.rest>0)rows.push(['حصة '+GR[g].n+(GR[g].ty&&x.t&&!isGen(g,x.t)?' · '+tn(g,x.t):''),nf(x.rest)+' حصة',''])});
   if(!rows.length)return '';
-  return `<tbody class="pr-mb">`+rows.map((r,j)=>`<tr>${j===0?`<th rowspan="${rows.length+1}" class="pr-mn"><b>${n}</b><small>${R(m.k)} سعرة</small></th>`:''}<td class="pr-it">${esc(r[0])}${r[2]?`<small>${esc(r[2])}</small>`:''}</td><td class="pr-q">${esc(r[1])}</td></tr>`).join('')+`<tr class="pr-tt"><td colspan="2">مجموع الوجبة: <b>${R(m.k)}</b> سعرة · كارب <b>${R(m.c)}</b> · بروتين <b>${R(m.p)}</b> · دهون <b>${R(m.f)}</b> غم</td></tr></tbody>`}).join('');
- return `<div class="pr-pg"><div class="pr-h"><div class="pr-hl">${LG}<div><div class="pr-b">مِقدار</div><div class="pr-bs">لحساب الحصص والبدائل الغذائية</div></div></div><div class="pr-ht"><div class="pr-t1">خطة غذائية</div><div class="pr-t2">الجدول اليومي للوجبات</div></div><div class="pr-hd"><span>التاريخ</span><b>${cDate(cToday())}</b></div></div>
- <table class="pr-pt"><tr><th>اسم المريض</th><td class="pr-nm">${nm?esc(nm):'&nbsp;'}</td></tr></table>
- <table class="pr-tg"><tr><th>السعرات الحرارية</th><th>الكارب (غم)</th><th>البروتين (غم)</th><th>الدهون (غم)</th></tr><tr><td>${R(T.k)}</td><td>${R(T.c)}</td><td>${R(T.p)}</td><td>${R(T.f)}</td></tr></table>
- ${body?`<table class="pr-mt"><thead><tr><th style="width:17%">الوجبة</th><th>الصنف</th><th style="width:26%">الكمية</th></tr></thead>${body}</table>`:'<div class="pr-e">لا توجد أصناف موزّعة على الوجبات.</div>'}
- <div class="pr-n"><b>ملاحظات وتعليمات</b><i></i><i></i></div>
- <table class="pr-sg"><tr><td>أخصائية التغذية:<span></span></td><td>التوقيع / الختم:<span></span></td></tr></table>
- <div class="pr-f">جدول إرشادي، يُتّبع حسب توجيهات أخصائية التغذية · مِقدار · ${esc(location.host||'')}</div></div>`}
+  return `<div class="pw-c" style="--a:${cl[0]};--t:${cl[1]}"><div class="pw-ch"><div class="pw-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PW_IC[k]||''}</svg></div><b>${n}</b><span>${R(m.k)} سعرة</span></div><div class="pw-mx">كارب <b>${R(m.c)}</b> · بروتين <b>${R(m.p)}</b> · دهون <b>${R(m.f)}</b> غم</div>`+rows.map(r=>`<div class="pw-r"><span>${esc(r[0])}${r[2]?`<small>${esc(r[2])}</small>`:''}</span><b>${esc(r[1])}</b></div>`).join('')+`</div>`}).join('');
+ return `<div class="pr-pg pc">
+ <div class="pw-h"><div class="pw-r1"><div class="pw-br">${PR_LG}<div><b>مِقدار</b><small>لحساب الحصص والبدائل الغذائية</small></div></div><div class="pw-dt">التاريخ<b>${cDate(cToday())}</b></div></div>
+ <div class="pw-r2"><div class="pw-t"><small>الجدول اليومي للوجبات</small><h1>خطة <span>غذائية</span></h1></div>
+ <div class="pw-dn"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="13"/>${seg(cp,0,'#E2BE6A')}${seg(pp,cp,'#9CCB8B')}${seg(fp,cp+pp,'#F4F1E6')}</svg><div><b>${R(T.k)}</b><small>سعرة يومياً</small></div></div></div></div>
+ <div class="pw-k"><div class="hl"><small>السعرات الحرارية</small><b>${R(T.k)}<em>سعرة</em></b></div><div><small>الكارب · ${cp}%</small><b>${R(T.c)}<em>غم</em></b><i style="background:#E2BE6A"></i></div><div><small>البروتين · ${pp}%</small><b>${R(T.p)}<em>غم</em></b><i style="background:#9CCB8B"></i></div><div><small>الدهون · ${fp}%</small><b>${R(T.f)}<em>غم</em></b><i style="background:#D9D3BD"></i></div></div>
+ <div class="pw-id"><div class="nm"><small>اسم المريض</small><b>${nm?esc(nm):'&nbsp;'}</b></div><div><small>العمر</small></div><div><small>الطول</small></div><div><small>الوزن</small></div></div>
+ ${cards?`<div class="pw-g">${cards}</div>`:'<div class="pr-e">لا توجد أصناف موزّعة على الوجبات.</div>'}
+ <div class="pc-nb"><b>ملاحظات وتعليمات</b><i></i><i></i></div>
+ <div class="pc-sg"><span>أخصائية التغذية</span><span>التوقيع / الختم</span></div>
+ <div class="pc-f">جدول إرشادي، يُتّبع حسب توجيهات أخصائية التغذية · مِقدار ${location.host?'· '+esc(location.host):''}</div></div>`}
 function printPlan(){
  const {per}=totals();if(!Object.values(per).some(x=>x.n>0)){toast('حددي حصصاً وصنّفيها على الوجبات أولاً',2600,1);return}
  let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
@@ -1578,11 +1644,17 @@ function cPlan(c,w,used){
  const pr=w*(rem<0?2:rem>0?1.8:1.6),fa=k*.25/9,ca=Math.max(0,(k-pr*4-fa*9)/4);
  return{tdee:R(t.tdee),rem,ml,pm,pw,adj:R(adj),k:R(k),p:R(pr),c:R(ca),f:R(fa),note}}
 const cPct=(c,w)=>{const t=c.wt-c.w0;return t?Math.max(0,Math.min(100,(w-c.w0)/t*100)):100};
+const cSyncOn=()=>{const x=who();return !!(x&&!x.admin&&x.pass)};
+const cUns=c=>!c.s||c.fu.some(f=>!f.s);
+function cSyncHtml(c){if(!cSyncOn())return '';const u=cUns(c);return `<span class="kz-sync${u?' no':''}" data-sy="${c.id}"><i></i>${u?(c.se?'لم تُحفظ في السحابة، تأكدي من الاتصال بالإنترنت':'بانتظار الحفظ في السحابة'):'محفوظة في السحابة'}</span>`}
+function cBarHtml(){const n=cSyncOn()?cases().filter(cUns).length:0;if(!n)return '<div id="cbar"></div>';return `<div id="cbar" class="warn">${n===1?'حالة واحدة لم تُحفظ':n===2?'حالتان لم تُحفظا':n+' حالات لم تُحفظ'} في السحابة بعد. تأكدي من الاتصال بالإنترنت وستُعاد المحاولة تلقائياً.<br><button class="s" data-act="cretry">إعادة المحاولة الآن</button></div>`}
+function cSyncUpd(){try{document.querySelectorAll('[data-sy]').forEach(e=>{const c=cget(e.dataset.sy);if(c)e.outerHTML=cSyncHtml(c)||'<span></span>'});const b=document.getElementById('cbar');if(b)b.outerHTML=cBarHtml()}catch(x){}}
 function cloudCase(c){const x=who();if(!x||x.admin||!x.pass)return;
- rpc('upsert_case',{p_code:x.pass,p_device:devId(),p_case:{local_id:c.id,name:c.name,sex:c.sex,age:c.a,height:c.h,pal:c.pal,w0:c.w0,wt:c.wt,months:c.months,wc0:c.wc0||'',start:c.start||'',plan:c.plan||null}}).then(r=>{if(r&&r.ok){c.s=1;save()}}).catch(()=>{})}
+ rpc('upsert_case',{p_code:x.pass,p_device:devId(),p_case:{local_id:c.id,name:c.name,sex:c.sex,age:c.a,height:c.h,pal:c.pal,w0:c.w0,wt:c.wt,months:c.months,wc0:c.wc0||'',start:c.start||'',plan:c.plan||null}}).then(r=>{if(r&&r.ok){c.s=1;if(!cUns(c))c.se=0;save()}else c.se=1;cSyncUpd()}).catch(()=>{c.se=1;cSyncUpd()})}
 function cloudFu(c,f){const x=who();if(!x||x.admin||!x.pass)return;
- rpc('upsert_followup',{p_code:x.pass,p_device:devId(),p_local_id:c.id,p_no:f.no,p_at:f.at,p_weight:f.w||null,p_waist:f.wc||null,p_note:f.note||'',p_kcal:f.k||null}).then(r=>{if(r&&r.ok){f.s=1;save()}}).catch(()=>{})}
+ rpc('upsert_followup',{p_code:x.pass,p_device:devId(),p_local_id:c.id,p_no:f.no,p_at:f.at,p_weight:f.w||null,p_waist:f.wc||null,p_note:f.note||'',p_kcal:f.k||null}).then(r=>{if(r&&r.ok){f.s=1;if(!cUns(c))c.se=0;save()}else c.se=1;cSyncUpd()}).catch(()=>{c.se=1;cSyncUpd()})}
 function casesRetry(){cases().forEach(c=>{if(!c.s)cloudCase(c);c.fu.filter(f=>!f.s).forEach(f=>cloudFu(c,f))})}
+try{window.addEventListener('online',()=>{try{casesRetry()}catch(e){}})}catch(e){}
 function casesPull(){const x=who();if(!x||x.admin||!x.pass)return;
  rpc('get_my_cases',{p_code:x.pass,p_device:devId()}).then(r=>{if(!r||!r.ok)return;let ch=false;
   (r.cases||[]).forEach(o=>{let c=cget(o.local_id);if(!c){c={id:o.local_id,name:o.name,sex:o.sex||'f',a:+o.age,h:+o.height,pal:+o.pal,w0:+o.w0,wc0:o.wc0?+o.wc0:0,wt:+o.wt,months:+o.months,start:o.start||cToday(),plan:o.plan||null,fu:[],s:1};cases().push(c);ch=true}
@@ -1593,14 +1665,14 @@ let cq='';
 const cNorm=t=>String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().trim();
 function cCard(c){const w=cWt(c),g=cGoal(c),pc=cPct(c,w),lf=cLast(c);return `<button class="kz-it" data-act="copen" data-id="${c.id}"><div class="kz-h"><span class="kz-av">${esc((c.name||'؟').trim().charAt(0))}</span><div style="flex:1"><b>${esc(c.name)}</b><small>${c.sex==='m'?'ذكر':'أنثى'} • ${c.a} سنة • ${c.months} أشهر</small></div><span class="kz-chip ${g[1]}">${g[0]}</span></div>
   <div class="kz-bl" style="margin-top:10px"><span dir="ltr">${c.w0} → ${w} → ${c.wt} كجم</span><span>${R(pc)}%</span></div><div class="kz-bar"><i style="width:${pc}%"></i></div>
-  <div class="kz-bl"><span>زيارات: ${c.fu.length} من ${c.months}</span><span>${lf?'آخر متابعة: '+cDate(lf.at):'لا متابعات بعد'}</span></div></button>`}
+  <div class="kz-bl"><span>زيارات: ${c.fu.length} من ${c.months}</span><span>${lf?'آخر متابعة: '+cDate(lf.at):'لا متابعات بعد'}</span></div>${cSyncHtml(c)?'<div style="margin-top:9px">'+cSyncHtml(c)+'</div>':''}</button>`}
 function cListHtml(){const L=cases(),q=cNorm(cq),R2=q?L.filter(c=>cNorm(c.name).includes(q)):L;return R2.length?R2.map(cCard).join(''):`<div class="card" style="text-align:center;color:var(--mu)">لا توجد حالة بهذا الاسم</div>`}
 function pCases(){
  if(cmode==='form')return cForm();
  if(cmode==='det'&&cget(cid))return cDetail(cget(cid));
  cmode='list';const L=cases();
- return `<div class="kz-top"><h1>حالاتي</h1></div><button class="full" data-act="cnew" style="margin-bottom:12px">+ إضافة حالة جديدة</button>`+
- (L.length>=3?`<input id="cq" placeholder="ابحثي عن حالة بالاسم…" autocomplete="off" aria-label="بحث عن حالة" value="${esc(cq)}" style="margin-bottom:12px">`:'')+
+ return `<div class="kz-top"><h1>حالاتي</h1></div><button class="full" data-act="cnew" style="margin-bottom:12px">+ إضافة حالة جديدة</button>${cBarHtml()}`+
+ (L.length>=1?`<input id="cq" placeholder="ابحثي عن حالة بالاسم…" autocomplete="off" aria-label="بحث عن حالة" value="${esc(cq)}" style="margin-bottom:12px">`:'')+
  (L.length?`<div id="cl">${cListHtml()}</div>`:
  `<div class="card" style="text-align:center"><h2>لا توجد حالات بعد</h2><p style="color:var(--mu);margin:0 0 12px;line-height:1.8">أضيفي حالة لتحسبي مسار الخطة (الهدف والمدة) وتتابعي الوزن ومحيط الخصر شهرياً.</p></div>`)
 }
@@ -1639,12 +1711,12 @@ function cDetail(c){const w=cWt(c),g=cGoal(c),pc=cPct(c,w),L=c.fu,last=cLast(c),
   else tl.push(`<div class="kz-fu ${i===L.length?'nx':'em'}"><div class="kz-fh"><b>الشهر ${i+1}</b><span>${i===L.length?'الزيارة القادمة':'لم يُسجَّل بعد'}</span></div></div>`)}
  const nxt=L.length+1;
  return `<div class="kz-top"><button class="s" data-act="cback">← الحالات</button></div>
- <div class="card"><div class="kz-h"><span class="kz-av">${esc((c.name||'؟').trim().charAt(0))}</span><div style="flex:1"><b style="font-size:18px">${esc(c.name)}</b><small>${c.sex==='m'?'ذكر':'أنثى'} • ${c.a} سنة • ${c.h} سم • ${(PALS.find(p=>p[1]===c.pal)||['','']) [0]}</small></div><span class="kz-chip ${g[1]}">${g[0]}</span></div>
+ <div class="card"><div class="kz-h"><span class="kz-av">${esc((c.name||'؟').trim().charAt(0))}</span><div style="flex:1"><b style="font-size:18px">${esc(c.name)}</b><small>${c.sex==='m'?'ذكر':'أنثى'} • ${c.a} سنة • ${c.h} سم • ${(PALS.find(p=>p[1]===c.pal)||['','']) [0]}</small></div><span class="kz-chip ${g[1]}">${g[0]}</span></div>${cSyncHtml(c)?'<div style="margin:-2px 0 10px">'+cSyncHtml(c)+'</div>':''}
  <div class="kz-nums"><div><b dir="ltr">${c.w0}</b><span>البداية (كجم)</span></div><div><b dir="ltr">${w}</b><span>الحالي</span></div><div><b dir="ltr">${c.wt}</b><span>الهدف</span></div></div>
  <div class="kz-bl"><span>الإنجاز من الهدف</span><b>${R(pc)}%</b></div><div class="kz-bar"><i style="width:${pc}%"></i></div>
  <div class="kz-bl" style="margin-top:8px"><span>الزيارات المنجزة</span><b>${L.length} من ${c.months} أشهر</b></div><div class="kz-bar t"><i style="width:${tp}%"></i></div>
  <div class="kz-pl"><div><b class="${ch<0?'dn':ch>0?'up':''}">${sg(ch,'كجم')}</b><span>التغيّر منذ البداية</span></div><div><b class="${wcc<0?'dn':wcc>0?'up':''}">${wcc===null?'—':sg(wcc,'سم')}</b><span>محيط الخصر منذ البداية</span></div></div>
- <div class="kz-acts"><button class="s" data-act="cedit" data-id="${c.id}">تعديل بيانات الحالة</button><button class="r" data-act="cdel" data-id="${c.id}">حذف الحالة</button></div></div>
+ <div class="kz-acts"><button data-act="cprint" data-id="${c.id}">طباعة ملف الحالة</button><button class="s" data-act="cedit" data-id="${c.id}">تعديل بيانات الحالة</button><button class="r" data-act="cdel" data-id="${c.id}">حذف الحالة</button></div><div class="kz-ph" style="margin-top:10px">للحصول على الألوان كاملة عند الطباعة: في نافذة الطباعة افتحي «إعدادات إضافية» (More settings) وفعّلي خيار «الرسومات في الخلفية» (Background graphics).</div></div>
  <div class="card"><h2>مسار الخطة والسعرات</h2><div class="kz-ph">محسوبة لوزنك الحالي (${w} كجم) وللأشهر المتبقية (${pl.ml}).</div>
  <div class="kz-pl"><div><b>${Math.abs(+pl.pm.toFixed(2))}</b><span>كجم شهرياً المطلوب ${pl.rem<0?'نزولاً':pl.rem>0?'زيادة':''}</span></div><div><b>${Math.abs(+pl.pw.toFixed(2))}</b><span>كجم أسبوعياً</span></div><div><b>${pl.k}</b><span>سعرة يومياً مقترحة</span></div><div><b>${pl.tdee}</b><span>إجمالي الحرق اليومي</span></div></div>
  <div class="kz-ph" style="text-align:center">بروتين ${pl.p} • كارب ${pl.c} • دهون ${pl.f} غم</div>${pl.note?`<div class="warn">${esc(pl.note)}</div>`:''}
@@ -1658,6 +1730,45 @@ function cDetail(c){const w=cWt(c),g=cGoal(c),pc=cPct(c,w),L=c.fu,last=cLast(c),
  <label class="f">ملاحظات (الالتزام بالحصص، التعديلات المقترحة)<textarea id="fu-n" rows="3" maxlength="500" style="width:100%"></textarea></label>
  <div class="err" id="fu-e"></div><div class="acts"><button data-act="cfu" data-id="${c.id}">حفظ المتابعة</button></div>
  ${L.length?`<button class="r full" style="margin-top:8px" data-act="cfudel" data-id="${c.id}">حذف آخر متابعة</button>`:''}</div>`}
+function pcChart(c){const L=c.fu,pts=[{i:0,w:c.w0}];L.forEach((f,k)=>{if(f.w>0)pts.push({i:k+1,w:f.w})});
+ const n=Math.max(c.months,L.length),W=700,H=148,pl=42,pr=24,pt=24,pb=26,vs=pts.map(q=>q.w).concat([c.wt]),lo=Math.min(...vs),hi=Math.max(...vs);let stp=1;while((Math.ceil((hi+1)/stp)-Math.floor((lo-1)/stp))>5)stp=stp<2?2:stp<5?5:stp*2;const mn=Math.floor((lo-1)/stp)*stp,mx=Math.ceil((hi+1)/stp)*stp,
+  X=i=>W-pr-(W-pl-pr)*i/n,Y=w=>pt+(H-pt-pb)*(mx-w)/(mx-mn),st=Math.ceil(n/12);
+ let g='',lb='';for(let v=mn;v<=mx;v+=stp){const y=Y(v);g+=`<line x1="${pl}" x2="${W-pr+6}" y1="${y}" y2="${y}" stroke="#EDF0E9" stroke-width="1"/><text x="${pl-8}" y="${y+3.5}" text-anchor="end" font-size="10" fill="#9AA595">${Math.round(v)}</text>`}
+ for(let i=0;i<=n;i+=st)lb+=`<text x="${X(i)}" y="${H-9}" text-anchor="middle" font-size="10" fill="#6B7568" font-weight="700">${i?i:'البداية'}</text>`;
+ const ty=Y(c.wt),d=pts.map((q,k)=>(k?'L':'M')+X(q.i).toFixed(1)+' '+Y(q.w).toFixed(1)).join(' '),la=pts[pts.length-1];
+ const area=pts.length>1?`<path d="${d} L${X(la.i).toFixed(1)} ${H-pb} L${X(0).toFixed(1)} ${H-pb} Z" fill="url(#pcg)"/>`:'';
+ const dots=pts.map((q,k)=>{const x=X(q.i),y=Y(q.w),last=k===pts.length-1;return `<circle cx="${x}" cy="${y}" r="${last?6:4.5}" fill="${last?'#2F5D3A':'#fff'}" stroke="#2F5D3A" stroke-width="2.2"/><text x="${x}" y="${y-11}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1F2A24">${q.w}</text>`}).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5D3A" stop-opacity=".16"/><stop offset="1" stop-color="#2F5D3A" stop-opacity="0"/></linearGradient></defs>${g}
+ <line x1="${pl}" x2="${W-pr+6}" y1="${ty}" y2="${ty}" stroke="#B8934A" stroke-width="1.6" stroke-dasharray="6 5"/><text x="${W-pr}" y="${ty-7}" text-anchor="start" font-size="10.5" font-weight="800" fill="#B8934A">الهدف ${c.wt} كجم</text>${area}<path d="${d}" fill="none" stroke="#2F5D3A" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>${dots}${lb}</svg>`}
+function prCaseHtml(c){
+ const w=cWt(c),g=cGoal(c),L=c.fu,pl=cPlan(c,w),ch=+(w-c.w0).toFixed(1),pc=cPct(c,w),pal=(PALS.find(p=>p[1]===c.pal)||['—'])[0],ltr=v=>'<span dir="ltr">'+v+'</span>';
+ const dl=v=>v===0?'—':ltr((v>0?'+':'−')+Math.abs(+(+v).toFixed(1)));
+ const n=Math.max(c.months,L.length);let rows=`<tr><td>البداية</td><td>${cDate(c.start)}</td><td><b>${ltr(c.w0)}</b></td><td>—</td><td>${c.wc0?ltr(c.wc0):'—'}</td><td>—</td><td class="l">&nbsp;</td></tr>`;
+ for(let i=0;i<n;i++){const f=L[i];
+  if(f){const pv=i?L[i-1]:null,pw=pv&&pv.w?pv.w:c.w0;
+   rows+=`<tr><td>${i<c.months?'الشهر '+(i+1):'إضافية '+(i+1)}</td><td>${cDate(f.at)}</td><td><b>${f.w?ltr(f.w):'—'}</b></td><td class="${f.w&&f.w<pw?'dn':f.w>pw?'up':''}">${f.w?dl(+(f.w-pw).toFixed(1)):'—'}</td><td>${f.wc?ltr(f.wc):'—'}</td><td>${f.k||'—'}</td><td class="l">${f.note?esc(f.note):'&nbsp;'}</td></tr>`}
+  else rows+=`<tr class="em"><td>الشهر ${i+1}</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td class="l">&nbsp;</td></tr>`}
+ const pk=pl.p*4,ck=pl.c*4,fk=pl.f*9,tk=(pk+ck+fk)||1,pp=Math.round(pk/tk*100),cp=Math.round(ck/tk*100),fp=Math.max(0,100-pp-cp),C=2*Math.PI*40,off=C*(1-Math.min(100,pc)/100);
+ return `<div class="pr-pg pc"><div class="pc-bar"></div>
+ <div class="pc-top"><div class="pc-br">${PR_LG}<div><b>مِقدار</b><small>لحساب الحصص والبدائل الغذائية</small></div></div><div class="pc-dt">ملف حالة<b>${cDate(cToday())}</b></div></div>
+ <div class="pc-hero"><div class="pc-ttl"><small>متابعة الوزن والخطة الغذائية</small><h1>${esc(c.name)}</h1><div class="pc-ch"><span class="g">${g[0]}</span><span>${c.sex==='m'?'ذكر':'أنثى'}</span><span>${c.a} سنة</span><span>${c.h} سم</span><span>نشاط ${pal}</span><span>${c.months} أشهر</span></div></div>
+ <div class="pc-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#EDF0E9" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="#2F5D3A" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 50 50)"/></svg><div><b>${R(pc)}%</b><small>من الهدف</small></div></div></div>
+ <div class="pc-k"><div><small>الوزن عند البدء</small><b>${ltr(c.w0)}<em>كجم</em></b></div><div class="hl"><small>الوزن الحالي</small><b>${ltr(w)}<em>كجم</em></b></div><div><small>الوزن المستهدف</small><b>${ltr(c.wt)}<em>كجم</em></b></div><div><small>التغيّر منذ البداية</small><b>${dl(ch)}<em>كجم</em></b></div></div>
+ <div class="pc-h">مسار الوزن</div><div class="pc-cht">${pcChart(c)}</div>
+ <div class="pc-h">الخطة اليومية المقترحة</div>
+ <div class="pc-pl"><div class="pc-kc"><small>السعرات الحرارية</small><b>${pl.k}<em>سعرة يومياً</em></b></div>
+ <div class="pc-mx"><div class="pc-sb"><i style="width:${pp}%;background:#2F5D3A"></i><i style="width:${cp}%;background:#B8934A"></i><i style="width:${fp}%;background:#8FB08A"></i></div>
+ <div class="pc-lg"><div><u style="background:#2F5D3A"></u>بروتين ${pp}%<b>${pl.p} غم</b></div><div><u style="background:#B8934A"></u>كارب ${cp}%<b>${pl.c} غم</b></div><div><u style="background:#8FB08A"></u>دهون ${fp}%<b>${pl.f} غم</b></div></div></div></div>
+ <div class="pc-nt">محسوبة للوزن الحالي (${ltr(w)} كجم) وللأشهر المتبقية (${pl.ml}) • المعدل المطلوب ${ltr(Math.abs(+pl.pm.toFixed(2)))} كجم شهرياً${c.plan?' • الخطة المحفوظة: '+cDate(c.plan.at)+' ('+c.plan.k+' سعرة)':''}${pl.note?'<br>'+esc(pl.note):''}</div>
+ <div class="pc-h">سجل المتابعة</div>
+ <table class="pc-t"><thead><tr><th style="width:11%">الزيارة</th><th style="width:13%">التاريخ</th><th style="width:11%">الوزن (كجم)</th><th style="width:13%">التغيّر</th><th style="width:11%">الخصر (سم)</th><th style="width:10%">السعرات</th><th>ملاحظات</th></tr></thead>${rows}</table>
+ <div class="pc-nb"><b>ملاحظات وتوصيات</b><i></i><i></i></div>
+ <div class="pc-sg"><span>أخصائية التغذية</span><span>التوقيع / الختم</span></div>
+ <div class="pc-f">ملف إرشادي، يُتّبع حسب توجيهات أخصائية التغذية · مِقدار ${location.host?'· '+esc(location.host):''}</div></div>`}
+function printCase(id){const c=cget(id);if(!c)return;
+ let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
+ p.innerHTML=prCaseHtml(c);const t=document.title;document.title='ملف-حالة-'+c.name;
+ setTimeout(()=>{try{window.print()}catch(e){toast('تعذّرت الطباعة من هذا المتصفح',2600,1)}setTimeout(()=>{document.title=t},800)},120)}
 function mealNames(m){const names=[];Object.entries(m.g).forEach(([g,x])=>{x.items.forEach(y=>{const f=y.f,nm=(VEGS[f.id]&&g==='veg')?vegLbl(f.id):f.name;if(nm&&names.indexOf(nm)<0)names.push(nm)});if(x.rest>0){const nm=GR[g].n+(GR[g].ty&&x.t&&!isGen(g,x.t)?' · '+tn(g,x.t):'');if(names.indexOf(nm)<0)names.push(nm)}});return names}
 function mealSumCard(D){const T=D.reduce((a,m)=>({k:a.k+m.k,c:a.c+m.c,p:a.p+m.p,f:a.f+m.f}),{k:0,c:0,p:0,f:0});
  const rows=MEALS.map(([k,n,ic],i)=>{const m=D[i],nm=mealNames(m);return `<tr class="mh2"><td class="mn"><b>${ic} ${n}</b></td><td>${R(m.c)}</td><td>${R(m.p)}</td><td>${R(m.f)}</td><td class="kcal">${R(m.k)}</td></tr><tr class="mi3"><td colspan="5">${nm.length?nm.map(x=>'<span class="ni">'+esc(x)+'</span>').join(' <u>•</u> '):'لا أصناف'}</td></tr>`}).join('');
@@ -1787,6 +1898,8 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
   let c=cget(cid);if(c){Object.assign(c,{name:o.name,sex:o.sex,a:o.a,h:o.h,pal:o.pal,wt:o.wt,months:o.months});c.s=0}
   else{c=Object.assign({id:'k'+Date.now().toString(36)+Math.floor(Math.random()*1e3).toString(36),start:cToday(),plan:null,s:0},o);cases().push(c)}
   save();cloudCase(c);cid=c.id;cmode='det';rr();scrollTo(0,0)}
+ else if(a==='cprint'){printCase(b.dataset.id)}
+ else if(a==='cretry'){casesRetry();try{toast('جارٍ إعادة المحاولة…')}catch(e){}}
  else if(a==='cdel')arm(b,()=>{const x=who(),id=b.dataset.id;S.cases=cases().filter(c=>c.id!==id);save();if(x&&!x.admin&&x.pass)rpc('delete_case',{p_code:x.pass,p_device:devId(),p_local_id:id}).catch(()=>{});cmode='list';cid=null;rr();scrollTo(0,0)})
  else if(a==='cfu'){const c=cget(b.dataset.id);if(!c)return;const w=+$('#fu-w').value,wcv=$('#fu-c').value===''?0:+$('#fu-c').value,d=$('#fu-d').value||cToday(),e=$('#fu-e');
   if(!(w>=30&&w<=300)){e.textContent='أدخلي الوزن الجديد بالكيلوغرام.';return}if(wcv&&!(wcv>=40&&wcv<=250)){e.textContent='محيط الخصر بين 40 و250 سم (أو اتركيه فارغاً).';return}
