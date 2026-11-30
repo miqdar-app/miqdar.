@@ -1589,14 +1589,19 @@ function casesPull(){const x=who();if(!x||x.admin||!x.pass)return;
    (o.followups||[]).forEach(f=>{if(!c.fu.some(y=>y.no===f.no)){c.fu.push({no:f.no,at:f.at,w:f.w?+f.w:0,wc:f.wc?+f.wc:0,note:f.note||'',k:f.k||0,s:1});ch=true}});c.fu.sort((a,b)=>a.no-b.no)});
   if(ch){save();if(page==='cases')rr()}}).catch(()=>{})}
 
+let cq='';
+const cNorm=t=>String(t||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase().trim();
+function cCard(c){const w=cWt(c),g=cGoal(c),pc=cPct(c,w),lf=cLast(c);return `<button class="kz-it" data-act="copen" data-id="${c.id}"><div class="kz-h"><span class="kz-av">${esc((c.name||'؟').trim().charAt(0))}</span><div style="flex:1"><b>${esc(c.name)}</b><small>${c.sex==='m'?'ذكر':'أنثى'} • ${c.a} سنة • ${c.months} أشهر</small></div><span class="kz-chip ${g[1]}">${g[0]}</span></div>
+  <div class="kz-bl" style="margin-top:10px"><span dir="ltr">${c.w0} → ${w} → ${c.wt} كجم</span><span>${R(pc)}%</span></div><div class="kz-bar"><i style="width:${pc}%"></i></div>
+  <div class="kz-bl"><span>زيارات: ${c.fu.length} من ${c.months}</span><span>${lf?'آخر متابعة: '+cDate(lf.at):'لا متابعات بعد'}</span></div></button>`}
+function cListHtml(){const L=cases(),q=cNorm(cq),R2=q?L.filter(c=>cNorm(c.name).includes(q)):L;return R2.length?R2.map(cCard).join(''):`<div class="card" style="text-align:center;color:var(--mu)">لا توجد حالة بهذا الاسم</div>`}
 function pCases(){
  if(cmode==='form')return cForm();
  if(cmode==='det'&&cget(cid))return cDetail(cget(cid));
  cmode='list';const L=cases();
  return `<div class="kz-top"><h1>حالاتي</h1></div><button class="full" data-act="cnew" style="margin-bottom:12px">+ إضافة حالة جديدة</button>`+
- (L.length?L.map(c=>{const w=cWt(c),g=cGoal(c),pc=cPct(c,w),lf=cLast(c);return `<button class="kz-it" data-act="copen" data-id="${c.id}"><div class="kz-h"><span class="kz-av">${esc((c.name||'؟').trim().charAt(0))}</span><div style="flex:1"><b>${esc(c.name)}</b><small>${c.sex==='m'?'ذكر':'أنثى'} • ${c.a} سنة • ${c.months} أشهر</small></div><span class="kz-chip ${g[1]}">${g[0]}</span></div>
-  <div class="kz-bl" style="margin-top:10px"><span dir="ltr">${c.w0} → ${w} → ${c.wt} كجم</span><span>${R(pc)}%</span></div><div class="kz-bar"><i style="width:${pc}%"></i></div>
-  <div class="kz-bl"><span>زيارات: ${c.fu.length} من ${c.months}</span><span>${lf?'آخر متابعة: '+cDate(lf.at):'لا متابعات بعد'}</span></div></button>`}).join(''):
+ (L.length>=3?`<input id="cq" placeholder="ابحثي عن حالة بالاسم…" autocomplete="off" aria-label="بحث عن حالة" value="${esc(cq)}" style="margin-bottom:12px">`:'')+
+ (L.length?`<div id="cl">${cListHtml()}</div>`:
  `<div class="card" style="text-align:center"><h2>لا توجد حالات بعد</h2><p style="color:var(--mu);margin:0 0 12px;line-height:1.8">أضيفي حالة لتحسبي مسار الخطة (الهدف والمدة) وتتابعي الوزن ومحيط الخصر شهرياً.</p></div>`)
 }
 function cForm(){const c=cget(cid)||{},ed=!!cget(cid),u=S.profile;
@@ -1733,6 +1738,7 @@ function chkFull(){try{if(!S||!S.profile)return;if(S!==fullS){fullSnap=null;full
 function arm(b,fn){if(b.dataset.a){fn();return}b.dataset.a=1;const o=b.textContent;b.textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{if(b.isConnected){delete b.dataset.a;b.textContent=o}},3000)}
 document.addEventListener('input',e=>{
  if(e.target.id==='fq'){fq=e.target.value;fList()}
+ if(e.target.id==='cq'){cq=e.target.value;const l=$('#cl');if(l)l.innerHTML=cListHtml()}
  if(/^m-[cpf]$/.test(e.target.id))mUpd(e.target.id);
  if(e.target.matches&&e.target.matches('input[id^=adj-]')){const m=e.target.dataset.m,v=Math.round(+e.target.value),w=$('#adjw-'+m),ok=v>=200&&v<=750;
   if(w)w.classList.toggle('adjw',!ok&&e.target.value!=='');
