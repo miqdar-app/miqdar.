@@ -1183,7 +1183,7 @@ function totals(){
  const add=(g,t,n,v0)=>{if(!(n>0))return;const v=v0||gv(g,t),x=per[g];x.n+=n;['k','c','p','f'].forEach(z=>{x[z]+=v[z]*n;T[z]+=v[z]*n})};
  const e=ex();
  // رفع عدد حصص المجموعة تلقائياً ليطابق مجموع حصص أصنافها إن تجاوزته
- {let ch=false;Object.keys(GR).forEach(g=>{let sm=0,so=0;Object.entries(e.items).forEach(([id,n])=>{const f=byId(id);if(f&&n>0){sm+=n*pIn(f,g);so+=n*(isC(f)?cX(f).reduce((z,[a,,m])=>(a===g||(a==='oth'&&g===f.g))?z+(+m):z,0):(f.g===g?1:0))}});sm=+sm.toFixed(2);so=+so.toFixed(2);const q=qg(g);if(sm>q.n){q.n=sm;if(GR[g].nv)q.au=1;ch=true}else if(GR[g].nv&&q.n>sm&&(q.au||(q.au===undefined&&+(+q.n).toFixed(2)===so))){q.n=sm;q.au=1;ch=true}});if(ch)save()}
+ {let ch=false;Object.keys(GR).forEach(g=>{let sm=0,so=0;Object.entries(e.items).forEach(([id,n])=>{const f=byId(id);if(f&&n>0){sm+=n*pIn(f,g);so+=n*(isC(f)?cX(f).reduce((z,[a,,m])=>(a===g||(a==='oth'&&g===f.g))?z+(+m):z,0):(f.g===g?1:0))}});sm=+sm.toFixed(2);so=+so.toFixed(2);const q=qg(g);if(sm>q.n){if(!GR[g].nv&&!q.au)q.base=q.n;q.n=sm;q.au=1;ch=true}else if(!GR[g].nv&&q.au&&q.n>sm){const b=+q.base||0;if(sm>b)q.n=sm;else{q.n=b;q.au=0;delete q.base}ch=true}else if(GR[g].nv&&q.n>sm&&(q.au||(q.au===undefined&&+(+q.n).toFixed(2)===so))){q.n=sm;q.au=1;ch=true}});if(ch)save()}
  Object.keys(GR).forEach(g=>{const q=e.q[g]||{t:GR[g].ty?Object.keys(GR[g].ty)[0]:'',n:0},x=per[g];x.N=+q.n||0;x.t=q.t;x.sum=0});
  Object.entries(e.items).forEach(([id,n])=>{const f=byId(id);if(f&&n>0){
   if(isC(f)){const xs=cX(f),P=per[f.g],v=iv(f);
@@ -1797,7 +1797,7 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='mauto'){S.mv={};save();rr()}
  else if(a==='tog'){op[b.dataset.g]=!op[b.dataset.g];lastTog=op[b.dataset.g]?b.dataset.g:null;rr()}
  else if(a==='gty'){qg(b.dataset.g).t=b.dataset.t;save();rr()}
- else if(a==='qp'||a==='qm'){const q=qg(b.dataset.g);q.au=0;q.n=Math.max(0,+(q.n+(a==='qp'?.5:-.5)).toFixed(2));save();rr()}
+ else if(a==='qp'||a==='qm'){const q=qg(b.dataset.g);q.au=0;delete q.base;q.n=Math.max(0,+(q.n+(a==='qp'?.5:-.5)).toFixed(2));save();rr()}
  else if(a==='ip'||a==='im'){const e=ex(),id=b.dataset.id,v=Math.max(0,+((e.items[id]||0)+(a==='ip'?.5:-.5)).toFixed(2));if(v)e.items[id]=v;else delete e.items[id];save();rr()}
  else if(a==='irm'){delete ex().items[b.dataset.id];save();rr()}
  else if(a==='autod'){const t=targets(S.profile);if(!(t.k>0))return;const run=()=>{autoApply(t);rr()},has=Object.keys(GR).some(g=>qg(g).n>0)||Object.values(ex().items).some(n=>n>0);if(has)arm(b,run);else run()}
