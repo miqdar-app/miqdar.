@@ -210,6 +210,8 @@ h1{color:#3F5A2B}
 .rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:0 0 6px}.rule i{height:1px;flex:1;max-width:70px;background:linear-gradient(90deg,transparent,#CBA96B)}.rule i:last-child{background:linear-gradient(270deg,transparent,#CBA96B)}
 .rule span{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.55em;color:#8E7442;font-size:15px;padding-inline-start:.55em}
 .lt{margin:6px 0 0;font-size:24px}.ls2{margin:2px 0 14px;color:var(--mu);font-size:14px}
+.gsel{display:flex;gap:6px;justify-content:center;margin:2px auto 12px}.gsel button{flex:0 0 auto;min-width:84px;padding:7px 18px;border-radius:999px;border:1px solid rgba(184,147,74,.55);background:#fff;color:var(--mu,#6b6355);font:inherit;font-size:13px;cursor:pointer}.gsel button.on{background:linear-gradient(135deg,#3C5A32,#4A6634);color:#fff;border-color:#4A6634}
+.lgc .gsel button{padding:7px 18px;width:auto}
 .lgc label.f{text-align:right}.lgc input{border-radius:999px;padding:12px 16px}.lgc button{border-radius:999px;padding:12px}
 .tg{margin-top:12px;font-size:12px;color:#9A8660}
 @media(min-width:900px){#app{max-width:780px}#nav .in,.sbi{max-width:780px}.rings.cmp{grid-template-columns:repeat(3,66px)}.cmp .rg svg{max-width:66px}.cmp .ct{height:66px;max-width:66px}}
@@ -509,7 +511,7 @@ box-shadow:0 16px 28px -14px rgba(68,96,47,.85),0 2px 0 rgba(255,255,255,.5) ins
  <div class="f" id="a-vn" style="display:none;background:#eaf0e1;border-radius:12px;padding:10px 12px;margin:6px 0"></div><div class="mpk" id="a-pick"><div class="mrow"><button type="button" class="msel" data-t="u"><span>اختاري كوباً أو ملعقة</span><i>▾</i></button><button type="button" class="msel" data-t="g"><span>اختاري الغرامات</span><i>▾</i></button></div><div class="mrow"><button type="button" class="msel" data-t="p"><span>اختاري عدد الحبات</span><i>▾</i></button><button type="button" class="msel" data-t="s"><span>الحجم (صغيرة / متوسطة / كبيرة)</span><i>▾</i></button></div><div class="mbox" data-g="u"></div><div class="mbox" data-g="g"></div><div class="mbox" data-g="p"></div><div class="mbox" data-g="s"></div></div>
  <div class="g2"><label class="f">المجموعة<select id="a-g"></select></label><label class="f" id="a-tl">النوع<select id="a-ty"></select></label></div>
  <label class="rtg"><input type="checkbox" id="a-rt"> <span>قيمة متغيرة (نطاق من – إلى)</span></label>
- <div class="arng hide" id="a-rg"><div class="mh">للأصناف ذات القيم غير الثابتة: يُحدَّد النطاق هنا، ثم تضبط المستخدمة القيمة الدقيقة داخله من الصفحة الرئيسية.</div>
+ <div class="arng hide" id="a-rg"><div class="mh">للأصناف ذات القيم غير الثابتة: يُحدَّد النطاق هنا، ثم يضبط المستخدم/ة القيمة الدقيقة داخله من الصفحة الرئيسية.</div>
   <div class="rrow"><b>السعرات</b><label>من<input id="a-kn" type="number" inputmode="decimal" min="0" step="1"></label><label>إلى<input id="a-kx" type="number" inputmode="decimal" min="0" step="1"></label></div>
   <div class="rrow"><b>بروتين (غم)</b><label>من<input id="a-pn" type="number" inputmode="decimal" min="0" step="0.5"></label><label>إلى<input id="a-px" type="number" inputmode="decimal" min="0" step="0.5"></label></div>
   <div class="rrow"><b>دهون (غم)</b><label>من<input id="a-fn" type="number" inputmode="decimal" min="0" step="0.5"></label><label>إلى<input id="a-fx" type="number" inputmode="decimal" min="0" step="0.5"></label></div>
@@ -533,7 +535,7 @@ function lsDel(k){delete MEM[k];try{localStorage.removeItem(k)}catch(e){}}
 function lsKeys(){const a=Object.keys(MEM);try{for(let i=0;i<localStorage.length;i++)a.push(localStorage.key(i))}catch(e){}return a}
 const dOpen=d=>{try{if(d.showModal)d.showModal();else d.setAttribute('open','')}catch(e){d.setAttribute('open','')}};
 const dClose=d=>{try{if(d.close)d.close();else d.removeAttribute('open')}catch(e){d.removeAttribute('open')}};
-/* ===== قائمة الطالبات الافتراضية =====
+/* ===== قائمة الطلبة الافتراضية =====
    أضيفي بيانات كل طالبة هنا قبل نسخ الكود وإرساله، فيعمل حسابها مباشرة على جهازها.
    مثال: {name:'سارة أحمد',phone:'0500000000',user:'sara',pass:'K7M2QX',active:true},
    لإيقاف حساب: active:false.  ملاحظة: الحساب يُضاف تلقائياً إن لم يكن موجوداً؛ وبعد تعديله من لوحة الإدارة على نفس الجهاز تبقى النسخة المعدّلة. */
@@ -544,10 +546,10 @@ const SB_URL='https://bpjinzwjaetglmmrryoq.supabase.co',SB_KEY='sb_publishable_B
 let ADM_PASS='';try{ADM_PASS=sessionStorage.getItem('miqdar_adm')||''}catch(e){}
 let loginMsg='',cloudMsg='',cloudOk=0,cloudReady=false,pubT=null,pubRT=null,pubFail=0,lastSig='',admLogs=null,admBusy=false;
 /* ====== بداية كتلة النسخ (تُستبدل كاملةً بالنص الناتج من الإدارة ← تجهيز القائمة للنسخ داخل الكود) ====== */
-// رقم النسخة المرجعية للأصناف: كل رقم أحدث من المخزّن على جهاز الطالبة ينظّف أصنافها/مجموعاتها القديمة تلقائياً
+// رقم النسخة المرجعية للأصناف: كل رقم أحدث من المخزّن على جهاز الطالب/ة ينظّف أصنافها/مجموعاتها القديمة تلقائياً
 const CATALOG_VER=0;
 const DEFAULT_USERS=[
-  // {name:'اسم الطالبة الكامل',phone:'05xxxxxxxx',user:'username',pass:'CODE123',active:true},
+  // {name:'اسم الطالب/ة الكامل',phone:'05xxxxxxxx',user:'username',pass:'CODE123',active:true},
 ];
 // أصناف مرجعية: {id,g,t,name,d} (g: starch|veg|fruit|milk|meat|fat ، t: نوع الحليب/اللحم)
 const EXTRA_FOODS=[
@@ -673,7 +675,7 @@ function cloudSet(m,ok){cloudMsg=m;cloudOk=ok;const e=document.getElementById('c
 function schedPub(){clearTimeout(pubT);pubT=setTimeout(pubNow,700);cloudSet('⏳ جارٍ الحفظ في السحابة…',1)}
 async function pubNow(){if(A.sess!=='admin'||!ADM_PASS)return;const sig=catSig();
  try{const c=ov2cat(),r=await rpc('admin_publish_catalog',{p_admin:ADM_PASS,p_groups:c.groups,p_foods:c.foods});
-  if(r&&r.ok){lastSig=sig;A.pubSig=sig;A.cloudInit=true;pubFail=0;clearTimeout(pubRT);try{lsSet(AK,JSON.stringify(A))}catch(e){}cloudSet('☁️ تم حفظ التعديلات في السحابة ('+r.foods+' صنف، '+r.groups+' مجموعات) وتظهر لكل المستخدمات.',1);
+  if(r&&r.ok){lastSig=sig;A.pubSig=sig;A.cloudInit=true;pubFail=0;clearTimeout(pubRT);try{lsSet(AK,JSON.stringify(A))}catch(e){}cloudSet('☁️ تم حفظ التعديلات في السحابة ('+r.foods+' صنف، '+r.groups+' مجموعات) وتظهر لكل المستخدمين.',1);
    if(+r.foods!==c.foods.length||+r.groups!==c.groups.length)toast('⚠️ تم الحفظ لكن العدد المحفوظ ('+r.foods+') يختلف عن المُرسل ('+c.foods.length+'). راجعي الأصناف.',5200,1);
    else toast('✅ تم الحفظ في قاعدة البيانات ('+r.foods+' صنف)',2600)}
   else pubErr('تعذّر الحفظ في قاعدة البيانات: '+(ERRM[r&&r.err]||(r&&r.err)||'خطأ غير معروف'))}
@@ -747,6 +749,7 @@ function pLogin(){return `<div class="lgw"><div class="lgc"><svg class="bowl" vi
 <circle cx="100" cy="53" r="3.2" fill="url(#el)"/>
 <path d="M30 40l1.8 4.2 4.2 1.8-4.2 1.8L30 52l-1.8-4.2L24 46l4.2-1.8z" fill="#D9C183"/><path d="M172 158l1.4 3.2 3.2 1.4-3.2 1.4-1.4 3.2-1.4-3.2-3.2-1.4 3.2-1.4z" fill="#D9C183"/></svg><div class="bw">مِقدار</div><div class="rule"><i></i><span>MIQDAR</span><i></i></div>
  <h1 class="lt">أهلاً بكِ</h1><p class="ls2">جاهزة تبدئي تخططي لليوم؟</p>
+ <div class="gsel" role="group" aria-label="الصيغة"><button type="button" data-act="setg" data-v="f" class="${G==='f'?'on':''}">أنثى</button><button type="button" data-act="setg" data-v="m" class="${G==='m'?'on':''}">ذكر</button></div>
  <label class="f">كود الاشتراك<input id="l-p" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="اكتبي كود الاشتراك (6 خانات)" style="direction:ltr;text-align:center;letter-spacing:2px"></label>
  <div class="err" id="l-e"></div><button class="full" data-act="login">دخول</button>
   <button class="s full" data-act="subopen" style="margin-top:10px">💳 اشتراك جديد</button>
@@ -784,13 +787,14 @@ function uBar(){const b=uBase(),c={all:b.length,use:0,new:0,stop:0,exp:0};b.forE
 function pAdm0(){
  const e=A.users.find(x=>x.id===admEdit)||{name:'',phone:'',user:'',pass:'',active:true,months:2};
  return `<h1>الإدارة <small style="font-size:11px;color:var(--mu);font-weight:400">(إصدار 57)</small></h1><div class="card"><div class="qres"><small id="cl-st" style="color:${cloudOk===0?'var(--rd)':'var(--g2)'}">${esc(cloudMsg||'☁️ جارٍ الاتصال بالسحابة…')}</small></div></div>
-${pWho()}${pStats()}${can('activate')?`\u0001subs\u0002<div class="card"><h2>${admEdit?'تعديل الاشتراك':'إضافة طالبة جديدة'}</h2>
+${pWho()}${pStats()}${can('activate')?`\u0001subs\u0002<div class="card"><h2>${admEdit?'تعديل الاشتراك':'إضافة مشترك'}</h2>
  <label class="f">الاسم الكامل<input id="u-n" value="${esc(e.name)}"></label>
  <label class="f">رقم الجوال<input id="u-ph" inputmode="tel" value="${esc(e.phone)}"></label>
+ <div class="gsel" role="group" aria-label="الصيغة"><button type="button" data-act="setg" data-v="f" class="${G==='f'?'on':''}">أنثى</button><button type="button" data-act="setg" data-v="m" class="${G==='m'?'on':''}">ذكر</button></div>
  <label class="f">كود الاشتراك (اتركيه فارغاً ليُولَّد تلقائياً)<input id="u-p" autocapitalize="characters" style="direction:ltr;text-align:left" value="${esc(e.pass)}"></label>
  <div class="g2"><label class="f">مدة الاشتراك<select id="u-m"><option value="0"${e.td&&e.td!==7?' selected':''}>يومان تجربة</option><option value="-7"${e.td===7?' selected':''}>اشتراك أسبوع</option>${[1,2,3,6,12].map(m=>`<option value="${m}"${!e.td&&(e.months||2)===m?' selected':''}>${m===2?'شهران':m===1?'شهر':m+(m>10?' شهراً':' أشهر')}</option>`).join('')}</select></label><label class="f">الحالة<select id="u-s"><option value="1"${e.active?' selected':''}>مفعّل</option><option value="0"${e.active?'':' selected'}>موقوف</option></select></label></div>
- <div class="mh">تبدأ المدة من أول تفعيل للكود على جهاز الطالبة، ويُقفل الكود على ذلك الجهاز.</div>
- <div class="err" id="u-e"></div><div class="acts"><button data-act="saveu">${admEdit?'حفظ التعديل':'إضافة الطالبة'}</button>${admEdit?'<button class="s" data-act="cancelu">إلغاء</button>':''}</div></div>
+ <div class="mh">تبدأ المدة من أول تفعيل للكود على جهاز الطالب/ة، ويُقفل الكود على ذلك الجهاز.</div>
+ <div class="err" id="u-e"></div><div class="acts"><button data-act="saveu">${admEdit?'حفظ التعديل':'إضافة المشترك'}</button>${admEdit?'<button class="s" data-act="cancelu">إلغاء</button>':''}</div></div>
 `:''}${canAny('activate','codes','stats')?`\u0001subs\u0002<div class="card"><h2>الاشتراكات (${A.users.length})</h2><button class="s full" data-act="refu" style="margin-bottom:8px">تحديث القائمة من السحابة</button>
  ${uBar()}${A.users.length?uBase().filter(u=>uFil==='all'||uCat(u)===uFil).map(u=>{const now=Date.now(),ex=u.exp&&u.exp<now,st=!u.active?['موقوف','background:var(--rd2);color:#B04A43']:ex?['منتهٍ','background:var(--rd2);color:#B04A43']:['مفعّل',''];
   return `<div class="fi"><div><b>${esc(u.name)||'(بدون اسم)'}</b><span class="bd" style="${st[1]}">${st[0]}</span>${u.td&&u.td!==7?'<span class="bd" style="background:#F6E7BF;color:#8A6A1F">يومان تجربة</span>':u.td===7?'<span class="bd" style="background:#E6EEDB;color:#44602F">اشتراك أسبوع</span>':''}<small>${esc(u.phone)}${canAny('activate','codes')?` • الكود: <span dir="ltr" style="font-weight:700">${esc(u.pass)}</span>`:''}</small><small>${u.exp?(ex?'انتهى في ':'ينتهي في ')+fdate(u.exp)+(ex?'':' (متبقي '+Math.max(0,Math.ceil((u.exp-now)/864e5))+' يوم)'):'لم يُفعَّل بعد — تبدأ المدة ('+(u.td===7?'أسبوع':u.td?'يومان تجربة':(u.months||2)+' شهر')+') من أول تفعيل'}</small><small>${u.dev?'🔒 مرتبط بـ '+(u.dev2?'جهازين (الحد الأقصى)':'جهاز (يسمح بجهاز ثانٍ)')+' منذ '+fdate(u.devAt):'🔓 غير مرتبط بجهاز'}${u.seen?' • آخر ظهور '+fdate(u.seen):''}</small>${u.by?`<small>✅ بواسطة: <b>${esc(u.by)}</b></small>`:''}</div>
@@ -822,7 +826,7 @@ function adDraw(){const cv=$('#adc');if(!cv)return;const W=1080,H=1920,c=cv.getC
  lines('نظام الحصص والبدائل الغذائية في التطبيق يعتمد على البدائل الأردنية لحساب السعرات والماكروز والمقادير بدقة',820,35,700).forEach((l,i)=>T(l,cx,537+i*52,35,'#3A3226',{a:'center',w:700}));
  // معرض الصفحات
  T('جولة داخل صفحات التطبيق',990,692,34,OD,{w:700});
- const pgs=[['الرئيسية','عدّاد السعرات وحصص المجموعات','home'],['الأطعمة','بحث وفلترة حسب المجموعة','foods'],['الوجبات','توزيع الحصص على الوجبات','meals'],['الملخص','جدول الحصص والماكروز','sum'],['حسابي','بياناتك واحتياجك اليومي','me'],['الإدارة','المستخدمات والأكواد للمشرفة','adm']];
+ const pgs=[['الرئيسية','عدّاد السعرات وحصص المجموعات','home'],['الأطعمة','بحث وفلترة حسب المجموعة','foods'],['الوجبات','توزيع الحصص على الوجبات','meals'],['الملخص','جدول الحصص والماكروز','sum'],['حسابي','بياناتك واحتياجك اليومي','me'],['الإدارة','المستخدمين والأكواد للمشرف','adm']];
  const cw=280,chh=330,gp=30;
  pgs.forEach((p,i)=>{const col=i%3,row=Math.floor(i/3),x=990-cw-col*(cw+gp),y=718+row*(chh+gp);
   c.save();c.shadowColor='rgba(110,85,45,.22)';c.shadowBlur=24;c.shadowOffsetY=10;fill('#FFFCF6',x,y,cw,chh,30);c.restore();c.strokeStyle='rgba(176,150,100,.35)';c.lineWidth=2;rr(x,y,cw,chh,30);c.stroke();
@@ -840,7 +844,7 @@ function adDraw(){const cv=$('#adc');if(!cv)return;const W=1080,H=1920,c=cv.getC
   T(p[0],x+cw-24,y+236,32,OD,{w:700});
   lines(p[1],cw-44,22,500).slice(0,2).forEach((l,k)=>T(l,x+cw-24,y+270+k*30,22,'#85796A',{w:500}))});
  // المزايا
- const fx=990,fs=[['حساب دقيق للحصص والكسور والمقادير','بناءً على البدائل الأردنية'],['تقسيم مرن للوجبات'],['تفعيل آمن عبر كود خاص لكل مستخدمة']];let fy=1462;
+ const fx=990,fs=[['حساب دقيق للحصص والكسور والمقادير','بناءً على البدائل الأردنية'],['تقسيم مرن للوجبات'],['تفعيل آمن عبر كود خاص لكل مستخدم']];let fy=1462;
  fs.forEach(a=>{const ls=a;g=c.createLinearGradient(0,fy-30,0,fy+10);g.addColorStop(0,OL);g.addColorStop(1,OD);c.fillStyle=g;c.beginPath();c.arc(fx-24,fy-12,22,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=4.5;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(fx-35,fy-11);c.lineTo(fx-27,fy-2);c.lineTo(fx-13,fy-21);c.stroke();ls.forEach((l,k)=>T(l,fx-68,fy+k*40,31,'#3A3226',{w:600}));fy+=(ls.length-1)*40+62});
  // التواصل
  g=c.createLinearGradient(0,1672,0,1872);g.addColorStop(0,'#587A3E');g.addColorStop(1,'#3A5428');c.save();c.shadowColor='rgba(60,84,40,.35)';c.shadowBlur=24;c.shadowOffsetY=10;c.fillStyle=g;rr(90,1676,900,196,44);c.fill();c.restore();
@@ -856,7 +860,7 @@ function adCard(){return `\u0001set\u0002<div class="card"><h2>بطاقة إعل
  <canvas id="adc" style="display:block;width:100%;max-width:340px;margin:10px auto;border-radius:18px;box-shadow:0 8px 22px -12px rgba(110,85,45,.4)"></canvas>
  <button class="full" data-act="adl">تحميل الإعلان كصورة</button><div class="f" style="margin-top:14px">افتحي الصفحات الحقيقية للتطبيق للاطلاع عليها أو لتصويرها</div><div class="opts" style="display:flex;flex-wrap:wrap;gap:6px">${[['home','الرئيسية'],['foods','الأطعمة'],['meals','الوجبات'],['sum','الملخص'],['me','حسابي']].map(a=>`<button type="button" class="s" data-act="nav" data-p="${a[0]}">${a[1]}</button>`).join('')}</div>${navigator.canShare?'<button class="s full" style="margin-top:8px" data-act="ads">مشاركة الصورة</button>':''}</div>`}
 
-/* ===== الاشتراك: طلب من الطالبة + طلبات/أكواد/إعدادات في لوحة المشرف ===== */
+/* ===== الاشتراك: طلب من الطالب/ة + طلبات/أكواد/إعدادات في لوحة المشرف ===== */
 const DEF_JEEB='8018706',DEF_WA='779500107';
 let reqs=[],reqErr='',payInfo=null,bkN=25,bkM=2,promos=[],pmF=null,pmErr='';
 const jNum=()=>((payInfo&&payInfo.jeeb_number)||'').trim()||DEF_JEEB;
@@ -871,7 +875,7 @@ async function copyTxt(t){try{if(navigator.clipboard&&window.isSecureContext){aw
 const appUrl=()=>((payInfo&&payInfo.app_url)||'').trim()||location.origin+location.pathname;
 const mLbl=m=>m===1?'شهر':m===2?'شهران':m<=10?m+' أشهر':m+' شهراً';
 const tdLbl=d=>d===1?'يوم':d===2?'يومان':d===7?'أسبوع':d+' أيام';
-function codeMsg(code,name,trial,months){return 'مرحباً '+(name?name+' ':'')+'🌿\nتم قبول اشتراككِ في تطبيق مِقدار | MIQDAR ✅\n\n🔑 كود الاشتراك: '+code+'\n⏳ مدة الاشتراك: '+(+trial===7?'أسبوع':trial?'يومان (تجربة مجانية)':mLbl(+months||2))+' (تبدأ من لحظة أول تفعيل للكود، وليس من تاريخ إرساله)\n\nطريقة التفعيل:\n1) افتحي الرابط: '+appUrl()+'\n2) اكتبي الكود في خانة «كود الاشتراك / كلمة المرور» ثم اضغطي «دخول».\n\n⚠️ الكود يعمل على جهازين كحد أقصى، فلا تشاركيه مع أحد.'}
+function codeMsg(code,name,trial,months){return 'مرحباً '+(name?name+' ':'')+'🌿\nتم قبول الاشتراك في تطبيق مِقدار | MIQDAR ✅\n\n🔑 كود الاشتراك: '+code+'\n⏳ مدة الاشتراك: '+(+trial===7?'أسبوع':trial?'يومان (تجربة مجانية)':mLbl(+months||2))+' (تبدأ من لحظة أول تفعيل للكود، وليس من تاريخ إرساله)\n\nطريقة التفعيل:\n1) فتح الرابط: '+appUrl()+'\n2) كتابة الكود في خانة «كود الاشتراك / كلمة المرور» ثم الضغط على «دخول».\n\n⚠️ الكود يعمل على جهازين كحد أقصى، يُرجى عدم مشاركته مع أحد.'}
 function waNorm(ph){let d=String(ph||'').replace(/[^0-9]/g,'');if(d.startsWith('00'))d=d.slice(2);if(/^0[0-9]{8,9}$/.test(d))d='967'+d.slice(1);else if(/^7[0-9]{8}$/.test(d))d='967'+d;return d.length>=10?d:''}
 function waLink(msg,phone){return 'https://wa.me/'+waNorm(phone)+'?text='+encodeURIComponent(msg)}
 const markD=(id,f)=>admAct(()=>rpc('admin_mark_delivered',{p_admin:ADM_PASS,p_id:id,p_flag:f}));
@@ -888,14 +892,14 @@ function subPrice(pi){const p=planPrices(pi,subKind);return subPlan==='w'?p.w:p.
 function subHTML(done){const pi=payInfo||{},num=jNum(),pr=subPrice(pi),st=subKind==='student';
  if(done)return `<h2>تم إرسال طلبك ✅</h2><div class="qres"><small>سنراجع الحوالة ثم يصلك كود الاشتراك على رقم التواصل الذي كتبتِه. بعد وصوله ارجعي لصفحة الدخول واكتبيه.</small></div><div class="acts"><button data-act="sclose">تم</button><button class="s" data-act="swa">واتساب الأدمن</button></div>`;
  if(!subKind)return `<div class="sdl"><h2>الاشتراك في مِقدار</h2><div class="sdh"><small>اختاري نوع الاشتراك</small></div>
- <button type="button" class="opt" data-act="sk" data-v="student"><span>اشتراك الطالبات</span></button>
- <button type="button" class="opt" data-act="sk" data-v="specialist"><span>اشتراك الأخصائيات</span></button>
+ <button type="button" class="opt" data-act="sk" data-v="student"><span>اشتراك الطلبة</span></button>
+ <button type="button" class="opt" data-act="sk" data-v="specialist"><span>اشتراك الأخصائيين</span></button>
  <div class="acts" style="margin-top:14px"><button class="s" data-act="sclose">إغلاق</button></div>
  <button type="button" class="lnk full" data-act="swa" style="margin-top:6px;text-align:center">للمساعدة: التواصل مع الأدمن عبر واتساب</button></div>`;
- if(!subPlan)return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطالبات':'اشتراك الأخصائيات'}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div><div class="sdh"><small>اختاري المدة</small></div>
+ if(!subPlan)return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطلبة':'اشتراك الأخصائيين'}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div><div class="sdh"><small>اختاري المدة</small></div>
  ${planList(pi,subKind).map(x=>`<button type="button" class="opt" data-act="sp" data-v="${x[0]}"><span>${x[1]}</span><b>${priceB(x[2])}</b></button>`).join('')}
  <div class="acts" style="margin-top:14px"><button class="s" data-act="sclose">إغلاق</button></div></div>`;
- return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطالبات':'اشتراك الأخصائيات'}${planList(pi,subKind).length>1?' — '+(subPlan==='w'?'أسبوعي':'شهري'):''}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div>
+ return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطلبة':'اشتراك الأخصائيين'}${planList(pi,subKind).length>1?' — '+(subPlan==='w'?'أسبوعي':'شهري'):''}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div>
  <div class="tbx jbx">${num?`<div class="jb-t">حوّلي ${(()=>{const p=pSplit(pr);return p.y?'<b>'+esc(p.y)+'</b> '+(p.d?'<span style="color:var(--mu)">(ما يعادل '+esc(p.d)+')</span> ':''):''})()}عبر «جيب» إلى الحساب التالي</div><div class="jb-c"><div class="jb-top"><span class="jb-l">حساب جيب</span><span class="jb-chip"></span></div><div class="jb-row"><div class="jb-n" id="jn">${/^\d{5,}$/.test(num)?num.replace(/\B(?=(\d{3})+$)/g,' '):esc(num)}</div><button type="button" class="jb-cp" data-act="jcopy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>نسخ الرقم</button></div></div>`:`<div class="warn">لم يُضف رقم حساب جيب بعد. تواصلي مع الأدمن لمعرفة رقم التحويل.</div>`}<div class="ok2" id="jmsg"></div></div>
  <label class="f">الاسم<input id="s-n" autocomplete="name" value="${esc(subDraft.n)}"></label>
  <label class="f">رقم التواصل (واتساب)<input id="s-c" inputmode="tel" autocomplete="tel" style="direction:ltr;text-align:left" placeholder="مثال: 967777123456" value="${esc(subDraft.c)}"></label>
@@ -925,7 +929,7 @@ function pSubs(){
  const pi=payInfo||{},byId=id=>A.users.find(u=>u.id===id);
  const nw=reqs.filter(q=>q.status==='new'),rest=reqs.filter(q=>q.status!=='new');
  const reqRow=q=>{const u=q.sub_id?byId(q.sub_id):null,pm=/^\[(أسبوعي|شهري)\]\s*/.exec(q.ref||''),rf=pm?(q.ref||'').slice(pm[0].length):(q.ref||'');
-  const st=q.status==='new'?'<span class="bd nw">جديد</span>':q.status==='approved'?'<span class="bd">تمت الموافقة</span>':'<span class="bd" style="background:var(--rd2);color:#B04A43">مرفوض</span>',kd=`<span class="bd">${q.kind==='specialist'?'أخصائية':'طالبة'}</span>`+(pm?`<span class="bd" style="background:#F6E7BF;color:#8A6A1F">${pm[1]}</span>`:'');
+  const st=q.status==='new'?'<span class="bd nw">جديد</span>':q.status==='approved'?'<span class="bd">تمت الموافقة</span>':'<span class="bd" style="background:var(--rd2);color:#B04A43">مرفوض</span>',kd=`<span class="bd">${q.kind==='specialist'?'أخصائي/ة':'طالب/ة'}</span>`+(pm?`<span class="bd" style="background:#F6E7BF;color:#8A6A1F">${pm[1]}</span>`:'');
   return `<div class="fi" style="align-items:flex-start"><div><b>${esc(q.name)}</b>${st}${kd}<small>📞 <span dir="ltr">${esc(q.contact)}</span>${rf?' • مرجع الحوالة: <span dir="ltr">'+esc(rf)+'</span>':''}</small><small>${fshort(q.created_at)}</small>${q.processed_by&&q.status!=='new'?`<small>✅ بواسطة: <b>${esc(q.processed_by)}</b></small>`:''}${u?`<small>الكود: <span class="codev">${esc(u.pass)}</span> ${u.dlv?'<span class="bd dl">سُلِّم ✓</span>':'<span class="bd nw">لم يُسلَّم</span>'}</small>`:''}</div>
   <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">${q.status==='new'&&can('activate')?`<button data-act="rq-ok" data-id="${q.id}">موافقة وتوليد الكود</button><button class="r" data-act="rq-no" data-id="${q.id}">رفض</button>`:''}
   ${u&&canAny('activate','codes')?`<button class="s xs2" data-act="ccode" data-id="${u.id}">نسخ الكود</button><button class="s xs2" data-act="cwa" data-id="${u.id}" data-ph="${esc(q.contact)}">واتساب</button>`:''}
@@ -934,25 +938,25 @@ function pSubs(){
  const pool=A.users.filter(u=>!u.exp&&!u.name&&u.src==='bulk'),av=pool.filter(u=>!u.dlv),dl=pool.filter(u=>u.dlv);
  const codeRow=u=>`<div><div class="fi" style="padding:8px 0"><div><span class="codev">${esc(u.pass)}</span> ${u.dlv?'<span class="bd dl">سُلِّم ✓</span>':'<span class="bd nw">متاح</span>'}${u.by?` <small style="color:var(--mu)">بواسطة: ${esc(u.by)}</small>`:''}</div>
   <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="xs2" data-act="ccode" data-id="${u.id}">نسخ</button><button class="s xs2" data-act="cwb" data-id="${u.id}">واتساب</button>${u.dlv?`<button class="s xs2" data-act="dlv" data-id="${u.id}" data-f="0">إلغاء التسليم</button>`:`<button class="s xs2" data-act="dlv" data-id="${u.id}" data-f="1">تم التسليم</button>`}${isOwner()?`<button class="r xs2" data-act="delu" data-id="${u.id}">حذف</button>`:''}</div>${waRow===u.id?`<div class="wabox"><input id="wap" inputmode="tel" style="direction:ltr;text-align:left" placeholder="رقم الجوال (مثال: 770001111) — اتركيه فارغاً لاختيار المحادثة"><button data-act="cwago" data-id="${u.id}">إرسال على واتساب</button></div>`:''}</div>`;
- return `${canAny('activate','stats')?`\u0001req\u0002<div class="card"><div class="hd2"><h2 style="margin:0">طلبات الاشتراك (${nw.length} جديد)</h2><button class="s xs2" data-act="refu">🔄 تحديث</button></div><div class="qres"><small>تصل هنا طلبات الطالبات بعد تحويلهن عبر جيب. تحققي من الحوالة في تطبيق جيب ثم اضغطي «موافقة» فيُولَّد كود من 6 خانات جاهز للإرسال.</small></div>
-  ${reqs.length?nw.map(reqRow).join('')+(rest.length?`<details style="margin-top:8px"><summary style="color:var(--mu);font-size:14px">الطلبات السابقة (${rest.length})</summary>${rest.map(reqRow).join('')}</details>`:''):'<div style="color:var(--mu);text-align:center;padding:10px">لا توجد طلبات بعد.</div>'}</div>`:''}${can('codes')?` \u0001codes\u0002${pmCard()}<div class="card"><h2>توليد أكواد دفعة واحدة</h2><div class="qres"><small>تُحفظ الأكواد غير مستخدمة، ولا تبدأ مدة الشهرين إلا عند أول تفعيل من الطالبة. عند نسخ كود يُعلَّم «سُلِّم» حتى لا يُرسل لطالبتين.</small></div>
+ return `${canAny('activate','stats')?`\u0001req\u0002<div class="card"><div class="hd2"><h2 style="margin:0">طلبات الاشتراك (${nw.length} جديد)</h2><button class="s xs2" data-act="refu">🔄 تحديث</button></div><div class="qres"><small>تصل هنا طلبات الطلبة بعد تحويلهن عبر جيب. تحققي من الحوالة في تطبيق جيب ثم اضغطي «موافقة» فيُولَّد كود من 6 خانات جاهز للإرسال.</small></div>
+  ${reqs.length?nw.map(reqRow).join('')+(rest.length?`<details style="margin-top:8px"><summary style="color:var(--mu);font-size:14px">الطلبات السابقة (${rest.length})</summary>${rest.map(reqRow).join('')}</details>`:''):'<div style="color:var(--mu);text-align:center;padding:10px">لا توجد طلبات بعد.</div>'}</div>`:''}${can('codes')?` \u0001codes\u0002${pmCard()}<div class="card"><h2>توليد أكواد دفعة واحدة</h2><div class="qres"><small>تُحفظ الأكواد غير مستخدمة، ولا تبدأ مدة الشهرين إلا عند أول تفعيل من الطالب/ة. عند نسخ كود يُعلَّم «سُلِّم» حتى لا يُرسل لشخصين.</small></div>
   <div class="sgrp">${[10,25,50].map(n=>`<button type="button" class="chp${bkN===n?' on':''}" data-act="bq" data-v="${n}">${n}</button>`).join('')}<label class="adjin"><input type="number" id="bk-n" inputmode="numeric" min="1" max="100" value="${bkN}"><span>كوداً</span></label></div>
   <label class="f" style="margin-top:8px">نوع الأكواد<select id="bk-m"><option value="0"${bkM===0?' selected':''}>يومان تجربة</option><option value="-7"${bkM===-7?' selected':''}>اشتراك أسبوع</option>${[1,2,3,6,12].map(m=>`<option value="${m}"${bkM===m?' selected':''}>اشتراك ${mLbl(m)}</option>`).join('')}</select></label>
   <button class="full" data-act="bulk" style="margin-top:8px">توليد الأكواد</button>
   <div class="mh" style="margin-top:12px">متاحة: <b>${av.length}</b> • مُسلَّمة غير مفعَّلة: <b>${dl.length}</b></div>
   ${isOwner()&&av.length?`<button class="r full" data-act="delav" style="margin:8px 0">حذف كل الأكواد المتاحة (${av.length})</button>`:''}
   ${av.length?av.map(codeRow).join(''):'<div style="color:var(--mu);text-align:center;padding:8px">لا توجد أكواد متاحة. ولّدي دفعة جديدة.</div>'}
-  ${dl.length?`<details style="margin-top:8px"><summary style="color:var(--mu);font-size:14px">الأكواد المسلَّمة (${dl.length})</summary>${dl.map(codeRow).join('')}</details>`:''}</div>`:''}${isOwner()?` \u0001set\u0002<div class="card"><h2>إعدادات الدفع عبر جيب</h2><div class="qres"><small>هذه البيانات تظهر للطالبة في نافذة «اشتراك جديد».</small></div>
+  ${dl.length?`<details style="margin-top:8px"><summary style="color:var(--mu);font-size:14px">الأكواد المسلَّمة (${dl.length})</summary>${dl.map(codeRow).join('')}</details>`:''}</div>`:''}${isOwner()?` \u0001set\u0002<div class="card"><h2>إعدادات الدفع عبر جيب</h2><div class="qres"><small>هذه البيانات تظهر للطالب/ة في نافذة «اشتراك جديد».</small></div>
   <label class="f">رقم حساب جيب<input id="st-n" inputmode="numeric" style="direction:ltr;text-align:left" value="${esc(pi.jeeb_number||DEF_JEEB)}"></label>
-  <label class="f">رقم واتساب الأدمن (للتواصل مع الطالبات)<input id="st-w" inputmode="numeric" style="direction:ltr;text-align:left" value="${esc(pi.admin_wa||DEF_WA)}" placeholder="مثال: 967779500107"></label>
+  <label class="f">رقم واتساب الأدمن (للتواصل مع الطلبة)<input id="st-w" inputmode="numeric" style="direction:ltr;text-align:left" value="${esc(pi.admin_wa||DEF_WA)}" placeholder="مثال: 967779500107"></label>
   <label class="f">اسم صاحب الحساب (اختياري)<input id="st-nm" value="${esc(pi.jeeb_name||'')}"></label>
-  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الطالبات</div>
+  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الطلبة</div>
   <div class="g2"><label class="f">أسبوعي — بالدولار<input id="st-psw" value="${esc(pSplit(planPrices(pi,'student').w).y)}" placeholder="مثال: 2 دولار"></label><label class="f">أسبوعي — ما يعادله بالريال<input id="st-pswd" value="${esc(pSplit(planPrices(pi,'student').w).d)}" placeholder="مثال: 1000 ريال"></label></div>
   <div class="g2"><label class="f">شهري — بالدولار<input id="st-ps" value="${esc(pSplit(planPrices(pi,'student').m).y)}" placeholder="مثال: 6 دولار"></label><label class="f">شهري — ما يعادله بالريال<input id="st-psd" value="${esc(pSplit(planPrices(pi,'student').m).d)}" placeholder="مثال: 3000 ريال"></label></div>
-  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الأخصائيات</div>
+  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الأخصائيين</div>
   <div class="g2"><label class="f">أسبوعي — بالدولار<input id="st-paw" value="${esc(pSplit(planPrices(pi,'specialist').w).y)}" placeholder="مثال: 2 دولار"></label><label class="f">أسبوعي — ما يعادله بالريال<input id="st-pawd" value="${esc(pSplit(planPrices(pi,'specialist').w).d)}" placeholder="مثال: 1000 ريال"></label></div>
   <div class="g2"><label class="f">شهري — بالدولار<input id="st-pa" value="${esc(pSplit(planPrices(pi,'specialist').m).y)}" placeholder="مثال: 6 دولار"></label><label class="f">شهري — ما يعادله بالريال<input id="st-pad" value="${esc(pSplit(planPrices(pi,'specialist').m).d)}" placeholder="مثال: 3000 ريال"></label></div>
-  <label class="f">رابط التطبيق للطالبات (يظهر في رسالة الكود)<input id="st-u" style="direction:ltr;text-align:left" value="${esc(pi.app_url||'')}"></label>
+  <label class="f">رابط التطبيق للطلبة (يظهر في رسالة الكود)<input id="st-u" style="direction:ltr;text-align:left" value="${esc(pi.app_url||'')}"></label>
   <button class="full" data-act="stsave">حفظ الإعدادات</button><div class="err" id="st-e"></div></div>`:''}${isOwner()?'\u0001team\u0002'+pSAdm():''}`}
 
 /* ===== المشرفون المساعدون: ملخص الحساب + الإحصائيات + إدارة المساعدين ===== */
@@ -1108,7 +1112,7 @@ const packC=c=>{c=c||{};return[(c.groups||[]).map(g=>[g.key,g.n,g.i||'',g.k,g.c,
 function encAcc(u){const o={v:3,u:[[u.name,u.phone,u.user,u.pass,u.active?0:1].concat(u.dev?[u.dev,u.devAt||0]:[])]},fs=packF(A.foods),pc=packC(A.cfg);
  if(fs.length)o.f=fs;if(pc[0].length||pc[1].length)o.c=pc;if((A.hidden||[]).length)o.h=A.hidden;
  const raw=new TextEncoder().encode(JSON.stringify(o)),a='M1.'+b64u(raw),z='M2.'+b64u(lzPack(raw));return z.length<a.length?z:a}
-// كود تحديث الأصناف والمجموعات (يستبدل القائمة القديمة على جهاز الطالبة دون لمس بياناتها ووجباتها)
+// كود تحديث الأصناف والمجموعات (يستبدل القائمة القديمة على جهاز الطالب/ة دون لمس بياناتها ووجباتها)
 function encCat(){const o={v:4,ver:A.pubver||Date.now(),f:packF(A.foods),h:A.hidden||[],c:packC(A.cfg)},raw=new TextEncoder().encode(JSON.stringify(o)),a='M3.'+b64u(raw),z='M4.'+b64u(lzPack(raw));return z.length<a.length?z:a}
 const unF=l=>(l||[]).map(a=>{const x={id:a[0],g:a[1],t:a[2],name:a[3],d:a[4],custom:true};if(a[5]){x.mac={c:a[5][0],p:a[5][1],f:a[5][2]};if(Array.isArray(a[5][3])){x.mac.x=a[5][3];if(a[5][4])x.mac.adj=a[5][4];if(a[5][5])x.mac.xa=a[5][5]}}if(a[6]){const q=a[6];x.rng={k:[q[0],q[1]],def:q[6]?'min':'mid'};if(q[2]>=0)x.rng.p=[q[2],q[3]];if(q[4]>=0)x.rng.f=[q[4],q[5]]}return x});
 const unC=c=>{const rd=q=>{const r={def:q[6]?'min':'mid'};if(q[0]>=0)r.k=[q[0],q[1]];if(q[2]>=0)r.p=[q[2],q[3]];if(q[4]>=0)r.f=[q[4],q[5]];return r};return{groups:(c[0]||[]).map(a=>{const x={key:a[0],n:a[1],i:a[2],k:a[3],c:a[4],p:a[5],f:a[6]};if(a[7])x.rg=rd(a[7]);return x}),types:(c[1]||[]).map(a=>{const x={g:a[0],key:a[1],n:a[2],k:a[3],c:a[4],p:a[5],f:a[6]};if(a[7])x.rg=rd(a[7]);return x})}};
@@ -1142,13 +1146,13 @@ function admExtra(){
   <div class="rrow"><b>دهون (غم)</b><label>من<input id="${p}-fn" type="number" inputmode="decimal" min="0" step="0.5"></label><label>إلى<input id="${p}-fx" type="number" inputmode="decimal" min="0" step="0.5"></label></div>
   <label class="f" style="margin-top:8px">القيمة الافتراضية<select id="${p}-rd"><option value="mid">المنتصف</option><option value="min">الحد الأدنى</option></select></label></div>`;
  const n4=p=>`<div class="g4"><input id="${p}-k" type="number" inputmode="decimal" placeholder="سعرات"><input id="${p}-c" type="number" inputmode="decimal" placeholder="كارب"><input id="${p}-p" type="number" inputmode="decimal" placeholder="بروتين"><input id="${p}-f" type="number" inputmode="decimal" placeholder="دهون"></div>`+rgf(p);
- return `\u0001foods\u0002<div class="card"><h2>المجموعات والأنواع (للأدمن)</h2><div class="qres"><small>معيار الحصة الواحدة وقيمها يحددها الأدمن فقط؛ تتحكم الطالبة بعدد الحصص فقط.</small></div>
+ return `\u0001foods\u0002<div class="card"><h2>المجموعات والأنواع (للأدمن)</h2><div class="qres"><small>معيار الحصة الواحدة وقيمها يحددها الأدمن فقط؛ تتحكم الطالب/ة بعدد الحصص فقط.</small></div>
  ${gs.map(g=>{const G=GR[g];return `<div class="it"><div><b>${G.i} ${esc(G.n)}</b><small>${G.ty?Object.entries(G.ty).map(([k,a])=>`<div class="tyl"><span><b>${esc(a[0])}</b>${k==='base'?'':' — '+a[2]+' كارب ▪ '+a[3]+' بروتين ▪ '+a[4]+' دهون ('+a[1]+' سعرة)'+(a[5]?' · نطاق تقديري':'')}</span><span class="tya">${k==='base'?'':`<button class="del ed" data-act="edt" data-g="${g}" data-t="${k}">✎ تعديل</button>`}${k==='base'?'':(ct.includes(g+'|'+k)&&g0[g]&&g0[g].ty&&g0[g].ty[k]?`<button class="del" data-act="delt" data-g="${g}" data-t="${k}">↺ الأصل</button>`:'')+`<button class="del" data-act="delt" data-m="del" data-g="${g}" data-t="${k}">×</button>`}</span></div>`).join('')+(A.cfg.types||[]).filter(x=>x.g===g&&x.del).map(x=>`<div class="tyl"><span style="color:var(--mu)">محذوف: ${esc(((g0[g]&&g0[g].ty&&g0[g].ty[x.key])||[x.key])[0])}</span><span class="tya"><button class="del ed" data-act="delt" data-g="${g}" data-t="${x.key}">↺ استرجاع</button></span></div>`).join(''):'الحصة: '+G.c+' كارب • '+G.p+' بروتين • '+G.f+' دهون ('+G.k+' سعرة)'+(G.rg?'<br>نطاق تقديري: '+esc(gRtxt({r:G.rg,b:{c:G.c}})):'')}</small></div><span class="gmv"><button class="del" data-act="gmv" data-g="${g}" data-d="-1" aria-label="تحريك للأعلى"${gs.indexOf(g)===0?' disabled style="opacity:.3"':''}>▲</button><button class="del" data-act="gmv" data-g="${g}" data-d="1" aria-label="تحريك للأسفل"${gs.indexOf(g)===gs.length-1?' disabled style="opacity:.3"':''}>▼</button></span>${cg.includes(g)?`<button class="del" data-act="delg" data-g="${g}">×</button>`:''}</div>`}).join('')}
  <div class="f" style="margin-top:12px">إضافة مجموعة جديدة (قيم الحصة الواحدة)</div><div class="g2"><input id="ng-n" placeholder="اسم المجموعة"><input id="ng-i" placeholder="أيقونة (إيموجي)"></div>${n4('ng')}<button class="s full" style="margin-top:8px" data-act="addg">+ إضافة المجموعة</button>
  <div class="f" style="margin-top:14px">إضافة نوع فرعي داخل مجموعة</div><div class="g2"><select id="nt-g">${gs.map(g=>`<option value="${g}">${esc(GR[g].n)}</option>`).join('')}</select><input id="nt-n" placeholder="اسم النوع"></div>${n4('nt')}<div style="font-size:12px;color:var(--mu);margin:4px 0 8px">اتركي القيم فارغة لاستخدام قيم المجموعة.</div><button class="s full" data-act="addt">+ إضافة النوع</button>
  <div class="err" id="cfg-e"></div></div>
- ${isOwner()?`\u0001set\u0002<div class="card"><h2>تجهيز القائمة للنسخ داخل الكود</h2><div class="qres"><small>انسخي النص التالي واستبدلي به الأسطر المقابلة في أول الكود، ثم أرسلي الملف: تعمل الحسابات والأصناف والمجموعات على أجهزة الطالبات مباشرة بلا أي كود نقل.</small></div><button class="s full" data-act="expo">${showCode==='all'?'إخفاء النص':'إظهار النص الجاهز للنسخ'}</button>${showCode==='all'?`<textarea readonly style="min-height:220px;direction:ltr;text-align:left;font-size:12px">${esc(expText())}</textarea>`:''}
- <div class="qres" style="margin-top:10px"><small><b>بعد كل تعديل:</b> الصقي النص أعلاه مكان الأسطر الخمسة في أول الكود (<span dir="ltr">CATALOG_VER · DEFAULT_USERS · EXTRA_FOODS · HIDDEN_FOODS · EXTRA_GROUPS</span>) ثم أرسلي الملف الجديد؛ أول دخول للطالبة ينظّف الأصناف القديمة العالقة على جهازها دون المساس ببياناتها ووجباتها. وبدلاً من تعديل الكود يمكنك إرسال «كود تحديث الأصناف» لتلصقه الطالبة في خانة التفعيل.</small></div>
+ ${isOwner()?`\u0001set\u0002<div class="card"><h2>تجهيز القائمة للنسخ داخل الكود</h2><div class="qres"><small>انسخي النص التالي واستبدلي به الأسطر المقابلة في أول الكود، ثم أرسلي الملف: تعمل الحسابات والأصناف والمجموعات على أجهزة الطلبة مباشرة بلا أي كود نقل.</small></div><button class="s full" data-act="expo">${showCode==='all'?'إخفاء النص':'إظهار النص الجاهز للنسخ'}</button>${showCode==='all'?`<textarea readonly style="min-height:220px;direction:ltr;text-align:left;font-size:12px">${esc(expText())}</textarea>`:''}
+ <div class="qres" style="margin-top:10px"><small><b>بعد كل تعديل:</b> الصقي النص أعلاه مكان الأسطر الخمسة في أول الكود (<span dir="ltr">CATALOG_VER · DEFAULT_USERS · EXTRA_FOODS · HIDDEN_FOODS · EXTRA_GROUPS</span>) ثم أرسلي الملف الجديد؛ أول دخول للطالبة ينظّف الأصناف القديمة العالقة على جهازها دون المساس ببياناتها ووجباتها. وبدلاً من تعديل الكود يمكنك إرسال «كود تحديث الأصناف» لتلصقه الطالب/ة في خانة التفعيل.</small></div>
  <button class="s full" data-act="dlfull" style="margin-top:6px">تنزيل ملف التطبيق الكامل محدّثاً (مطابق لحساب المشرف)</button><div class="mh" id="dl-msg" style="margin-top:4px"></div>
  <button class="s full" data-act="catc" style="margin-top:6px">${showCode==='cat'?'إخفاء كود تحديث الأصناف':'كود تحديث الأصناف والمجموعات'}</button>${showCode==='cat'?`<textarea id="xc-cat" readonly style="min-height:90px;direction:ltr;text-align:left;font-size:12px">${esc(encCat())}</textarea><button class="s full" data-act="cpy" data-id="cat" style="margin-top:6px">نسخ الكود</button>`:''}</div>`:''}`}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='l-p'||e.target.id==='l-u'))doLogin();else if(e.key==='Enter'&&(e.target.id==='st-user'||e.target.id==='st-code'))stfLogin()});
@@ -1507,12 +1511,12 @@ function prHTML(){
  <div class="pw-id"><div class="nm"><small>اسم المريض</small><b>${nm?esc(nm):'&nbsp;'}</b></div><div><small>العمر</small></div><div><small>الطول</small></div><div><small>الوزن</small></div></div>
  ${cards?`<div class="pw-g">${cards}</div>`:'<div class="pr-e">لا توجد أصناف موزّعة على الوجبات.</div>'}
  <div class="pc-nb"><b>ملاحظات وتعليمات</b><i></i><i></i></div>
- <div class="pc-sg"><span>أخصائية التغذية</span><span>التوقيع / الختم</span></div>
- <div class="pc-f">جدول إرشادي، يُتّبع حسب توجيهات أخصائية التغذية · مِقدار ${location.host?'· '+esc(location.host):''}</div></div>`}
+ <div class="pc-sg"><span>أخصائي/ة التغذية</span><span>التوقيع / الختم</span></div>
+ <div class="pc-f">جدول إرشادي، يُتّبع حسب توجيهات أخصائي/ة التغذية · مِقدار ${location.host?'· '+esc(location.host):''}</div></div>`}
 function printPlan(){
  const {per}=totals();if(!Object.values(per).some(x=>x.n>0)){toast('حددي حصصاً وصنّفيها على الوجبات أولاً',2600,1);return}
  let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
- p.innerHTML=prHTML();const t=document.title;document.title='جدول-وجبات'+(prName.trim()?'-'+prName.trim():'');
+ p.innerHTML=mwG(prHTML());const t=document.title;document.title='جدول-وجبات'+(prName.trim()?'-'+prName.trim():'');
  setTimeout(()=>{try{window.print()}catch(e){toast('تعذّرت الطباعة من هذا المتصفح',2600,1)}setTimeout(()=>{document.title=t},800)},120)}
 
 function mealTiles(D,tk){return '<div class="mt2w">'+MEALS.map(([k,n,ic],i)=>{const m=D[i],p=tk?Math.round(m.k/tk*100):0;return `<button type="button" class="mt2${i===mSel?' on':''}" data-act="msel" data-i="${i}"><span class="mt2i">${ic}</span><b>${n}</b><span class="mt2k">${R(m.k)}</span><i class="mt2b"><u style="width:${p}%"></u></i><small>${p}%</small></button>`}).join('')+`<button type="button" class="mt2 mtall${mSel>=MEALS.length?' on':''}" data-act="msel" data-i="${MEALS.length}"><span class="mt2i">📋</span><b>الجدول الكلي</b><small>كل الوجبات في جدول واحد</small></button></div>`}
@@ -1566,7 +1570,7 @@ function wcRetry(){(S.wlog||[]).filter(e=>!e.s).slice(0,10).forEach(wcPush)}
 /* v73: قياسات المشرف — قراءة واحدة لكل يوم (آخر تحديث في اليوم) + سجل المستخدم */
 function measDays(r){const rows=((r&&r.rows)||[]).filter(e=>+e.waist_cm>0).map(e=>({t:new Date(e.measured_at).getTime(),wc:+e.waist_cm,w:e.weight_kg?+e.weight_kg:0,h:e.height_cm?+e.height_cm:0,sx:e.sex||''})).sort((a,b)=>a.t-b.t),m={},c={};
  rows.forEach(e=>{const k=wcDay(e.t);c[k]=(c[k]||0)+1;m[k]=e});return Object.keys(m).map(k=>Object.assign({},m[k],{n:c[k]})).sort((a,b)=>a.t-b.t)}
-function measHtml(r){const L=measDays(r);if(!L.length)return '<div class="qres"><small>لا توجد قياسات مسجّلة لهذه المشتركة بعد.</small></div>';
+function measHtml(r){const L=measDays(r);if(!L.length)return '<div class="qres"><small>لا توجد قياسات مسجّلة لهذه المشترك/ة بعد.</small></div>';
  const f=L[0],l=L[L.length-1],hh=l.h||f.h||0,sx=l.sx||f.sx||'f',multi=L.length>1,dd=multi?+(l.wc-f.wc).toFixed(1):null;
  return `<div class="wcc"><div class="mx"><div><b dir="ltr">${f.wc}</b><span>${multi?'أول قياس':'قياس البداية'}</span><small>${hDate(f.t)}${f.n>1?' • عُدّل في نفس اليوم':''}</small></div>${multi?`<div><b dir="ltr">${l.wc}</b><span>آخر قياس</span><small>${hDate(l.t)}${l.n>1?' • عُدّل في نفس اليوم':''}</small></div>`:''}</div>${multi?`<div class="dl"><span>الفرق منذ أول قياس</span><b class="${dd>0?'up':dd<0?'dn':''}"><span dir="ltr">${(dd>0?'+':dd<0?'−':'')+Math.abs(dd)}</span> سم</b></div>`:'<div class="mh" style="font-size:12.5px;margin-top:8px">قياس واحد حتى الآن — لا يظهر فرق قبل تسجيل قياس لاحق.</div>'}${multi?wcChart(L):''}<h3>التقييم</h3><div class="lg"><span>التقييم (WHO)</span><b>${wcLv(sx,l.wc)[0]}</b></div>${hh?`<div class="lg"><span>نسبة الخصر ÷ الطول</span><b dir="ltr">${(l.wc/hh).toFixed(2)}</b></div>`:''}<h3>السجل</h3>${L.slice().reverse().map(e=>`<div class="lg"><span>${hDate(e.t)}${e.w?` <i>• ${e.w} كجم</i>`:''}</span><b><span dir="ltr">${e.wc}</span> سم</b></div>`).join('')}</div>`}
 function ulogHtml(u,r,cs){const now=Date.now(),ex=u.exp&&u.exp<now,tr=u.td&&u.td!==7,
@@ -1578,7 +1582,7 @@ function ulogHtml(u,r,cs){const now=Date.now(),ex=u.exp&&u.exp<now,tr=u.td&&u.td
  let cb;
  if(!cs||cs.ok===false)cb='<div class="warn">تعذّر جلب عدد الحالات. تأكدي من تشغيل ملف v63.sql في Supabase.</div>';
  else{const n=(cs.cases||[]).length;cb='<div class="qres"><small><b>عدد الحالات المستخدمة:</b> '+n+'</small></div>'}
- return '<h2>سجل '+esc(u.name||'المشتركة')+'</h2><div class="qres"><small><b>حالة الاشتراك:</b> '+stt+' • '+typ+(u.exp?' • '+(ex?'انتهى في ':'ينتهي في ')+fdate(u.exp):'')+'</small></div>'+
+ return '<h2>سجل '+esc(u.name||'المشترك/ة')+'</h2><div class="qres"><small><b>حالة الاشتراك:</b> '+stt+' • '+typ+(u.exp?' • '+(ex?'انتهى في ':'ينتهي في ')+fdate(u.exp):'')+'</small></div>'+
  cb+
  (L.length?'<h3 style="font-size:14px;margin:14px 0 6px;color:var(--g2)">نشاط الحساب</h3>'+L.map(e=>'<div class="lg"><span>'+hDate(e.t)+'</span><b>'+e.a+'</b></div>').join(''):'')+
  '<div class="acts"><button class="s" data-act="sclose">إغلاق</button></div>'}
@@ -1763,11 +1767,11 @@ function prCaseHtml(c){
  <div class="pc-h">سجل المتابعة</div>
  <table class="pc-t"><thead><tr><th style="width:11%">الزيارة</th><th style="width:13%">التاريخ</th><th style="width:11%">الوزن (كجم)</th><th style="width:13%">التغيّر</th><th style="width:11%">الخصر (سم)</th><th style="width:10%">السعرات</th><th>ملاحظات</th></tr></thead>${rows}</table>
  <div class="pc-nb"><b>ملاحظات وتوصيات</b><i></i><i></i></div>
- <div class="pc-sg"><span>أخصائية التغذية</span><span>التوقيع / الختم</span></div>
- <div class="pc-f">ملف إرشادي، يُتّبع حسب توجيهات أخصائية التغذية · مِقدار ${location.host?'· '+esc(location.host):''}</div></div>`}
+ <div class="pc-sg"><span>أخصائي/ة التغذية</span><span>التوقيع / الختم</span></div>
+ <div class="pc-f">ملف إرشادي، يُتّبع حسب توجيهات أخصائي/ة التغذية · مِقدار ${location.host?'· '+esc(location.host):''}</div></div>`}
 function printCase(id){const c=cget(id);if(!c)return;
  let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
- p.innerHTML=prCaseHtml(c);const t=document.title;document.title='ملف-حالة-'+c.name;
+ p.innerHTML=mwG(prCaseHtml(c));const t=document.title;document.title='ملف-حالة-'+c.name;
  setTimeout(()=>{try{window.print()}catch(e){toast('تعذّرت الطباعة من هذا المتصفح',2600,1)}setTimeout(()=>{document.title=t},800)},120)}
 function mealNames(m){const names=[];Object.entries(m.g).forEach(([g,x])=>{x.items.forEach(y=>{const f=y.f,nm=(VEGS[f.id]&&g==='veg')?vegLbl(f.id):f.name;if(nm&&names.indexOf(nm)<0)names.push(nm)});if(x.rest>0){const nm=GR[g].n+(GR[g].ty&&x.t&&!isGen(g,x.t)?' · '+tn(g,x.t):'');if(names.indexOf(nm)<0)names.push(nm)}});return names}
 function mealSumCard(D){const T=D.reduce((a,m)=>({k:a.k+m.k,c:a.c+m.c,p:a.p+m.p,f:a.f+m.f}),{k:0,c:0,p:0,f:0});
@@ -1812,6 +1816,7 @@ function pMe(){
  ${isAdm()?'':(()=>{const x=who();return x&&x.exp?`<div class="card"><h2>اشتراكك</h2><div class="kv"><span>ينتهي في</span><b>${fdate(x.exp)}</b></div><div class="kv"><span>المتبقي</span><b>${Math.max(0,Math.ceil((x.exp-Date.now())/864e5))} يوم</b></div></div>`:''})()}
  ${isAdm()?'':`<div class="card"><h2>تحديث قائمة الأصناف</h2><div class="qres"><small>إن ظهر لديكِ صنف قديم أو كسر غير صحيح، اضغطي لإعادة تحميل قائمة الأصناف والمجموعات المضمّنة في هذه النسخة. وجباتك وبياناتك وأصنافك الخاصة لا تتأثر.</small></div><button class="s full" data-act="rstcat">إعادة تحميل قائمة الأصناف</button><div class="mh" id="rst-m"></div></div>`}
 <button class="full" data-act="newcase">＋ حالة جديدة (تصفير الجدول والبيانات)</button><div class="mh" style="font-size:12px;color:var(--mu);margin:6px 0 12px;text-align:center">يُصفَّر الجدول والبيانات لتبدأي بملف فارغ. لحفظ حالة ومتابعتها استخدمي تبويب «حالاتي».</div>
+ <div class="gsel" role="group" aria-label="الصيغة"><button type="button" data-act="setg" data-v="f" class="${G==='f'?'on':''}">أنثى</button><button type="button" data-act="setg" data-v="m" class="${G==='m'?'on':''}">ذكر</button></div>
  <button class="r full" data-act="logout">تسجيل الخروج</button>`;
 }
 function staffBar(sp){const nm=(who()||{}).name||'';
@@ -1882,11 +1887,11 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='md'){shift(b.dataset.g,b.dataset.i,+b.dataset.m,-1,1e9);save();rr()}
  else if(a==='wcadd'){const v=+($('#wc-in')||{}).value;if(!wcAdd(v,S.profile&&S.profile.w)){const e=$('#wc-e');if(e)e.textContent='أدخلي قيمة بين 40 و250 سم.';return}rr()}
 
- else if(a==='ulog'){const id=b.dataset.id,u=A.users.find(x=>x.id===id);if(!u)return;const d=$('#sdlg');d.innerHTML='<h2>سجل '+esc(u.name||'المشتركة')+'</h2><div class="qres"><small>جارٍ التحميل…</small></div><div class="acts"><button class="s" data-act="sclose">إغلاق</button></div>';dOpen(d);
+ else if(a==='ulog'){const id=b.dataset.id,u=A.users.find(x=>x.id===id);if(!u)return;const d=$('#sdlg');d.innerHTML='<h2>سجل '+esc(u.name||'المشترك/ة')+'</h2><div class="qres"><small>جارٍ التحميل…</small></div><div class="acts"><button class="s" data-act="sclose">إغلاق</button></div>';dOpen(d);
   rpc('admin_list_cases',{p_admin:ADM_PASS,p_sub_id:id}).catch(()=>null).then(r=>{d.innerHTML=ulogHtml(u,r,r)})}
- else if(a==='meas'){const id=b.dataset.id,u=A.users.find(x=>x.id===id);if(!u)return;const d=$('#sdlg');d.innerHTML='<h2>قياسات '+esc(u.name||'المشتركة')+'</h2><div class="qres"><small>جارٍ التحميل…</small></div><div class="acts"><button class="s" data-act="sclose">إغلاق</button></div>';dOpen(d);
+ else if(a==='meas'){const id=b.dataset.id,u=A.users.find(x=>x.id===id);if(!u)return;const d=$('#sdlg');d.innerHTML='<h2>قياسات '+esc(u.name||'المشترك/ة')+'</h2><div class="qres"><small>جارٍ التحميل…</small></div><div class="acts"><button class="s" data-act="sclose">إغلاق</button></div>';dOpen(d);
   rpc('admin_list_measurements',{p_admin:ADM_PASS,p_sub_id:id}).then(r=>{const body=!r||r.ok===false?'<div class="warn">تعذّر جلب القياسات. تأكدي من تشغيل ملف v61.sql في Supabase.</div>':measHtml(r);
-   d.innerHTML='<h2>قياسات '+esc(u.name||'المشتركة')+'</h2>'+body+'<div class="acts"><button class="s" data-act="ulog" data-id="'+esc(id)+'">رجوع للسجل</button><button class="s" data-act="sclose">إغلاق</button></div>'}).catch(()=>{d.innerHTML='<h2>قياسات</h2><div class="warn">تعذّر الاتصال بالسحابة.</div><div class="acts"><button class="s" data-act="sclose">إغلاق</button></div>'})}
+   d.innerHTML='<h2>قياسات '+esc(u.name||'المشترك/ة')+'</h2>'+body+'<div class="acts"><button class="s" data-act="ulog" data-id="'+esc(id)+'">رجوع للسجل</button><button class="s" data-act="sclose">إغلاق</button></div>'}).catch(()=>{d.innerHTML='<h2>قياسات</h2><div class="warn">تعذّر الاتصال بالسحابة.</div><div class="acts"><button class="s" data-act="sclose">إغلاق</button></div>'})}
  else if(a==='newcase')arm(b,()=>{S.ex={items:{},q:{}};S.mv={};S.profile=null;editing=true;qz=null;fg=null;fadj=null;save();page='me';anim=true;render();scrollTo(0,0)})
  else if(a==='cnew'){cmode='form';cid=null;rr();scrollTo(0,0)}
  else if(a==='copen'){cmode='det';cid=b.dataset.id;rr();scrollTo(0,0)}
@@ -1953,7 +1958,7 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='recover')doRecover();
  else if(a==='impc'){const c=String($('#l-c').value||'').split(/[^A-Za-z0-9]+/).filter(Boolean);if(c.length>1)c.push(c.join(''));doLogin(c.length?c:['']) }
  else if(a==='cpy'){const t=$('#xc-'+b.dataset.id);if(t){t.focus();t.select();try{t.setSelectionRange(0,t.value.length)}catch(x){}let ok=false;try{ok=document.execCommand('copy')}catch(x){}try{if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t.value)}catch(x){}b.textContent='تم النسخ ✓'}}
- else if(a==='logout'){{const x=who();if(x&&!x.admin){try{rpc('log_event',{p_code:x.pass,p_device:devId(),p_action:'logout',p_details:{}}).catch(()=>{})}catch(e){}}if(x&&x.admin){ADM_PASS='';try{sessionStorage.removeItem('miqdar_adm')}catch(e){}cloudReady=false;clearTimeout(pubT);A.perms=null;A.sname='';A.role=''}stfMode=false}A.sess=null;saveA();open=null;page='home';qz=null;render()}
+ else if(a==='setg'){setG(b.dataset.v)}else if(a==='logout'){{const x=who();if(x&&!x.admin){try{rpc('log_event',{p_code:x.pass,p_device:devId(),p_action:'logout',p_details:{}}).catch(()=>{})}catch(e){}}if(x&&x.admin){ADM_PASS='';try{sessionStorage.removeItem('miqdar_adm')}catch(e){}cloudReady=false;clearTimeout(pubT);A.perms=null;A.sname='';A.role=''}stfMode=false}A.sess=null;saveA();open=null;page='home';qz=null;render()}
  
  else if(a==='cancelu'){admEdit=null;render()}
  else if(a==='editu'){admEdit=b.dataset.id;admTab='subs';render();scrollTo(0,0)}
@@ -2042,7 +2047,29 @@ if($('#a-rt').checked){const rg=rgRead();if(rg.e){$('#a-e').textContent=rg.e;ret
 function startCloud(){const x=who();if(x&&x.admin)adminSync();else if(x)syncCat();
  setInterval(()=>{if(document.hidden)return;const y=who();if(y&&!y.admin)syncCat()},90000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){const y=who();if(y&&!y.admin)syncCat()}})}
-render();startCloud();try{setTimeout(wcRetry,4000);setTimeout(()=>{casesRetry();casesPull()},3500)}catch(e){}
+
+/* ===== صيغة الخطاب: أنثى (الافتراضي) / ذكر — تحويل تلقائي للنصوص الظاهرة، تُحفظ على الجهاز فقط ===== */
+let G=(lsGet('miq_g')==='m')?'m':'f';
+const MWD={'أدخلي':'أدخل','أرسلي':'أرسل','أرفقي':'أرفق','أضيفي':'أضف','أعيدي':'أعد','أكملي':'أكمل','ابحثي':'ابحث','اتركي':'اترك','اختاري':'اختر','ارجعي':'ارجع','استخدمي':'استخدم','استبدلي':'استبدل','اسحبي':'اسحب','اضغطي':'اضغط','اطلبي':'اطلب','افتحي':'افتح','اكتبي':'اكتب','الصقي':'الصق','انتظري':'انتظر','انسخي':'انسخ','انشري':'انشر','انقلي':'انقل','تأكدي':'تأكد','تابعي':'تابع','تبدئي':'تبدأ','تحددي':'تحدد','تحققي':'تحقق','تختاري':'تختار','تخططي':'تخطط','تزيدي':'تزيد','تشاركي':'تشارك','تواصلي':'تواصل','تتابعي':'تتابع','تتابعين':'تتابع','تحددين':'تحدد','تحسبي':'تحسب','جرّبي':'جرّب','حاولي':'حاول','حددي':'حدد','حدّثي':'حدّث','حمّلي':'حمّل','حوّلي':'حوّل','راجعي':'راجع','زيدي':'زد','شغّلي':'شغّل','عدّلي':'عدّل','فعّلي':'فعّل','قلّلي':'قلّل','وزّعي':'وزّع','صنّفي':'صنّف','ولّدي':'ولّد','تبدأي':'تبدأ','أنتِ':'أنت','بكِ':'بك','لكِ':'لك','لديكِ':'لديك','حسابكِ':'حسابك','اشتراككِ':'اشتراكك','أرسلتِ':'أرسلتَ','تجاوزتِ':'تجاوزتَ','غيّرتِ':'غيّرتَ','كتبتِ':'كتبتَ','جاهزة':'جاهز','داخلة':'داخل','طالبة':'طالب','الطالبة':'الطالب','طالبات':'طلبة','أخصائية':'أخصائي','الأخصائية':'الأخصائي','أخصائيات':'أخصائيين','الأخصائيات':'الأخصائيين','مشتركة':'مشترك','مستخدمة':'مستخدم','المستخدمة':'المستخدم','مشرفة':'مشرف'};
+const MWPF=['و','ف','ل','ول','فل','ب','وب','ك'];
+function mwTok(w){if(MWD[w])return MWD[w];
+ let m=w.match(/^(ه|ها|هم)$/);
+ for(const sx of ['ها','ه','هم']){if(w.length>sx.length+2&&w.endsWith(sx)){const b=w.slice(0,-sx.length);if(MWD[b])return MWD[b]+sx;for(const pf of MWPF){if(b.startsWith(pf)&&MWD[b.slice(pf.length)])return pf+MWD[b.slice(pf.length)]+sx}}}
+ for(const pf of MWPF){if(w.startsWith(pf)&&MWD[w.slice(pf.length)])return pf+MWD[w.slice(pf.length)]}
+ return w}
+function mw(t){return typeof t==='string'&&t?t.replace(/[ء-يً-ْ]+/g,mwTok).replace(/(\S)ِ(?=\s|$|[،.؟!:])/g,'$1'):t}
+const mwG=t=>G==='m'?mw(t):t;
+const mwN=new WeakMap();
+function mwNode(n){const v=n.nodeValue;let r=mwN.get(n);const o=(r&&v===r.c)?r.o:v;const c=G==='m'?mw(o):o;if(c!==v)n.nodeValue=c;mwN.set(n,{o,c})}
+const MWA=['placeholder','title','aria-label','value'];
+function mwEl(el){if(!el||el.nodeType!==1)return;MWA.forEach(at=>{if(!el.hasAttribute(at)||(at==='value'&&el.tagName!=='BUTTON'))return;let r=el.__mw||(el.__mw={});const v=el.getAttribute(at),k=r[at],o=(k&&v===k.c)?k.o:v,c=G==='m'?mw(o):o;if(c!==v)el.setAttribute(at,c);r[at]={o,c}})}
+function mwWalk(root){if(!root)return;if(root.nodeType===3){mwNode(root);return}if(root.nodeType!==1)return;if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(root.tagName))return;mwEl(root);const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeType===3){if(!/^(SCRIPT|STYLE)$/.test(n.parentNode.tagName))mwNode(n)}else mwEl(n)}}
+let mwBusy=false;
+const mwOb=new MutationObserver(ms=>{if(mwBusy)return;mwBusy=true;try{ms.forEach(m=>{if(m.type==='childList')m.addedNodes.forEach(mwWalk);else if(m.type==='characterData')mwNode(m.target);else if(m.type==='attributes')mwEl(m.target)})}catch(e){}mwBusy=false});
+function mwStart(){try{mwOb.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:MWA});mwWalk(document.body)}catch(e){}}
+function setG(v){G=(v==='m')?'m':'f';lsSet('miq_g',G);mwBusy=true;try{mwWalk(document.body)}catch(e){}mwBusy=false;render()}
+
+mwStart();render();startCloud();try{setTimeout(wcRetry,4000);setTimeout(()=>{casesRetry();casesPull()},3500)}catch(e){}
 (function(){try{const m=/^#staff=(.+)~([A-Za-z0-9]{4,24})$/.exec(location.hash||'');if(!m)return;history.replaceState(null,'',location.pathname+location.search);
  const u=decodeURIComponent(m[1]);if(A.sess==='admin'&&ADM_PASS)return;stfMode=true;render();const a=$('#st-user'),b=$('#st-code');if(a&&b){a.value=u;b.value=m[2];stfLogin()}}catch(e){}})();
 /* ===== custom select (bottom sheet) ===== */
