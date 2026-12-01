@@ -6,6 +6,13 @@
 <title>مِقدار | MIQDAR – حساب السعرات والماكروز والبدائل الغذائية</title>
 <meta name="description" content="مِقدار | MIQDAR — غذاؤك محسوب، واختياراتك أذكى">
 <meta name="theme-color" content="#44602F">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مِقدار">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&family=Cormorant+Garamond:wght@600;700&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@600;700&family=Cormorant+Garamond:wght@600;700&display=swap"></noscript>
 <style>
@@ -210,6 +217,7 @@ h1{color:#3F5A2B}
 .rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:0 0 6px}.rule i{height:1px;flex:1;max-width:70px;background:linear-gradient(90deg,transparent,#CBA96B)}.rule i:last-child{background:linear-gradient(270deg,transparent,#CBA96B)}
 .rule span{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;letter-spacing:.55em;color:#8E7442;font-size:15px;padding-inline-start:.55em}
 .lt{margin:6px 0 0;font-size:24px}.ls2{margin:2px 0 14px;color:var(--mu);font-size:14px}
+.exb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:11px 14px;border-radius:16px;border:1px solid rgba(201,160,78,.6);background:linear-gradient(135deg,#FBF3DC,#F6E8C2);color:#5A4313}.exb .exm{flex:1 1 200px;font-size:13.5px;line-height:1.7;font-weight:600}.exb .exm b{font-weight:800;color:#3F2F0A}.exb .exa{display:flex;gap:8px}.exb button{width:auto;padding:7px 16px;border-radius:999px;font-size:13px}.exb button.s{background:transparent;border:1px solid rgba(90,67,19,.35);color:#5A4313}
 .gsel{display:flex;gap:6px;justify-content:center;margin:2px auto 12px}.gsel button{flex:0 0 auto;min-width:84px;padding:7px 18px;border-radius:999px;border:1px solid rgba(184,147,74,.55);background:#fff;color:var(--mu,#6b6355);font:inherit;font-size:13px;cursor:pointer}.gsel button.on{background:linear-gradient(135deg,#3C5A32,#4A6634);color:#fff;border-color:#4A6634}
 .lgc .gsel button{padding:7px 18px;width:auto}
 .lgc label.f{text-align:right}.lgc input{border-radius:999px;padding:12px 16px}.lgc button{border-radius:999px;padding:12px}
@@ -797,7 +805,7 @@ ${pWho()}${pStats()}${can('activate')?`\u0001subs\u0002<div class="card"><h2>${a
  <div class="err" id="u-e"></div><div class="acts"><button data-act="saveu">${admEdit?'حفظ التعديل':'إضافة المشترك'}</button>${admEdit?'<button class="s" data-act="cancelu">إلغاء</button>':''}</div></div>
 `:''}${canAny('activate','codes','stats')?`\u0001subs\u0002<div class="card"><h2>الاشتراكات (${A.users.length})</h2><button class="s full" data-act="refu" style="margin-bottom:8px">تحديث القائمة من السحابة</button>
  ${uBar()}${A.users.length?uBase().filter(u=>uFil==='all'||uCat(u)===uFil).map(u=>{const now=Date.now(),ex=u.exp&&u.exp<now,st=!u.active?['موقوف','background:var(--rd2);color:#B04A43']:ex?['منتهٍ','background:var(--rd2);color:#B04A43']:['مفعّل',''];
-  return `<div class="fi"><div><b>${esc(u.name)||'(بدون اسم)'}</b><span class="bd" style="${st[1]}">${st[0]}</span>${u.td&&u.td!==7?'<span class="bd" style="background:#F6E7BF;color:#8A6A1F">يومان تجربة</span>':u.td===7?'<span class="bd" style="background:#E6EEDB;color:#44602F">اشتراك أسبوع</span>':''}<small>${esc(u.phone)}${canAny('activate','codes')?` • الكود: <span dir="ltr" style="font-weight:700">${esc(u.pass)}</span>`:''}</small><small>${u.exp?(ex?'انتهى في ':'ينتهي في ')+fdate(u.exp)+(ex?'':' (متبقي '+Math.max(0,Math.ceil((u.exp-now)/864e5))+' يوم)'):'لم يُفعَّل بعد — تبدأ المدة ('+(u.td===7?'أسبوع':u.td?'يومان تجربة':(u.months||2)+' شهر')+') من أول تفعيل'}</small><small>${u.dev?'🔒 مرتبط بـ '+(u.dev2?'جهازين (الحد الأقصى)':'جهاز (يسمح بجهاز ثانٍ)')+' منذ '+fdate(u.devAt):'🔓 غير مرتبط بجهاز'}${u.seen?' • آخر ظهور '+fdate(u.seen):''}</small>${u.by?`<small>✅ بواسطة: <b>${esc(u.by)}</b></small>`:''}</div>
+  return `<div class="fi"><div><b>${esc(u.name)||'(بدون اسم)'}</b><span class="bd" style="${st[1]}">${st[0]}</span>${u.td&&u.td!==7?'<span class="bd" style="background:#F6E7BF;color:#8A6A1F">يومان تجربة</span>':u.td===7?'<span class="bd" style="background:#E6EEDB;color:#44602F">اشتراك أسبوع</span>':''}<small>${esc(u.phone)}${canAny('activate','codes')?` • الكود: <span dir="ltr" style="font-weight:700">${esc(u.pass)}</span>`:''}</small><small>${u.exp?(ex?'انتهى في ':'ينتهي في ')+fdate(u.exp)+(ex?'':' (متبقي '+Math.max(0,Math.ceil((u.exp-now)/864e5))+' يوم)'):'لم يُفعَّل بعد — تبدأ المدة ('+(u.td===7?'أسبوع':u.td?'يومان تجربة':(u.months||2)+' شهر')+') من أول تفعيل'}</small><small>${u.dev?'🔒 مرتبط بـ '+(u.dev2?'جهازين (الحد الأقصى)':'جهاز (يسمح بجهاز ثانٍ)')+' منذ '+fdate(u.devAt):'🔓 غير مرتبط بجهاز'}${u.seen?' • آخر ظهور '+fdate(u.seen):''}</small>${u.by?`<small>✅ بواسطة: <b>${esc(u.by)}</b></small>`:''}${renU===u.id?renBox(u):''}</div>
  ${can('activate')?`<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="s" data-act="editu" data-id="${u.id}">تعديل</button><button class="s" data-act="ulog" data-id="${u.id}">السجل</button>${u.dev?`<button class="s" data-act="unb" data-id="${u.id}">فك ارتباط الأجهزة</button>`:''}${u.exp?'':`<button class="s" data-act="cwa" data-id="${u.id}">واتساب</button>`}<button class="s" data-act="renu" data-id="${u.id}">تجديد</button><button class="s" data-act="togu" data-id="${u.id}">${u.active?'إيقاف':'تفعيل'}</button><button class="s" data-act="newc" data-id="${u.id}">كود جديد</button>${isOwner()?`<button class="r" data-act="delu" data-id="${u.id}">حذف</button>`:''}</div>`:''}</div>`}).join(''):'<div style="color:var(--mu);text-align:center;padding:10px">لا توجد اشتراكات بعد.</div>'}</div>`:''}
  ${can('stats')?`\u0001stat\u0002<div class="card"><h2>سجل النشاط</h2><button class="s full" data-act="logs">${admLogs?'تحديث السجل':'عرض آخر النشاطات'}</button>${admLogs?(admLogs.length?`<div style="margin-top:8px;max-height:260px;overflow:auto">${admLogs.map(l=>`<div class="fi" style="padding:6px 0"><div><b>${esc(l.name||'—')}</b><span class="bd">${esc(l.action)}</span><small>${fdate(l.created_at)} ${new Date(l.created_at).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})}</small></div></div>`).join('')}</div>`:'<div class="mh">لا يوجد نشاط بعد.</div>'):''}</div>`:''}`}
 /* بطاقة الإعلان: رسم مباشر على canvas (بدون مكتبات أو صور خارجية) */
@@ -873,6 +881,8 @@ function toast(m,ms,er){const o=document.querySelector('.toast');if(o)o.remove()
 async function copyTxt(t){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);return true}}catch(e){}
  try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.focus();a.select();a.setSelectionRange(0,t.length);const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}}
 const appUrl=()=>((payInfo&&payInfo.app_url)||'').trim()||location.origin+location.pathname;
+let renU=null;
+function renBox(u){const cur=u.td?(u.td===2?0:-u.td):(u.months||2);const o=[[0,'يومان تجربة'],[-7,'أسبوع'],[1,'شهر'],[2,'شهران'],[3,'3 أشهر'],[6,'6 أشهر'],[12,'سنة']];return `<div style="margin-top:8px;padding:10px;border:1px solid var(--bd,#d9cfae);border-radius:12px;background:rgba(214,177,92,.10)"><label class="f" style="margin:0">مدة التجديد<select id="ren-m">${o.map(x=>`<option value="${x[0]}"${x[0]===cur?' selected':''}>${x[1]}</option>`).join('')}</select></label><small style="display:block;margin:6px 0">تبدأ المدة من لحظة التجديد.</small><div style="display:flex;gap:6px"><button class="s" data-act="renok" data-id="${u.id}">تأكيد التجديد</button><button class="s" data-act="renx">إلغاء</button></div></div>`}
 const mLbl=m=>m===1?'شهر':m===2?'شهران':m<=10?m+' أشهر':m+' شهراً';
 const tdLbl=d=>d===1?'يوم':d===2?'يومان':d===7?'أسبوع':d+' أيام';
 function codeMsg(code,name,trial,months){return 'مرحباً '+(name?name+' ':'')+'🌿\nتم قبول الاشتراك في تطبيق مِقدار | MIQDAR ✅\n\n🔑 كود الاشتراك: '+code+'\n⏳ مدة الاشتراك: '+(+trial===7?'أسبوع':trial?'يومان (تجربة مجانية)':mLbl(+months||2))+' (تبدأ من لحظة أول تفعيل للكود، وليس من تاريخ إرساله)\n\nطريقة التفعيل:\n1) فتح الرابط: '+appUrl()+'\n2) كتابة الكود في خانة «كود الاشتراك / كلمة المرور» ثم الضغط على «دخول».\n\n⚠️ الكود يعمل على جهازين كحد أقصى، يُرجى عدم مشاركته مع أحد.'}
@@ -1272,7 +1282,14 @@ function autoPlan(t){const K=t.k,tr=(a,b,c)=>K<1600?a:K<2400?b:c,rd=x=>Math.max(
  // 4) الدهون من السعرات والدهون المتبقية
  if(has('fat')){const remK=K-sum('k',['starch','veg','fruit','milk','meat']),remF=t.f-sum('f',['starch','veg','fruit','milk','meat']),a=v.fat.k>0?remK/v.fat.k:0,b=v.fat.f>0?remF/v.fat.f:a;o.fat=rd(Math.min(a,b))}else o.fat=0;
  return o}
-function autoApply(t){const o=autoPlan(t),e=ex();Object.keys(o).forEach(g=>{if(!GR[g])return;let sm=0;Object.entries(e.items).forEach(([id,n])=>{const f=byId(id);if(f&&n>0)sm+=n*pIn(f,g)});qg(g).n=Math.max(o[g],+sm.toFixed(2))});e.sug=true;S.mv={};save()}
+function autoApply(t){const o=autoPlan(t),e=ex();Object.keys(o).forEach(g=>{if(!GR[g])return;let sm=0;Object.entries(e.items).forEach(([id,n])=>{const f=byId(id);if(f&&n>0)sm+=n*pIn(f,g)});qg(g).n=Math.max(o[g],+sm.toFixed(2))});e.sug=true;e.ab=1;S.mv={};save()}
+/* موازنة تلقائية: بعد التوزيع التقريبي، أي تغيير في نوع الدسم أو عدد حصص الحليب/اللحوم يُعوَّض من الدهون ثم النشويات ليبقى مجموع السعرات والدهون كما كان */
+function autoBal(g,fn){const e=ex();if(!e.ab||(g!=='milk'&&g!=='meat')||!GR.fat||!GR.starch){fn();return}
+ const t0=totals().T;fn();let t1=totals().T;const out=[];
+ const step=(gr,d,u)=>{if(!(u>0)||!(Math.abs(d)>0))return 0;const q=qg(gr),sm=Math.max(0,(totals().per[gr]||{sum:0}).sum||0),s=Math.round(d/u*2)/2;if(!s)return 0;const nn=Math.max(sm,Math.min(40,+(q.n-s).toFixed(2))),ch=+(q.n-nn).toFixed(2);if(!ch)return 0;q.n=nn;q.au=0;delete q.base;return ch};
+ const cf=step('fat',t1.f-t0.f,gv('fat',qg('fat').t).f);if(cf)out.push('الدهون '+(cf>0?'−':'+')+nf(Math.abs(cf)));
+ t1=totals().T;const cs=step('starch',t1.k-t0.k,gv('starch',qg('starch').t).k);if(cs)out.push('النشويات '+(cs>0?'−':'+')+nf(Math.abs(cs)));
+ if(out.length)toast('موازنة تلقائية للسعرات: '+out.join(' • '),3600)}
 function autoBox(t,T,per){const e=ex();let h=`<div class="autod"><button type="button" class="s full" data-act="autod">✨ توزيع تقريبي للحصص</button></div>`;if(!e.sug)return h;
  const ch=Object.keys(GR).filter(g=>per[g]&&per[g].N>0).map(g=>`<span class="sgc">${GR[g].i} ${esc(GR[g].n)} <b>${nf(per[g].N)}</b></span>`).join(''),d=(a,b)=>fm(a)+' من '+fm(b);
  return `<div class="sug"><b>توزيع تقريبي مقترح</b><p>بُني على سعراتك وماكروزك المستهدفة: خضار وفواكه وحليب بحسب مستوى طاقتك، ثم النشويات من الكارب، واللحوم من البروتين، والدهون من المتبقي، مع تقريب الحصص لأقرب نصف. هو اقتراح فقط: عدّلي أي حصة أدناه بحرية (+ / −) أو أضيفي أصنافاً.</p><div class="sgw">${ch}</div><div class="sgd">النتيجة الحالية: <b>${R(T.k)}</b> من ${R(t.k)} سعرة • كارب ${d(T.c,t.c)} • بروتين ${d(T.p,t.p)} • دهون ${d(T.f,t.f)} غم</div>${button_hide()}</div>`}
@@ -1569,6 +1586,16 @@ function wcAdd(v,w){v=+v;if(!(v>=40&&v<=250))return false;const L=S.wlog=S.wlog|
 function wcRetry(){(S.wlog||[]).filter(e=>!e.s).slice(0,10).forEach(wcPush)}
 /* سجل الخصر يخص الملف الحالي فقط: عند بدء حالة أو تطبيق حالة على الحاسبة يُفرَّغ (وتُرفع القياسات غير المتزامنة أولاً) ثم يُبذَر بقياس الحالة إن وُجد */
 function wlReset(wc){try{wcRetry()}catch(e){}S.wlog=[];if(+wc>0)S.wlog.push({t:Date.now(),wc:+wc,s:1})}
+
+/* تنبيه اقتراب انتهاء الاشتراك: للمستخدمين فقط، يظهر آخر 3 أيام (وآخر 24 ساعة للتجربة والأسبوع)، ويمكن إخفاؤه لباقي اليوم */
+function exLeft(){const m=who();if(!m||m.admin||!m.exp)return null;const ms=m.exp-Date.now();if(ms<=0)return null;const short=m.td&&m.td<=7,hrs=Math.ceil(ms/36e5),days=Math.ceil(ms/864e5);
+ if(short?hrs>24:days>3)return null;return {hrs,days,short,exp:m.exp}}
+const exDay=()=>{const d=new Date();return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
+function exTxt(x){
+ if(x.hrs<=24){const h=x.hrs,u=h===1?'ساعة':h===2?'ساعتان':h<=10?h+' ساعات':h+' ساعة';return 'ينتهي اشتراكك '+(h<=1?'خلال أقل من ساعة':h===2?'خلال ساعتين':'خلال '+u)}
+ const d=x.days,u=d===1?'يوم':d===2?'يومان':d+' أيام';return 'ينتهي اشتراكك '+(d===1?'غداً':d===2?'خلال يومين':'خلال '+u)}
+function expBar(){try{const x=exLeft();if(!x||lsGet('miq_exw')===exDay())return '';
+ return `<div class="exb" role="status"><div class="exm"><b>${exTxt(x)}</b><br>للاستمرار دون انقطاع يُرجى التجديد، وبياناتك وحالاتك محفوظة.</div><div class="exa"><button type="button" data-act="exrenew">تجديد الاشتراك</button><button type="button" class="s" data-act="exlater">لاحقاً</button></div></div>`}catch(e){return ''}}
 /* v73: قياسات المشرف — قراءة واحدة لكل يوم (آخر تحديث في اليوم) + سجل المستخدم */
 function measDays(r){const rows=((r&&r.rows)||[]).filter(e=>+e.waist_cm>0).map(e=>({t:new Date(e.measured_at).getTime(),wc:+e.waist_cm,w:e.weight_kg?+e.weight_kg:0,h:e.height_cm?+e.height_cm:0,sx:e.sex||''})).sort((a,b)=>a.t-b.t),m={},c={};
  rows.forEach(e=>{const k=wcDay(e.t);c[k]=(c[k]||0)+1;m[k]=e});return Object.keys(m).map(k=>Object.assign({},m[k],{n:c[k]})).sort((a,b)=>a.t-b.t)}
@@ -1673,11 +1700,45 @@ function cCard(c){const w=cWt(c),g=cGoal(c),pc=cPct(c,w),lf=cLast(c);return `<bu
   <div class="kz-bl" style="margin-top:10px"><span dir="ltr">${c.w0} → ${w} → ${c.wt} كجم</span><span>${R(pc)}%</span></div><div class="kz-bar"><i style="width:${pc}%"></i></div>
   <div class="kz-bl"><span>زيارات: ${c.fu.length} من ${c.months}</span><span>${lf?'آخر متابعة: '+cDate(lf.at):'لا متابعات بعد'}</span></div>${cSyncHtml(c)?'<div style="margin-top:9px">'+cSyncHtml(c)+'</div>':''}</button>`}
 function cListHtml(){const L=cases(),q=cNorm(cq),R2=q?L.filter(c=>cNorm(c.name).includes(q)):L;return R2.length?R2.map(cCard).join(''):`<div class="card" style="text-align:center;color:var(--mu)">لا توجد حالة بهذا الاسم</div>`}
+
+/* وضع التدريب: حالة عشوائية (بيانات عامة، لا تُحفظ في الحالات) لحساب BMR وإجمالي الحرق والسعرات المستهدفة بنفس معادلة الموقع */
+let TR=null;
+function trLoad(){try{const j=JSON.parse(lsGet('miq_tr')||'{}');return{ok:+j.ok||0,n:+j.n||0,best:+j.best||0,st:+j.st||0}}catch(e){return{ok:0,n:0,best:0,st:0}}}
+function trNew(){const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sex=Math.random()<.5?'f':'m',a=r(19,60),h=sex==='m'?r(162,188):r(150,174),bmi=18.5+Math.random()*13,w=Math.round(bmi*Math.pow(h/100,2)*2)/2,pal=[1.2,1.375,1.55,1.725][r(0,3)],goal=['loss','keep','gain'][r(0,2)];TR={c:{sex,a,w,h,pal,goal},res:null}}
+function trCheck(){const g=i=>{const e=$('#'+i);return e&&e.value!==''?+e.value:NaN},a={b:g('tr-b'),t:g('tr-t'),k:g('tr-k')};
+ if(![a.b,a.t,a.k].every(x=>x>0)){toast('أدخلي الإجابات الثلاث أولاً',2400,1);return}
+ const c=TR.c,t=targets(c),adj=adjOf({goal:c.goal}),sol={b:t.bmr,t:t.tdee,k:t.k},near=(x,y)=>Math.abs(x-y)/y,st={},fb={};
+ st.b=near(a.b,sol.b)<=.03?2:near(a.b,sol.b)<=.08?1:0;
+ st.t=near(a.t,sol.t)<=.03?2:0;if(!st.t&&near(a.t,a.b*c.pal)<=.03){st.t=1;fb.t=1}else if(!st.t&&near(a.t,sol.t)<=.08)st.t=1;
+ st.k=near(a.k,sol.k)<=.03?2:0;if(!st.k&&near(a.k,Math.max(1200,a.t+adj))<=.03){st.k=1;fb.k=1}else if(!st.k&&near(a.k,sol.k)<=.08)st.k=1;
+ TR.res={a,sol,st,fb,adj};const s=trLoad();s.n++;if(st.b===2&&st.t===2&&st.k===2){s.ok++;s.st++;s.best=Math.max(s.best,s.st)}else s.st=0;lsSet('miq_tr',JSON.stringify(s));rr()}
+function pTrain(){
+ if(!TR)trNew();const c=TR.c,sc=trLoad(),bmi=c.w/Math.pow(c.h/100,2),R0=TR.res,t=targets(c),adj=adjOf({goal:c.goal}),gl=GOAL[c.goal];
+ const pal=PALS.find(x=>x[1]===c.pal);
+ const kv=(l,v)=>`<div class="kv" style="margin-top:6px"><span>${l}</span><b>${v}</b></div>`;
+ let h=`<div class="kz-top"><h1>تدريب على حالة عشوائية</h1></div>
+ <div class="card"><h2>الحالة</h2>${kv('الجنس',c.sex==='m'?'ذكر':'أنثى')}${kv('العمر',c.a+' سنة')}${kv('الوزن',c.w+' كجم')}${kv('الطول',c.h+' سم')}${kv('مستوى النشاط',(pal?pal[0]+' ':'')+'(×'+c.pal+')')}${kv('الهدف',gl+(c.goal==='keep'?'':' ('+(c.goal==='loss'?'عجز ':'فائض ')+adjVal({adj:0,goal:c.goal})+' سعرة)'))}
+ <div class="qres" style="margin-top:10px"><small>المعادلة المعتمدة في الموقع: Harris-Benedict. أقرّبي إجاباتك لأقرب عدد صحيح؛ يُقبل فرق حتى 3%.</small></div></div>`;
+ if(!R0){h+=`<div class="card"><h2>احسبي</h2>
+  <label class="f">١) معدل الأيض الأساسي BMR (سعرة)<input id="tr-b" type="number" inputmode="decimal" placeholder="مثال: 1450"></label>
+  <label class="f">٢) إجمالي الحرق اليومي TDEE (سعرة)<input id="tr-t" type="number" inputmode="decimal" placeholder="مثال: 2000"></label>
+  <label class="f">٣) السعرات المستهدفة (سعرة)<input id="tr-k" type="number" inputmode="decimal" placeholder="مثال: 1600"></label>
+  <div class="acts" style="margin-top:10px"><button data-act="trchk">تحقق من الإجابة</button><button class="s" data-act="trnew">حالة أخرى</button></div></div>`}
+ else{const m=['✗ غير صحيحة','≈ قريبة أو صحيحة من إجابتك السابقة','✓ صحيحة'],col=['var(--rd)','#8A6A1F','var(--g2)'];
+  const f=c.sex==='m'?`66 + 13.7×${c.w} + 5×${c.h} − 6.8×${c.a}`:`655 + 9.7×${c.w} + 1.85×${c.h} − 4.7×${c.a}`;
+  const row=(n,key,lab,formula)=>`<div class="it"><div><b>${n}) ${lab}</b><small>إجابتك: <b>${R0.a[key]}</b> • الصحيح: <b>${R0.sol[key]}</b><br><span style="color:${col[R0.st[key]]};font-weight:700">${m[R0.st[key]]}</span>${R0.fb&&R0.fb[key]?'<br>(تتوافق مع إجابتك في الخطوة السابقة)':''}<br><span dir="ltr" style="direction:ltr;unicode-bidi:isolate;display:inline-block">\u2066${formula}\u2069</span></small></div></div>`;
+  const kf=t.tdee+adj<1200?`max(1200, ${t.tdee}${adj<0?' − '+(-adj):' + '+adj}) = ${t.k}`:c.goal==='keep'?`${t.tdee} (بدون تعديل) = ${t.k}`:`${t.tdee} ${adj<0?'−':'+'} ${Math.abs(adj)} = ${t.k}`;
+  const all=R0.st.b===2&&R0.st.t===2&&R0.st.k===2;
+  h+=`<div class="card"><h2>${all?'أحسنتِ، إجابات صحيحة 👏':'النتيجة والحل'}</h2>${row(1,'b','معدل الأيض الأساسي',f+' = '+t.bmr)}${row(2,'t','إجمالي الحرق اليومي',t.bmr+' × '+c.pal+' = '+t.tdee)}${row(3,'k','السعرات المستهدفة',kf)}
+  <div class="qres" style="margin-top:10px"><small>مؤشر كتلة الجسم لهذه الحالة: <b>${bmi.toFixed(1)}</b> كجم/م². لاحظي أن الحد الأدنى للسعرات في الموقع 1200 سعرة.</small></div>
+  <div class="acts" style="margin-top:10px"><button data-act="trnew">حالة أخرى</button></div></div>`}
+ h+=`<div class="card"><div class="kv"><span>المحاولات</span><b>${sc.n}</b></div><div class="kv" style="margin-top:6px"><span>إجابات صحيحة كاملة</span><b>${sc.ok}</b></div><div class="kv" style="margin-top:6px"><span>أطول سلسلة صحيحة</span><b>${sc.best}</b></div></div><button class="s full" data-act="trback">رجوع إلى حالاتي</button>`;
+ return h}
 function pCases(){
  if(cmode==='form')return cForm();
  if(cmode==='det'&&cget(cid))return cDetail(cget(cid));
  cmode='list';const L=cases();
- return `<div class="kz-top"><h1>حالاتي</h1></div><button class="full" data-act="cnew" style="margin-bottom:12px">+ إضافة حالة جديدة</button>${cBarHtml()}`+
+ return `<div class="kz-top"><h1>حالاتي</h1></div><button class="full" data-act="cnew" style="margin-bottom:12px">+ إضافة حالة جديدة</button><button class="s full" data-act="trgo" style="margin-bottom:12px">🎯 تدرّبي على حالة عشوائية</button>${cBarHtml()}`+
  (L.length>=1?`<input id="cq" placeholder="ابحثي عن حالة بالاسم…" autocomplete="off" aria-label="بحث عن حالة" value="${esc(cq)}" style="margin-bottom:12px">`:'')+
  (L.length?`<div id="cl">${cListHtml()}</div>`:
  `<div class="card" style="text-align:center"><h2>لا توجد حالات بعد</h2><p style="color:var(--mu);margin:0 0 12px;line-height:1.8">أضيفي حالة لتحسبي مسار الخطة (الهدف والمدة) وتتابعي الوزن ومحيط الخصر شهرياً.</p></div>`)
@@ -1833,7 +1894,7 @@ function render(){
  const stf=!!(me.admin&&me.sub),sp=stf?staffPages():[];if(stf&&!sp.includes(page)){page=sp[0];open=null;editing=false}
  $('#nav').classList.toggle('hide',stf);
  $('#nav [data-p=adm]').classList.toggle('hide',!me.admin);
- const ap=$('#app');ap.className=anim?'enter':'';anim=false;ap.innerHTML=(stf?staffBar(sp):'')+{home:pHome,foods:pFoods,meals:pMeals,sum:pSum,me:pMe,cases:pCases,adm:pAdm}[page]();
+ const ap=$('#app');ap.className=anim?'enter':'';anim=false;ap.innerHTML=(stf?staffBar(sp):'')+expBar()+{home:pHome,foods:pFoods,meals:pMeals,sum:pSum,me:pMe,cases:pCases,train:pTrain,adm:pAdm}[page]();
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===page));
  if(page==='foods')fList();
  if(page==='adm'){const go=()=>adDraw();go();try{document.fonts&&document.fonts.ready.then(go)}catch(e){}}
@@ -1922,8 +1983,8 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='prt'){printPlan()}
  else if(a==='mauto'){S.mv={};save();rr()}
  else if(a==='tog'){op[b.dataset.g]=!op[b.dataset.g];lastTog=op[b.dataset.g]?b.dataset.g:null;rr()}
- else if(a==='gty'){qg(b.dataset.g).t=b.dataset.t;save();rr()}
- else if(a==='qp'||a==='qm'){const q=qg(b.dataset.g);q.au=0;delete q.base;q.n=Math.max(0,+(q.n+(a==='qp'?.5:-.5)).toFixed(2));save();rr()}
+ else if(a==='gty'){autoBal(b.dataset.g,()=>{qg(b.dataset.g).t=b.dataset.t});save();rr()}
+ else if(a==='qp'||a==='qm'){autoBal(b.dataset.g,()=>{const q=qg(b.dataset.g);q.au=0;delete q.base;q.n=Math.max(0,+(q.n+(a==='qp'?.5:-.5)).toFixed(2))});save();rr()}
  else if(a==='ip'||a==='im'){const e=ex(),id=b.dataset.id,v=Math.max(0,+((e.items[id]||0)+(a==='ip'?.5:-.5)).toFixed(2));if(v)e.items[id]=v;else delete e.items[id];save();rr()}
  else if(a==='irm'){delete ex().items[b.dataset.id];save();rr()}
  else if(a==='autod'){const t=targets(S.profile);if(!(t.k>0))return;const run=()=>{autoApply(t);rr()},has=Object.keys(GR).some(g=>qg(g).n>0)||Object.values(ex().items).some(n=>n>0);if(has)arm(b,run);else run()}
@@ -1960,7 +2021,7 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='recover')doRecover();
  else if(a==='impc'){const c=String($('#l-c').value||'').split(/[^A-Za-z0-9]+/).filter(Boolean);if(c.length>1)c.push(c.join(''));doLogin(c.length?c:['']) }
  else if(a==='cpy'){const t=$('#xc-'+b.dataset.id);if(t){t.focus();t.select();try{t.setSelectionRange(0,t.value.length)}catch(x){}let ok=false;try{ok=document.execCommand('copy')}catch(x){}try{if(!ok&&navigator.clipboard)navigator.clipboard.writeText(t.value)}catch(x){}b.textContent='تم النسخ ✓'}}
- else if(a==='setg'){setG(b.dataset.v)}else if(a==='logout'){{const x=who();if(x&&!x.admin){try{rpc('log_event',{p_code:x.pass,p_device:devId(),p_action:'logout',p_details:{}}).catch(()=>{})}catch(e){}}if(x&&x.admin){ADM_PASS='';try{sessionStorage.removeItem('miqdar_adm')}catch(e){}cloudReady=false;clearTimeout(pubT);A.perms=null;A.sname='';A.role=''}stfMode=false}A.sess=null;saveA();open=null;page='home';qz=null;render()}
+ else if(a==='trgo'){TR=null;page='train';anim=true;render();scrollTo(0,0)}else if(a==='trnew'){trNew();render();scrollTo(0,0)}else if(a==='trchk'){trCheck()}else if(a==='trback'){page='cases';cmode='list';anim=true;render();scrollTo(0,0)}else if(a==='setg'){setG(b.dataset.v)}else if(a==='exrenew'){try{const m=who();window.open(waLink('مرحباً، أرغب بتجديد اشتراكي في مِقدار'+(m&&m.name?' (الاسم: '+m.name+')':''),waNum()),'_blank')}catch(e){}}else if(a==='exlater'){lsSet('miq_exw',exDay());render()}else if(a==='logout'){{const x=who();if(x&&!x.admin){try{rpc('log_event',{p_code:x.pass,p_device:devId(),p_action:'logout',p_details:{}}).catch(()=>{})}catch(e){}}if(x&&x.admin){ADM_PASS='';try{sessionStorage.removeItem('miqdar_adm')}catch(e){}cloudReady=false;clearTimeout(pubT);A.perms=null;A.sname='';A.role=''}stfMode=false}A.sess=null;saveA();open=null;page='home';qz=null;render()}
  
  else if(a==='cancelu'){admEdit=null;render()}
  else if(a==='editu'){admEdit=b.dataset.id;admTab='subs';render();scrollTo(0,0)}
@@ -1968,7 +2029,7 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='ufil'){uFil=b.dataset.v;rr()}
  else if(a==='refu'){admAct(()=>admRefresh())}
  else if(a==='unb'){admAct(()=>rpc('admin_unbind',{p_admin:ADM_PASS,p_id:b.dataset.id}))}
- else if(a==='renu'){const u=A.users.find(x=>x.id===b.dataset.id);if(u)admAct(()=>rpc('admin_renew',{p_admin:ADM_PASS,p_id:u.id,p_months:u.td?(u.td===2?0:-u.td):(u.months||2)}))}
+ else if(a==='renu'){renU=renU===b.dataset.id?null:b.dataset.id;render()}else if(a==='renx'){renU=null;render()}else if(a==='renok'){const u=A.users.find(x=>x.id===b.dataset.id),sel=$('#ren-m');if(u&&sel){const m=+sel.value;renU=null;admAct(()=>rpc('admin_renew',{p_admin:ADM_PASS,p_id:u.id,p_months:m}))}}
  else if(a==='togu'){const u=A.users.find(x=>x.id===b.dataset.id);if(u)admAct(()=>rpc('admin_save_sub',{p_admin:ADM_PASS,p_id:u.id,p_name:null,p_phone:null,p_code:null,p_active:!u.active,p_months:null}))}
  else if(a==='newc'){const u=A.users.find(x=>x.id===b.dataset.id);if(u)admAct(()=>rpc('admin_save_sub',{p_admin:ADM_PASS,p_id:u.id,p_name:null,p_phone:null,p_code:gen(),p_active:null,p_months:null}))}
  else if(a==='delu')arm(b,()=>{const u=A.users.find(x=>x.id===b.dataset.id);if(u)admAct(()=>rpc('admin_delete_sub',{p_admin:ADM_PASS,p_id:u.id}))});
@@ -2052,7 +2113,7 @@ function startCloud(){const x=who();if(x&&x.admin)adminSync();else if(x)syncCat(
 
 /* ===== صيغة الخطاب: أنثى (الافتراضي) / ذكر — تحويل تلقائي للنصوص الظاهرة، تُحفظ على الجهاز فقط ===== */
 let G=(lsGet('miq_g')==='m')?'m':'f';
-const MWD={'أدخلي':'أدخل','أرسلي':'أرسل','أرفقي':'أرفق','أضيفي':'أضف','أعيدي':'أعد','أكملي':'أكمل','ابحثي':'ابحث','اتركي':'اترك','اختاري':'اختر','ارجعي':'ارجع','استخدمي':'استخدم','استبدلي':'استبدل','اسحبي':'اسحب','اضغطي':'اضغط','اطلبي':'اطلب','افتحي':'افتح','اكتبي':'اكتب','الصقي':'الصق','انتظري':'انتظر','انسخي':'انسخ','انشري':'انشر','انقلي':'انقل','تأكدي':'تأكد','تابعي':'تابع','تبدئي':'تبدأ','تحددي':'تحدد','تحققي':'تحقق','تختاري':'تختار','تخططي':'تخطط','تزيدي':'تزيد','تشاركي':'تشارك','تواصلي':'تواصل','تتابعي':'تتابع','تتابعين':'تتابع','تحددين':'تحدد','تحسبي':'تحسب','جرّبي':'جرّب','حاولي':'حاول','حددي':'حدد','حدّثي':'حدّث','حمّلي':'حمّل','حوّلي':'حوّل','راجعي':'راجع','زيدي':'زد','شغّلي':'شغّل','عدّلي':'عدّل','فعّلي':'فعّل','قلّلي':'قلّل','وزّعي':'وزّع','صنّفي':'صنّف','ولّدي':'ولّد','تبدأي':'تبدأ','أنتِ':'أنت','بكِ':'بك','لكِ':'لك','لديكِ':'لديك','حسابكِ':'حسابك','اشتراككِ':'اشتراكك','أرسلتِ':'أرسلتَ','تجاوزتِ':'تجاوزتَ','غيّرتِ':'غيّرتَ','كتبتِ':'كتبتَ','جاهزة':'جاهز','داخلة':'داخل','طالبة':'طالب','الطالبة':'الطالب','طالبات':'طلبة','الطالبات':'الطلبة','أخصائية':'أخصائي','الأخصائية':'الأخصائي','أخصائيات':'أخصائيين','الأخصائيات':'الأخصائيين','مشتركة':'مشترك','مستخدمة':'مستخدم','المستخدمة':'المستخدم','مشرفة':'مشرف'};
+const MWD={'أقرّبي':'أقرّب','أحسنتِ':'أحسنتَ','احسبي':'احسب','تدرّبي':'تدرّب','أجيبي':'أجب','لاحظي':'لاحظ','قارني':'قارن','ابدئي':'ابدأ','حلّي':'حلّ','أدخلي':'أدخل','أرسلي':'أرسل','أرفقي':'أرفق','أضيفي':'أضف','أعيدي':'أعد','أكملي':'أكمل','ابحثي':'ابحث','اتركي':'اترك','اختاري':'اختر','ارجعي':'ارجع','استخدمي':'استخدم','استبدلي':'استبدل','اسحبي':'اسحب','اضغطي':'اضغط','اطلبي':'اطلب','افتحي':'افتح','اكتبي':'اكتب','الصقي':'الصق','انتظري':'انتظر','انسخي':'انسخ','انشري':'انشر','انقلي':'انقل','تأكدي':'تأكد','تابعي':'تابع','تبدئي':'تبدأ','تحددي':'تحدد','تحققي':'تحقق','تختاري':'تختار','تخططي':'تخطط','تزيدي':'تزيد','تشاركي':'تشارك','تواصلي':'تواصل','تتابعي':'تتابع','تتابعين':'تتابع','تحددين':'تحدد','تحسبي':'تحسب','جرّبي':'جرّب','حاولي':'حاول','حددي':'حدد','حدّثي':'حدّث','حمّلي':'حمّل','حوّلي':'حوّل','راجعي':'راجع','زيدي':'زد','شغّلي':'شغّل','عدّلي':'عدّل','فعّلي':'فعّل','قلّلي':'قلّل','وزّعي':'وزّع','صنّفي':'صنّف','ولّدي':'ولّد','تبدأي':'تبدأ','أنتِ':'أنت','بكِ':'بك','لكِ':'لك','لديكِ':'لديك','حسابكِ':'حسابك','اشتراككِ':'اشتراكك','أرسلتِ':'أرسلتَ','تجاوزتِ':'تجاوزتَ','غيّرتِ':'غيّرتَ','كتبتِ':'كتبتَ','جاهزة':'جاهز','داخلة':'داخل','طالبة':'طالب','الطالبة':'الطالب','طالبات':'طلبة','الطالبات':'الطلبة','أخصائية':'أخصائي','الأخصائية':'الأخصائي','أخصائيات':'أخصائيين','الأخصائيات':'الأخصائيين','مشتركة':'مشترك','مستخدمة':'مستخدم','المستخدمة':'المستخدم','مشرفة':'مشرف'};
 const MWPF=['و','ف','ل','ول','فل','ب','وب','ك'];
 function mwTok(w){if(MWD[w])return MWD[w];
  let m=w.match(/^(ه|ها|هم)$/);
@@ -2147,5 +2208,6 @@ inp.addEventListener('input',()=>pkSync());
 const dl=document.getElementById('dlg');if(dl)dl.addEventListener('close',close);
 })();
 </script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}})}</script>
 </body>
 </html>
