@@ -892,14 +892,14 @@ function subPrice(pi){const p=planPrices(pi,subKind);return subPlan==='w'?p.w:p.
 function subHTML(done){const pi=payInfo||{},num=jNum(),pr=subPrice(pi),st=subKind==='student';
  if(done)return `<h2>تم إرسال طلبك ✅</h2><div class="qres"><small>سنراجع الحوالة ثم يصلك كود الاشتراك على رقم التواصل الذي كتبتِه. بعد وصوله ارجعي لصفحة الدخول واكتبيه.</small></div><div class="acts"><button data-act="sclose">تم</button><button class="s" data-act="swa">واتساب الأدمن</button></div>`;
  if(!subKind)return `<div class="sdl"><h2>الاشتراك في مِقدار</h2><div class="sdh"><small>اختاري نوع الاشتراك</small></div>
- <button type="button" class="opt" data-act="sk" data-v="student"><span>اشتراك الطلبة</span></button>
- <button type="button" class="opt" data-act="sk" data-v="specialist"><span>اشتراك الأخصائيين</span></button>
+ <button type="button" class="opt" data-act="sk" data-v="student"><span>اشتراك الطالبات</span></button>
+ <button type="button" class="opt" data-act="sk" data-v="specialist"><span>اشتراك الأخصائيات</span></button>
  <div class="acts" style="margin-top:14px"><button class="s" data-act="sclose">إغلاق</button></div>
  <button type="button" class="lnk full" data-act="swa" style="margin-top:6px;text-align:center">للمساعدة: التواصل مع الأدمن عبر واتساب</button></div>`;
- if(!subPlan)return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطلبة':'اشتراك الأخصائيين'}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div><div class="sdh"><small>اختاري المدة</small></div>
+ if(!subPlan)return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطالبات':'اشتراك الأخصائيات'}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div><div class="sdh"><small>اختاري المدة</small></div>
  ${planList(pi,subKind).map(x=>`<button type="button" class="opt" data-act="sp" data-v="${x[0]}"><span>${x[1]}</span><b>${priceB(x[2])}</b></button>`).join('')}
  <div class="acts" style="margin-top:14px"><button class="s" data-act="sclose">إغلاق</button></div></div>`;
- return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطلبة':'اشتراك الأخصائيين'}${planList(pi,subKind).length>1?' — '+(subPlan==='w'?'أسبوعي':'شهري'):''}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div>
+ return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطالبات':'اشتراك الأخصائيات'}${planList(pi,subKind).length>1?' — '+(subPlan==='w'?'أسبوعي':'شهري'):''}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div>
  <div class="tbx jbx">${num?`<div class="jb-t">حوّلي ${(()=>{const p=pSplit(pr);return p.y?'<b>'+esc(p.y)+'</b> '+(p.d?'<span style="color:var(--mu)">(ما يعادل '+esc(p.d)+')</span> ':''):''})()}عبر «جيب» إلى الحساب التالي</div><div class="jb-c"><div class="jb-top"><span class="jb-l">حساب جيب</span><span class="jb-chip"></span></div><div class="jb-row"><div class="jb-n" id="jn">${/^\d{5,}$/.test(num)?num.replace(/\B(?=(\d{3})+$)/g,' '):esc(num)}</div><button type="button" class="jb-cp" data-act="jcopy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>نسخ الرقم</button></div></div>`:`<div class="warn">لم يُضف رقم حساب جيب بعد. تواصلي مع الأدمن لمعرفة رقم التحويل.</div>`}<div class="ok2" id="jmsg"></div></div>
  <label class="f">الاسم<input id="s-n" autocomplete="name" value="${esc(subDraft.n)}"></label>
  <label class="f">رقم التواصل (واتساب)<input id="s-c" inputmode="tel" autocomplete="tel" style="direction:ltr;text-align:left" placeholder="مثال: 967777123456" value="${esc(subDraft.c)}"></label>
@@ -950,10 +950,10 @@ function pSubs(){
   <label class="f">رقم حساب جيب<input id="st-n" inputmode="numeric" style="direction:ltr;text-align:left" value="${esc(pi.jeeb_number||DEF_JEEB)}"></label>
   <label class="f">رقم واتساب الأدمن (للتواصل مع الطلبة)<input id="st-w" inputmode="numeric" style="direction:ltr;text-align:left" value="${esc(pi.admin_wa||DEF_WA)}" placeholder="مثال: 967779500107"></label>
   <label class="f">اسم صاحب الحساب (اختياري)<input id="st-nm" value="${esc(pi.jeeb_name||'')}"></label>
-  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الطلبة</div>
+  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الطالبات</div>
   <div class="g2"><label class="f">أسبوعي — بالدولار<input id="st-psw" value="${esc(pSplit(planPrices(pi,'student').w).y)}" placeholder="مثال: 2 دولار"></label><label class="f">أسبوعي — ما يعادله بالريال<input id="st-pswd" value="${esc(pSplit(planPrices(pi,'student').w).d)}" placeholder="مثال: 1000 ريال"></label></div>
   <div class="g2"><label class="f">شهري — بالدولار<input id="st-ps" value="${esc(pSplit(planPrices(pi,'student').m).y)}" placeholder="مثال: 6 دولار"></label><label class="f">شهري — ما يعادله بالريال<input id="st-psd" value="${esc(pSplit(planPrices(pi,'student').m).d)}" placeholder="مثال: 3000 ريال"></label></div>
-  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الأخصائيين</div>
+  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الأخصائيات</div>
   <div class="g2"><label class="f">أسبوعي — بالدولار<input id="st-paw" value="${esc(pSplit(planPrices(pi,'specialist').w).y)}" placeholder="مثال: 2 دولار"></label><label class="f">أسبوعي — ما يعادله بالريال<input id="st-pawd" value="${esc(pSplit(planPrices(pi,'specialist').w).d)}" placeholder="مثال: 1000 ريال"></label></div>
   <div class="g2"><label class="f">شهري — بالدولار<input id="st-pa" value="${esc(pSplit(planPrices(pi,'specialist').m).y)}" placeholder="مثال: 6 دولار"></label><label class="f">شهري — ما يعادله بالريال<input id="st-pad" value="${esc(pSplit(planPrices(pi,'specialist').m).d)}" placeholder="مثال: 3000 ريال"></label></div>
   <label class="f">رابط التطبيق للطلبة (يظهر في رسالة الكود)<input id="st-u" style="direction:ltr;text-align:left" value="${esc(pi.app_url||'')}"></label>
@@ -1567,6 +1567,8 @@ function wcAdd(v,w){v=+v;if(!(v>=40&&v<=250))return false;const L=S.wlog=S.wlog|
  if(last&&wcDay(last.t)===wcDay(Date.now())){if(last.wc===+v.toFixed(1))return true;last.wc=+v.toFixed(1);last.t=Date.now();if(w>0)last.w=w;last.s=0;if(S.profile)S.profile.wc=last.wc;save();wcPush(last);return true}
  const e={t:Date.now(),wc:+v.toFixed(1)};if(w>0)e.w=w;L.push(e);if(S.profile)S.profile.wc=e.wc;save();wcPush(e);return true}
 function wcRetry(){(S.wlog||[]).filter(e=>!e.s).slice(0,10).forEach(wcPush)}
+/* سجل الخصر يخص الملف الحالي فقط: عند بدء حالة أو تطبيق حالة على الحاسبة يُفرَّغ (وتُرفع القياسات غير المتزامنة أولاً) ثم يُبذَر بقياس الحالة إن وُجد */
+function wlReset(wc){try{wcRetry()}catch(e){}S.wlog=[];if(+wc>0)S.wlog.push({t:Date.now(),wc:+wc,s:1})}
 /* v73: قياسات المشرف — قراءة واحدة لكل يوم (آخر تحديث في اليوم) + سجل المستخدم */
 function measDays(r){const rows=((r&&r.rows)||[]).filter(e=>+e.waist_cm>0).map(e=>({t:new Date(e.measured_at).getTime(),wc:+e.waist_cm,w:e.weight_kg?+e.weight_kg:0,h:e.height_cm?+e.height_cm:0,sx:e.sex||''})).sort((a,b)=>a.t-b.t),m={},c={};
  rows.forEach(e=>{const k=wcDay(e.t);c[k]=(c[k]||0)+1;m[k]=e});return Object.keys(m).map(k=>Object.assign({},m[k],{n:c[k]})).sort((a,b)=>a.t-b.t)}
@@ -1892,7 +1894,7 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='meas'){const id=b.dataset.id,u=A.users.find(x=>x.id===id);if(!u)return;const d=$('#sdlg');d.innerHTML='<h2>قياسات '+esc(u.name||'المشترك/ة')+'</h2><div class="qres"><small>جارٍ التحميل…</small></div><div class="acts"><button class="s" data-act="sclose">إغلاق</button></div>';dOpen(d);
   rpc('admin_list_measurements',{p_admin:ADM_PASS,p_sub_id:id}).then(r=>{const body=!r||r.ok===false?'<div class="warn">تعذّر جلب القياسات. تأكدي من تشغيل ملف v61.sql في Supabase.</div>':measHtml(r);
    d.innerHTML='<h2>قياسات '+esc(u.name||'المشترك/ة')+'</h2>'+body+'<div class="acts"><button class="s" data-act="ulog" data-id="'+esc(id)+'">رجوع للسجل</button><button class="s" data-act="sclose">إغلاق</button></div>'}).catch(()=>{d.innerHTML='<h2>قياسات</h2><div class="warn">تعذّر الاتصال بالسحابة.</div><div class="acts"><button class="s" data-act="sclose">إغلاق</button></div>'})}
- else if(a==='newcase')arm(b,()=>{S.ex={items:{},q:{}};S.mv={};S.profile=null;editing=true;qz=null;fg=null;fadj=null;save();page='me';anim=true;render();scrollTo(0,0)})
+ else if(a==='newcase')arm(b,()=>{S.ex={items:{},q:{}};S.mv={};S.profile=null;wlReset(0);editing=true;qz=null;fg=null;fadj=null;save();page='me';anim=true;render();scrollTo(0,0)})
  else if(a==='cnew'){cmode='form';cid=null;rr();scrollTo(0,0)}
  else if(a==='copen'){cmode='det';cid=b.dataset.id;rr();scrollTo(0,0)}
  else if(a==='cback'){cmode=(cmode==='form'&&cid&&cget(cid))?'det':'list';if(cmode==='list')cid=null;rr();scrollTo(0,0)}
@@ -1914,7 +1916,7 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
   c.plan={at:cToday(),k:R(T.k),ex:hCopy(S.ex),mv:hCopy(S.mv)};c.s=0;save();cloudCase(c);try{toast('تم حفظ الخطة لهذه الحالة')}catch(e){}rr()}
  else if(a==='copenp')arm(b,()=>{const c=cget(b.dataset.id);if(!c||!c.plan)return;S.ex=hCopy(c.plan.ex);if(!S.ex.items)S.ex.items={};if(!S.ex.q)S.ex.q={};S.mv=hCopy(c.plan.mv);save();page='home';anim=true;render();scrollTo(0,0)})
  else if(a==='capply')arm(b,()=>{const c=cget(b.dataset.id);if(!c)return;const w=cWt(c),pl=cPlan(c,w),g=c.wt<w?'loss':c.wt>w?'gain':'keep',ad=Math.max(200,Math.min(750,Math.abs(pl.adj)));
-  const pr={sex:c.sex,a:c.a,w,h:c.h,pal:c.pal,goal:g};if(g!=='keep')pr.adj=ad;const old=S.profile;if(old&&old.qz)pr.qz=old.qz;S.profile=pr;editing=false;
+  const pr={sex:c.sex,a:c.a,w,h:c.h,pal:c.pal,goal:g};if(g!=='keep')pr.adj=ad;const old=S.profile;if(old&&old.qz)pr.qz=old.qz;{const lf=c.fu.filter(x=>x.wc>0).pop(),cw=lf?lf.wc:(c.wc0>0?c.wc0:0);if(cw>0)pr.wc=+cw;wlReset(cw)}S.profile=pr;editing=false;
   const t=targets(pr);S.ex={items:{},q:{}};S.mv={};autoApply(t);
   c.plan={at:cToday(),k:t.k,ex:hCopy(S.ex),mv:hCopy(S.mv)};c.s=0;save();cloudCase(c);page='home';anim=true;render();scrollTo(0,0);try{toast('طُبّقت الخطة على الرئيسية: '+t.k+' سعرة')}catch(e){}})
  else if(a==='prt'){printPlan()}
@@ -2050,7 +2052,7 @@ function startCloud(){const x=who();if(x&&x.admin)adminSync();else if(x)syncCat(
 
 /* ===== صيغة الخطاب: أنثى (الافتراضي) / ذكر — تحويل تلقائي للنصوص الظاهرة، تُحفظ على الجهاز فقط ===== */
 let G=(lsGet('miq_g')==='m')?'m':'f';
-const MWD={'أدخلي':'أدخل','أرسلي':'أرسل','أرفقي':'أرفق','أضيفي':'أضف','أعيدي':'أعد','أكملي':'أكمل','ابحثي':'ابحث','اتركي':'اترك','اختاري':'اختر','ارجعي':'ارجع','استخدمي':'استخدم','استبدلي':'استبدل','اسحبي':'اسحب','اضغطي':'اضغط','اطلبي':'اطلب','افتحي':'افتح','اكتبي':'اكتب','الصقي':'الصق','انتظري':'انتظر','انسخي':'انسخ','انشري':'انشر','انقلي':'انقل','تأكدي':'تأكد','تابعي':'تابع','تبدئي':'تبدأ','تحددي':'تحدد','تحققي':'تحقق','تختاري':'تختار','تخططي':'تخطط','تزيدي':'تزيد','تشاركي':'تشارك','تواصلي':'تواصل','تتابعي':'تتابع','تتابعين':'تتابع','تحددين':'تحدد','تحسبي':'تحسب','جرّبي':'جرّب','حاولي':'حاول','حددي':'حدد','حدّثي':'حدّث','حمّلي':'حمّل','حوّلي':'حوّل','راجعي':'راجع','زيدي':'زد','شغّلي':'شغّل','عدّلي':'عدّل','فعّلي':'فعّل','قلّلي':'قلّل','وزّعي':'وزّع','صنّفي':'صنّف','ولّدي':'ولّد','تبدأي':'تبدأ','أنتِ':'أنت','بكِ':'بك','لكِ':'لك','لديكِ':'لديك','حسابكِ':'حسابك','اشتراككِ':'اشتراكك','أرسلتِ':'أرسلتَ','تجاوزتِ':'تجاوزتَ','غيّرتِ':'غيّرتَ','كتبتِ':'كتبتَ','جاهزة':'جاهز','داخلة':'داخل','طالبة':'طالب','الطالبة':'الطالب','طالبات':'طلبة','أخصائية':'أخصائي','الأخصائية':'الأخصائي','أخصائيات':'أخصائيين','الأخصائيات':'الأخصائيين','مشتركة':'مشترك','مستخدمة':'مستخدم','المستخدمة':'المستخدم','مشرفة':'مشرف'};
+const MWD={'أدخلي':'أدخل','أرسلي':'أرسل','أرفقي':'أرفق','أضيفي':'أضف','أعيدي':'أعد','أكملي':'أكمل','ابحثي':'ابحث','اتركي':'اترك','اختاري':'اختر','ارجعي':'ارجع','استخدمي':'استخدم','استبدلي':'استبدل','اسحبي':'اسحب','اضغطي':'اضغط','اطلبي':'اطلب','افتحي':'افتح','اكتبي':'اكتب','الصقي':'الصق','انتظري':'انتظر','انسخي':'انسخ','انشري':'انشر','انقلي':'انقل','تأكدي':'تأكد','تابعي':'تابع','تبدئي':'تبدأ','تحددي':'تحدد','تحققي':'تحقق','تختاري':'تختار','تخططي':'تخطط','تزيدي':'تزيد','تشاركي':'تشارك','تواصلي':'تواصل','تتابعي':'تتابع','تتابعين':'تتابع','تحددين':'تحدد','تحسبي':'تحسب','جرّبي':'جرّب','حاولي':'حاول','حددي':'حدد','حدّثي':'حدّث','حمّلي':'حمّل','حوّلي':'حوّل','راجعي':'راجع','زيدي':'زد','شغّلي':'شغّل','عدّلي':'عدّل','فعّلي':'فعّل','قلّلي':'قلّل','وزّعي':'وزّع','صنّفي':'صنّف','ولّدي':'ولّد','تبدأي':'تبدأ','أنتِ':'أنت','بكِ':'بك','لكِ':'لك','لديكِ':'لديك','حسابكِ':'حسابك','اشتراككِ':'اشتراكك','أرسلتِ':'أرسلتَ','تجاوزتِ':'تجاوزتَ','غيّرتِ':'غيّرتَ','كتبتِ':'كتبتَ','جاهزة':'جاهز','داخلة':'داخل','طالبة':'طالب','الطالبة':'الطالب','طالبات':'طلبة','الطالبات':'الطلبة','أخصائية':'أخصائي','الأخصائية':'الأخصائي','أخصائيات':'أخصائيين','الأخصائيات':'الأخصائيين','مشتركة':'مشترك','مستخدمة':'مستخدم','المستخدمة':'المستخدم','مشرفة':'مشرف'};
 const MWPF=['و','ف','ل','ول','فل','ب','وب','ك'];
 function mwTok(w){if(MWD[w])return MWD[w];
  let m=w.match(/^(ه|ها|هم)$/);
