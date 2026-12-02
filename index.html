@@ -497,7 +497,19 @@ box-shadow:0 16px 28px -14px rgba(68,96,47,.85),0 2px 0 rgba(255,255,255,.5) ins
 #prt .pr-sg{margin-top:14px}#prt .pr-sg td{width:50%;font-size:11.5px;font-weight:700;color:#2C4423;padding:6px 6px 0}#prt .pr-sg span{display:inline-block;width:62%;border-bottom:1px solid #2C4423;margin-right:8px}
 #prt .pr-f{margin-top:12px;text-align:center;font-size:9.5px;color:#7A6A47;border-top:1px solid #C9A04E;padding-top:6px}#prt .pr-e{padding:20px;text-align:center;color:#7A6A47}}
 </style>
-<style id="v14css">@media print{#prt .pw-hg{margin-top:12px;border:1px solid #E3E8DE;border-top:5px solid #C9A04E;border-radius:14px;padding:10px 16px 8px;break-inside:avoid;background:#fff}
+<style id="v14css">.dq{background:linear-gradient(180deg,#FFF9E8,#FFF3D6);border:1px solid #E6D49C;border-radius:22px;padding:12px 12px 8px;margin-bottom:14px;box-shadow:0 10px 24px -14px rgba(142,116,66,.5)}
+.dq-h{display:flex;align-items:center;gap:10px;margin:2px 4px 10px}.dq-h b{display:block;font-size:16px;color:#6E5A2E}.dq-h small{display:block;font-size:12px;color:#8E7442;font-weight:600}
+.dq-b{width:38px;height:38px;border-radius:12px;background:#44602F;color:#F6E3A1;display:flex;align-items:center;justify-content:center}.dq-b svg{width:20px;height:20px}
+.dq-r{width:100%;display:flex;align-items:center;gap:10px;text-align:right;background:#fff;border:1px solid #EADFC0;border-right:5px solid var(--c);border-radius:14px;padding:9px 10px;margin-bottom:8px;font-family:inherit;cursor:pointer;color:inherit}
+.dq-r.late{--c:#B5483A}.dq-r.soon{--c:#C9A04E}.dq-r.ok{--c:#5E8F4E}
+.dq-av{width:38px;height:38px;border-radius:50%;background:#EEF1E4;color:#44602F;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.dq-t{flex:1;min-width:0}.dq-t b{display:block;font-size:15px;color:#2C2A22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dq-t small{display:block;font-size:11.5px;color:#85796A;font-weight:600;margin-top:1px}
+.dq-p{flex:none;font-size:12.5px;font-weight:800;border-radius:99px;padding:5px 11px;background:var(--c);color:#fff}
+.dc{border:1px solid var(--bd);border-radius:16px;padding:12px 14px;background:#fff}.dc-top{display:flex;justify-content:space-between;align-items:center}.dc-top small{display:block;font-size:12px;color:var(--mu);font-weight:600}.dc-top b{font-size:22px;color:#2C4423}
+.dc-p{font-size:13px;font-weight:800;border-radius:99px;padding:6px 14px;color:#fff}.dc-p.late{background:#B5483A}.dc-p.soon{background:#C9A04E}.dc-p.ok{background:#5E8F4E}
+.dc-bar{height:8px;border-radius:99px;background:#EAEFDD;margin:12px 0 6px;overflow:hidden}.dc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(270deg,#E2BE6A,#5E8F4E);float:right}
+.dc-lb{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu);font-weight:600}
+@media print{#prt .pw-hg{margin-top:12px;border:1px solid #E3E8DE;border-top:5px solid #C9A04E;border-radius:14px;padding:10px 16px 8px;break-inside:avoid;background:#fff}
 #prt .pw-hgt{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}#prt .pw-hgt b{font-family:'Reem Kufi',Cairo,sans-serif;font-size:17px;color:#2C4423}#prt .pw-hgt small{font-size:10.5px;color:#8E7442;font-weight:700}
 #prt .pw-hgi{display:flex;gap:10px}#prt .pw-hgi>div{flex:1;border:1px solid #E3E8DE;border-radius:12px;padding:6px 6px 8px;text-align:center;background:#FBFCF8}
 #prt .pw-hgi .ha{width:100px;height:108px;display:block;margin:0 auto 3px}#prt .pw-hgi b{display:block;font-size:13px;color:#2C4423}#prt .pw-hgi small{display:block;font-size:10px;color:#7A6A47;font-weight:700;line-height:1.35}
@@ -1787,6 +1799,24 @@ function cMeasCard(c){const on=msOn(c),ch=(k,t)=>`<button type="button" class="c
  ${dv?`<div class="gch">${MS_D.map(x=>ch(x[0],x[1])).join('')}</div><div class="kz-ph" style="margin-top:6px">قراءات الأجهزة تختلف من شركة لأخرى، فلا تُقارني بين جهازين مختلفين.</div>`:'<div class="kz-ph">اكتبي اسم الجهاز ثم اضغطي «حفظ» لتظهر قياساته.</div>'}
  ${on.length?`<div class="lbl" style="margin-top:12px">قياسات البداية (اختياري)</div><div class="g2">${on.map(k=>{const d=msDef(k);return `<label class="f">${d[1]} (${d[2]})<input id="cm0-${k}" type="number" inputmode="decimal" step="0.1" value="${(c.m0&&c.m0[k])||''}"></label>`}).join('')}</div>`:''}
  <div class="acts"><button data-act="cmsave" data-id="${c.id}">حفظ</button>${c.fu.length||on.length?`<button class="s" data-act="cprintm" data-id="${c.id}">طباعة تقرير القياسات</button>`:''}</div></div>`}
+/* v14: موعد المتابعة القادمة + شريط تذكير + ملف تقويم .ics (الفاصل الافتراضي 14 يوماً، يُحفظ على هذا الجهاز) */
+const cIvl=c=>{const v=+c.iv;return v>=1&&v<=90?Math.round(v):14};
+const cAddD=(s,n)=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');if(!m)return '';const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]+n)),z=x=>String(x).padStart(2,'0');return d.getUTCFullYear()+'-'+z(d.getUTCMonth()+1)+'-'+z(d.getUTCDate())};
+const cNext=c=>{const l=cLast(c);return cAddD((l&&l.at)||c.start||cToday(),cIvl(c))};
+const cDiff=c=>{const n=cNext(c);if(!n)return 0;return Math.round((Date.parse(n+'T00:00:00Z')-Date.parse(cToday()+'T00:00:00Z'))/864e5)};
+const cDueTxt=d=>d<0?'متأخرة '+(d===-1?'يوماً':d===-2?'يومين':(-d)+' أياماً'.replace('أياماً',-d>10?'يوماً':'أيام')):d===0?'اليوم':d===1?'غداً':d===2?'بعد يومين':'بعد '+d+(d>10?' يوماً':' أيام');
+function cDueBar(){const L=cases().map(c=>[c,cDiff(c)]).filter(x=>x[1]<=3).sort((a,b)=>a[1]-b[1]);if(!L.length)return '';
+ const bell='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 20a2 2 0 01-3.4 0"/></svg>';
+ return `<div class="dq"><div class="dq-h"><span class="dq-b">${bell}</span><div><b>مواعيد المتابعة</b><small>${L.length===1?'حالة تحتاج متابعة':L.length===2?'حالتان تحتاجان متابعة':L.length+' حالات تحتاج متابعة'}</small></div></div>${L.map(([c,d])=>{const late=d<0,lf=cLast(c);return `<button type="button" class="dq-r ${late?'late':d<=1?'soon':'ok'}" data-act="copen" data-id="${c.id}"><span class="dq-av">${esc((c.name||'؟').trim().charAt(0))}</span><span class="dq-t"><b>${esc(c.name)}</b><small>${lf?'آخر متابعة '+cDate(lf.at):'بدأت '+cDate(c.start)} · الموعد ${cDate(cNext(c))}</small></span><span class="dq-p">${cDueTxt(d)}</span></button>`}).join('')}</div>`}
+function cDueCard(c){const iv=cIvl(c),d=cDiff(c),pc=Math.max(0,Math.min(100,(iv-d)/iv*100)),lf=cLast(c),late=d<0,ch=n=>`<button type="button" class="chp${iv===n?' on':''}" data-act="civ" data-id="${c.id}" data-v="${n}">${n===7?'أسبوع':n===14?'أسبوعان':n===30?'شهر':n+' يوم'}</button>`;
+ return `<div class="card"><h2>موعد المتابعة القادمة</h2><div class="dc"><div class="dc-top"><div><small>الموعد</small><b>${cDate(cNext(c))}</b></div><span class="dc-p ${late?'late':d<=1?'soon':'ok'}">${cDueTxt(d)}</span></div><div class="dc-bar"><i style="width:${pc}%"></i></div><div class="dc-lb"><span>${lf?'آخر متابعة '+cDate(lf.at):'بداية الحالة '+cDate(c.start)}</span><span>كل ${iv} يوم</span></div></div>
+ <div class="lbl" style="margin-top:12px">الفاصل بين المتابعات</div><div class="gch">${[7,14,21,30].map(ch).join('')}</div>
+ <div class="g2" style="margin-top:6px"><label class="f">أو عدد أيام مخصص (1–90)<input id="civ-n" type="number" inputmode="numeric" min="1" max="90" placeholder="${iv}"></label></div>
+ <div class="acts"><button class="s" data-act="civs" data-id="${c.id}">حفظ الفاصل</button><button data-act="cics" data-id="${c.id}">إضافة الموعد إلى تقويم الجوال</button></div>
+ <div class="kz-ph" style="margin-top:8px">يظهر التذكير في أعلى «حالاتي» قبل الموعد بثلاثة أيام، ويستمر ظاهراً حتى تسجّلي المتابعة. لتنبيه الجوال استخدمي زر التقويم.</div></div>`}
+function cIcs(c){const n=cNext(c),e=cAddD(n,1),z=s=>s.replace(/-/g,''),esc2=t=>String(t).replace(/[\;,]/g,m=>'\\'+m).replace(/\r?\n/g,'\\n'),st=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Miqdar//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:miq-'+c.id+'-'+z(n)+'@miqdar','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+z(n),'DTEND;VALUE=DATE:'+z(e),'SUMMARY:'+esc2('متابعة الحالة: '+c.name),'DESCRIPTION:'+esc2('موعد متابعة الوزن والقياسات في مِقدار.'),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+esc2('غداً موعد متابعة: '+c.name),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function cIcsDl(c){try{const u=URL.createObjectURL(new Blob([cIcs(c)],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='miqdar-followup-'+cNext(c)+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},1500);try{toast('تم تنزيل ملف الموعد، افتحيه ليُضاف إلى التقويم')}catch(e){}}catch(e){try{toast('تعذّر إنشاء ملف التقويم',2600,1)}catch(x){}}}
 const prFx=(c,w)=>({goal:c.wt<c.w0?-1:c.wt>c.w0?1:0});
 function prMeasHtml(c){
  const L=c.fu,w=cWt(c),pc=cPct(c,w),on=msOn(c),I=s=>'‪'+s+'‬',ltr=v=>'<span dir="ltr">'+v+'</span>',gd=prFx(c).goal;
@@ -1894,7 +1924,7 @@ function pCases(){
  if(cmode==='form')return cForm();
  if(cmode==='det'&&cget(cid))return cDetail(cget(cid));
  cmode='list';const L=cases();
- return `<div class="kz-top"><h1>حالاتي</h1></div><button class="full" data-act="cnew" style="margin-bottom:12px">+ إضافة حالة جديدة</button><button class="s full" data-act="trgo" style="margin-bottom:12px">🎯 تدرّبي على حالة عشوائية</button>${cBarHtml()}`+
+ return `<div class="kz-top"><h1>حالاتي</h1></div><button class="full" data-act="cnew" style="margin-bottom:12px">+ إضافة حالة جديدة</button><button class="s full" data-act="trgo" style="margin-bottom:12px">🎯 تدرّبي على حالة عشوائية</button>${cBarHtml()}${cDueBar()}`+
  (L.length>=1?`<input id="cq" placeholder="ابحثي عن حالة بالاسم…" autocomplete="off" aria-label="بحث عن حالة" value="${esc(cq)}" style="margin-bottom:12px">`:'')+
  (L.length?`<div id="cl">${cListHtml()}</div>`:
  `<div class="card" style="text-align:center"><h2>لا توجد حالات بعد</h2><p style="color:var(--mu);margin:0 0 12px;line-height:1.8">أضيفي حالة لتحسبي مسار الخطة (الهدف والمدة) وتتابعي الوزن ومحيط الخصر شهرياً.</p></div>`)
@@ -1946,7 +1976,7 @@ function cDetail(c){const w=cWt(c),g=cGoal(c),pc=cPct(c,w),L=c.fu,last=cLast(c),
  <div class="kz-ph" style="text-align:center">بروتين ${pl.p} • كارب ${pl.c} • دهون ${pl.f} غم</div>${pl.note?`<div class="warn">${esc(pl.note)}</div>`:''}
  <div class="kz-acts"><button data-act="capply" data-id="${c.id}">تحديث خطة الحصص للوزن الجديد</button><button class="s" data-act="csavep" data-id="${c.id}">حفظ الخطة الحالية لهذه الحالة</button>${c.plan?`<button class="s" data-act="copenp" data-id="${c.id}">فتح الخطة المحفوظة</button>`:''}</div>
  <div class="kz-ph" style="margin-top:8px">«تحديث خطة الحصص» يستبدل ملفك الشخصي وجدول حصصك الحالي بما يناسب بيانات هذه الحالة (وتُحفظ الخطة في ملفها).</div>${c.plan?`<div class="kz-ph" style="margin-top:4px">الخطة المحفوظة: ${cDate(c.plan.at)} • ${c.plan.k} سعرة</div>`:''}</div>
- ${cMeasCard(c)}<div class="card"><h2>سجل المتابعة</h2>${tl.join('')}</div>
+ ${cDueCard(c)}${cMeasCard(c)}<div class="card"><h2>سجل المتابعة</h2>${tl.join('')}</div>
  <div class="card" id="cf-fu"><h2>تسجيل ${nxt<=c.months?'متابعة الشهر '+nxt:'زيارة إضافية'}</h2><div class="g2">
  <div class="f fud">تاريخ المتابعة${dateSel('fu-d',cToday())}</div>
  <label class="f">الوزن الجديد (كجم)<input id="fu-w" type="number" inputmode="decimal" placeholder="${w}"></label>
@@ -2125,6 +2155,9 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
   save();cloudCase(c);cid=c.id;cmode='det';rr();scrollTo(0,0)}
  else if(a==='cprint'){printCase(b.dataset.id)}
  else if(a==='cprintm'){printMeasures(b.dataset.id)}
+ else if(a==='civ'){const c=cget(b.dataset.id);if(!c)return;c.iv=+b.dataset.v;save();rr()}
+ else if(a==='civs'){const c=cget(b.dataset.id),e=$('#civ-n'),v=e?parseInt(e.value,10):NaN;if(!c)return;if(!(v>=1&&v<=90)){try{toast('اكتبي عدد أيام من 1 إلى 90',2400,1)}catch(x){}return}c.iv=v;save();rr()}
+ else if(a==='cics'){const c=cget(b.dataset.id);if(c)cIcsDl(c)}
  else if(a==='psum'){printSummary()}
  else if(a==='prtg'){const k=b.dataset.k,o=PRS();prsSet({[k]:o[k]?0:1});rr()}
  else if(a==='prlgx'){prsSet({lg:''});rr()}
