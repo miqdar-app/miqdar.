@@ -509,7 +509,28 @@ box-shadow:0 16px 28px -14px rgba(68,96,47,.85),0 2px 0 rgba(255,255,255,.5) ins
 .mz-in{position:relative}.mz-in input{margin:0;display:block;width:100%;box-sizing:border-box;padding-inline-end:44px;font-size:18px;font-weight:800}.mz-in input::placeholder{font-size:14px;font-weight:600;color:#a39e86}.mz-u{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:13px;font-weight:700;pointer-events:none}
 .mz-log{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.mz-c{border:1px solid rgba(176,150,100,.3);border-radius:14px;padding:9px 12px;background:#FFFEFA}.mz-c>span{display:block;font-size:12px;color:#7a7a62;font-weight:700}.mz-c b{font-size:18px;font-weight:800}.mz-c b small{font-size:12px;color:var(--mu);font-weight:600}.mz-c i{display:block;font-style:normal;font-size:12px;font-weight:800;margin-top:1px}
 details.mz-d{margin-top:16px;border:1px solid rgba(176,150,100,.3);border-radius:14px;padding:2px 14px;background:#FFFEFA}details.mz-d summary{font-weight:800;font-size:14px;padding:12px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between}details.mz-d summary::-webkit-details-marker{display:none}details.mz-d[open] summary{border-bottom:1px solid rgba(176,150,100,.25);margin-bottom:10px}
-.mz-foot{font-size:12px;color:var(--mu);margin-top:12px;line-height:1.7}</style>
+.mz-foot{font-size:12px;color:var(--mu);margin-top:12px;line-height:1.7}
+.vz-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.vz-t{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:right;gap:6px;min-height:196px;padding:18px 16px 16px;border-radius:24px;border:1.5px solid rgba(176,150,100,.45);font-family:inherit;cursor:pointer;box-shadow:0 14px 34px rgba(60,48,20,.12)}
+.vz-t:active{transform:scale(.98)}
+.vz-t b{font-size:17px;font-weight:900;line-height:1.35;margin-top:8px}
+.vz-t small{font-size:12.5px;font-weight:600;line-height:1.55;opacity:.78}
+.vz-ic{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center}
+.vz-go{margin-top:auto;font-size:13.5px;font-weight:800;padding:6px 14px 8px;border-radius:999px}
+.vz-t.a{background:linear-gradient(160deg,#5A7D3F,#2F4926 70%);color:#FFF8E1;border-color:#C9A04E}
+.vz-t.a .vz-ic{background:rgba(255,243,196,.16);color:#F6E3A1;border:1px solid rgba(246,227,161,.45)}
+.vz-t.a .vz-go{background:linear-gradient(180deg,#FFF3C4,#E6B84F);color:#1F3318}
+.vz-t.a::after,.vz-t.b::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;left:-50px;top:-50px;background:radial-gradient(circle,rgba(246,227,161,.28),transparent 70%)}
+.vz-t.b{background:linear-gradient(160deg,#FFFDF6,#F4EBD6);color:#3A3226}
+.vz-t.b .vz-ic{background:linear-gradient(160deg,#C9A04E,#9C7425);color:#fff;box-shadow:0 8px 18px rgba(156,116,37,.4)}
+.vz-t.b .vz-go{background:rgba(201,160,78,.18);color:#7a5a1a}
+.vz-bk{position:fixed;inset:0;z-index:999;background:rgba(10,18,8,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.vz-bk video{width:100%;max-width:430px;max-height:80vh;border-radius:18px;background:#000}
+.vz-bk button{margin-top:14px;padding:10px 34px 12px;border-radius:999px;border:0;background:#F6E3A1;color:#1F3318;font:800 16px inherit;font-family:inherit}
+
+#nav [data-p=adm]{position:relative}.nb{position:absolute;top:2px;right:50%;margin-right:-26px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#D9362B;color:#fff;font:800 12px/20px inherit;font-family:inherit;text-align:center;box-shadow:0 0 0 2px #FFFDF6;animation:nbp 1.6s infinite}
+@keyframes nbp{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+</style>
 <style id="v14css">.wcb{border-top:1px solid var(--bd);margin-top:12px;padding-top:10px}.wcb h2{font-size:15px;margin:0}.dq{background:linear-gradient(180deg,#FFF9E8,#FFF3D6);border:1px solid #E6D49C;border-radius:22px;padding:12px 12px 8px;margin-bottom:14px;box-shadow:0 10px 24px -14px rgba(142,116,66,.5)}
 .dq-h{display:flex;align-items:center;gap:10px;margin:2px 4px 10px}.dq-h b{display:block;font-size:16px;color:#6E5A2E}.dq-h small{display:block;font-size:12px;color:#8E7442;font-weight:600}
 .dq-b{width:38px;height:38px;border-radius:12px;background:#44602F;color:#F6E3A1;display:flex;align-items:center;justify-content:center}.dq-b svg{width:20px;height:20px}
@@ -686,6 +707,8 @@ const BASE=[
 const COL=['#047857','#10B981','#34D399','#86EFAC'];
 const $=s=>document.querySelector(s),R=Math.round;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GUIDE_URL='';
+let delSubs=[],delOpen=false;
 let A=loadA(),S=load(),page='home',open=null,editing=!S.profile,fq='',ff='all',admEdit=null,showCode=null;
 const GR0=JSON.stringify(GR);applyCfg(EXTRA_GROUPS);applyCfg(A.cfg);
 function load(){migU();try{const d=JSON.parse(lsGet(dk()));if(d&&typeof d==='object')return Object.assign({profile:null,custom:[],sel:{}},d)}catch(e){}return{profile:null,custom:[],sel:{}}}
@@ -770,10 +793,14 @@ async function pubNow(){if(A.sess!=='admin'||!ADM_PASS)return;const sig=catSig()
 function pubErr(m){cloudSet('⚠️ '+m,0);toast('❌ '+m,5500,1);clearTimeout(pubRT);if(++pubFail<=6)pubRT=setTimeout(()=>{if(cloudReady&&A.sess==='admin'&&ADM_PASS&&catSig()!==lastSig)pubNow()},Math.min(60000,8000*pubFail))}
 window.addEventListener('online',()=>{if(cloudReady&&A.sess==='admin'&&ADM_PASS&&can('foods')&&catSig()!==lastSig){pubFail=0;schedPub()}});
 const subToU=x=>mkU({id:x.id,name:x.name,phone:x.phone,user:x.code,pass:x.code,active:x.active,dev:x.device_id||'',dev2:x.device_id2||'',devAt:x.device_bound_at?Date.parse(x.device_bound_at):0,exp:x.expires_at?Date.parse(x.expires_at):0,months:x.months,td:x.trial_days||0,mig:true});
+
+function trashCard(){const L=delSubs.slice().sort((a,b)=>Date.parse(b.delAt)-Date.parse(a.delAt));
+ return `<div class="card" style="border:1.5px dashed rgba(176,150,100,.6)"><button class="gh" data-act="trtog" style="width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:0;font-family:inherit;cursor:pointer"><h2 style="margin:0">سجل المحذوفات (${L.length})</h2><b style="font-size:18px;color:var(--mu)">${delOpen?'▾':'◂'}</b></button>
+ ${delOpen?(L.length?`<div class="qres" style="margin-top:8px"><small>الاشتراك المحذوف يبقى هنا بكل بياناته وحالات صاحبه، ويمكنك استرجاعه بضغطة. «حذف نهائي» لا رجعة فيه.</small></div>`+L.map(u=>`<div class="fi" style="display:block;padding:10px 0;border-top:1px solid var(--bd)"><div><b>${esc(u.name||'بدون اسم')}</b> <span class="codev">${esc(u.pass)}</span></div><small style="color:var(--mu)">${esc(u.phone||'')}${u.phone?' • ':''}حُذف ${fdate(u.delAt)}${u.by?' • بواسطة: '+esc(u.by):''}</small><div style="display:flex;gap:6px;margin-top:8px"><button class="s xs2" data-act="subrest" data-id="${u.id}">استرجاع</button><button class="r xs2" data-act="subpurge" data-id="${u.id}">حذف نهائي</button></div></div>`).join(''):'<div class="mh" style="margin-top:8px">لا توجد اشتراكات محذوفة.</div>'):''}</div>`}
 async function admRefresh(){const own=isOwner(),[r,q,z]=await Promise.all([rpc('admin_list_subs',{p_admin:ADM_PASS}),rpc('admin_list_requests',{p_admin:ADM_PASS}).catch(()=>({__x:1})),own?rpc('admin_sub_list',{p_admin:ADM_PASS}).catch(()=>null):Promise.resolve(null)]);
  const pz=can('codes')?await rpc('admin_promo_list',{p_admin:ADM_PASS}).catch(()=>null):null;if(pz&&pz.ok)promos=pz.promos||[];
  if(q&&q.__x)reqErr='sql';else if(q&&q.ok){reqs=q.requests||[];reqErr=''}
- loadPay();if(own&&z&&z.ok)saList=z.subs||[];if(r&&r.ok===false&&r.err==='off'){stfOut('off');return r}if(r&&r.ok){A.users=r.subs.map(x=>Object.assign(subToU(x),{act:x.activated_at,seen:x.last_seen,dlv:!!x.delivered,src:x.source||'manual',by:x.processed_by||''}));try{lsSet(AK,JSON.stringify(A))}catch(e){}}return r}
+ loadPay();if(own&&z&&z.ok)saList=z.subs||[];if(r&&r.ok===false&&r.err==='off'){stfOut('off');return r}if(r&&r.ok){delSubs=r.subs.filter(x=>x.deleted_at).map(x=>Object.assign(subToU(x),{delAt:x.deleted_at,by:x.processed_by||''}));A.users=r.subs.filter(x=>!x.deleted_at).map(x=>Object.assign(subToU(x),{act:x.activated_at,seen:x.last_seen,dlv:!!x.delivered,src:x.source||'manual',by:x.processed_by||''}));try{lsSet(AK,JSON.stringify(A))}catch(e){}}return r}
 async function adminSync(){if(!ADM_PASS)return;
  try{const j=await rpc('admin_login',{p_admin:ADM_PASS});if(j&&j.ok){A.perms=j.perms||{};A.sname=j.name||'';A.role=j.role;saveA()}else if(j&&j.err&&j.err!=='locked'){stfOut(j.err);return}}catch(e){}
  try{const c=await rpc('admin_get_catalog',{p_admin:ADM_PASS});if(!c||!c.ok){cloudSet('تعذّر قراءة السحابة: '+(ERRM[c&&c.err]||''),0);return}
@@ -818,7 +845,7 @@ function doRecover(){
  if(nz(u)&&!x){m='لم نجد هذا الحساب في هذه النسخة. تأكدي من اسم المستخدم أو اطلبي نسخة محدّثة من الأدمن.';c='var(--rd)'}
  else if(x&&!x.active){m='الحساب موجود لكنه موقوف. تواصلي مع الأدمن لتفعيله.';c='var(--rd)'}
  e.style.color=c;e.textContent=m}
-function wm(m){return m.admin?(m.sub?'مشرف مساعد: '+m.name:'المشرف العام'):'نسخة مرخصة لـ: '+m.name+' - \u2066'+m.phone+'\u2069'}
+function wm(m){return m.admin?(m.sub?'مشرف مساعد: '+m.name:'المشرف العام'):'نسخة مرخصة لـ: '+m.name}
 function pLogin(){return `<div class="lgw"><div class="lgc"><svg class="bowl" viewBox="0 0 200 200" role="img" aria-label="شعار مِقدار"><defs>
 <linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D7A4"/><stop offset=".45" stop-color="#B8934A"/><stop offset="1" stop-color="#F1E3B8"/></linearGradient>
 <radialGradient id="ed" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#6F8B4E"/><stop offset=".6" stop-color="#4A6634"/><stop offset="1" stop-color="#34492A"/></radialGradient>
@@ -891,7 +918,7 @@ ${pWho()}${pStats()}${can('activate')?`\u0001subs\u0002<div class="card"><h2>${a
 `:''}${canAny('activate','codes','stats')?`\u0001subs\u0002<div class="card"><h2>الاشتراكات (${A.users.length})</h2><button class="s full" data-act="refu" style="margin-bottom:8px">تحديث القائمة من السحابة</button>
  ${uBar()}${A.users.length?uBase().filter(u=>uFil==='all'||uCat(u)===uFil).map(u=>{const now=Date.now(),ex=u.exp&&u.exp<now,st=!u.active?['موقوف','background:var(--rd2);color:#B04A43']:ex?['منتهٍ','background:var(--rd2);color:#B04A43']:['مفعّل',''];
   return `<div class="fi"><div><b>${esc(u.name)||'(بدون اسم)'}</b><span class="bd" style="${st[1]}">${st[0]}</span>${u.td&&u.td!==7?'<span class="bd" style="background:#F6E7BF;color:#8A6A1F">'+(u.td===2?'يومان تجربة':'اشتراك '+dLbl(u.td))+'</span>':u.td===7?'<span class="bd" style="background:#E6EEDB;color:#44602F">اشتراك أسبوع</span>':''}<small>${esc(u.phone)}${canAny('activate','codes')?` • الكود: <span dir="ltr" style="font-weight:700">${esc(u.pass)}</span>`:''}</small><small>${u.exp?(ex?'انتهى في ':'ينتهي في ')+fdate(u.exp)+(ex?'':' (متبقي '+Math.max(0,Math.ceil((u.exp-now)/864e5))+' يوم)'):'لم يُفعَّل بعد — تبدأ المدة ('+(u.td===7?'أسبوع':u.td?'يومان تجربة':(u.months||2)+' شهر')+') من أول تفعيل'}</small><small>${u.dev?'🔒 مرتبط بـ '+(u.dev2?'جهازين (الحد الأقصى)':'جهاز (يسمح بجهاز ثانٍ)')+' منذ '+fdate(u.devAt):'🔓 غير مرتبط بجهاز'}${u.seen?' • آخر ظهور '+fdate(u.seen):''}</small>${u.by?`<small>✅ بواسطة: <b>${esc(u.by)}</b></small>`:''}${renU===u.id?renBox(u):''}</div>
- ${can('activate')?`<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="s" data-act="editu" data-id="${u.id}">تعديل</button><button class="s" data-act="ulog" data-id="${u.id}">السجل</button>${u.dev?`<button class="s" data-act="unb" data-id="${u.id}">فك ارتباط الأجهزة</button>`:''}${u.exp?'':`<button class="s" data-act="cwa" data-id="${u.id}">واتساب</button>`}<button class="s" data-act="renu" data-id="${u.id}">تجديد</button><button class="s" data-act="togu" data-id="${u.id}">${u.active?'إيقاف':'تفعيل'}</button><button class="s" data-act="newc" data-id="${u.id}">كود جديد</button>${isOwner()?`<button class="r" data-act="delu" data-id="${u.id}">حذف</button>`:''}</div>`:''}</div>`}).join(''):'<div style="color:var(--mu);text-align:center;padding:10px">لا توجد اشتراكات بعد.</div>'}</div>`:''}
+ ${can('activate')?`<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="s" data-act="editu" data-id="${u.id}">تعديل</button><button class="s" data-act="ulog" data-id="${u.id}">السجل</button>${u.dev?`<button class="s" data-act="unb" data-id="${u.id}">فك ارتباط الأجهزة</button>`:''}${u.exp?'':`<button class="s" data-act="cwa" data-id="${u.id}">واتساب</button>`}<button class="s" data-act="renu" data-id="${u.id}">تجديد</button><button class="s" data-act="togu" data-id="${u.id}">${u.active?'إيقاف':'تفعيل'}</button><button class="s" data-act="newc" data-id="${u.id}">كود جديد</button>${isOwner()?`<button class="r" data-act="delu" data-id="${u.id}">حذف</button>`:''}</div>`:''}</div>`}).join(''):'<div style="color:var(--mu);text-align:center;padding:10px">لا توجد اشتراكات بعد.</div>'}</div>`:''}${isOwner()&&canAny('activate','codes','stats')?trashCard():''}
  ${can('stats')?`\u0001stat\u0002<div class="card"><h2>سجل النشاط</h2><button class="s full" data-act="logs">${admLogs?'تحديث السجل':'عرض آخر النشاطات'}</button>${admLogs?(admLogs.length?`<div style="margin-top:8px;max-height:260px;overflow:auto">${admLogs.map(l=>`<div class="fi" style="padding:6px 0"><div><b>${esc(l.name||'—')}</b><span class="bd">${esc(l.action)}</span><small>${fdate(l.created_at)} ${new Date(l.created_at).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'})}</small></div></div>`).join('')}</div>`:'<div class="mh">لا يوجد نشاط بعد.</div>'):''}</div>`:''}`}
 /* بطاقة الإعلان: رسم مباشر على canvas (بدون مكتبات أو صور خارجية) */
 const AD_F="Cairo,'Reem Kufi',Tahoma,'Segoe UI',Arial,sans-serif",AD_PH='[رقم التواصل / حسابكِ]';
@@ -1113,7 +1140,7 @@ function pmCard(){
   <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="xs2" data-act="pmcp" data-id="${p.id}">نسخ</button><button class="s xs2" data-act="pmwa" data-id="${p.id}">واتساب</button><button class="s xs2" data-act="pmed" data-id="${p.id}">تعديل</button><button class="s xs2" data-act="pmtg" data-id="${p.id}">${p.active?'إيقاف':'تشغيل'}</button><button class="r xs2" data-act="pmdel" data-id="${p.id}">حذف</button></div></div>`};
  const f=pmF?`<div class="pmform"><b>${pmF.id?'تعديل العرض':'عرض جديد'}</b>
   <label class="f">الكود (اتركيه فارغاً ليُولَّد تلقائياً)<input id="pm-c" style="direction:ltr;text-align:left;text-transform:uppercase" maxlength="24" value="${esc(pmF.code)}" placeholder="مثال: EID2026"></label>
-  <label class="f">اسم العرض (لك فقط، اختياري)<input id="pm-l" maxlength="60" value="${esc(pmF.label)}" placeholder="مثال: عرض العيد"></label>
+  <label class="f">اسم العرض (يظهر لكل من يدخل بهذا الكود)<input id="pm-l" maxlength="60" value="${esc(pmF.label)}" placeholder="مثال: عرض العيد" required></label>
   <div class="sgrp">${[1,2,3,5,7,14,30,60].map(n=>`<button type="button" class="chp${pmF.days===n?' on':''}" data-act="pmd" data-v="${n}">${n} يوم</button>`).join('')}</div>
   <label class="f">مدة الاستخدام المجانية لكل شخص (بالأيام)<input id="pm-d" type="number" inputmode="numeric" min="1" max="365" value="${pmF.days}"></label>
   <label class="f">أقصى عدد أشخاص (اتركيه فارغاً = بلا حد)<input id="pm-x" type="number" inputmode="numeric" min="1" value="${pmF.max||''}" placeholder="مثال: 50"></label>
@@ -1139,6 +1166,22 @@ function pAdm(){const all=pAdm0()+pSubs()+(can('foods')?admExtra():'')+(isOwner(
  const parts=all.split(/\u0001(\w+)\u0002/);let body='';for(let i=1;i<parts.length;i+=2)if(parts[i]===admTab)body+=parts[i+1];
  return parts[0]+`<div class="atabs">${tabs.map(t=>`<button data-act="admtab" data-t="${t[0]}" class="${admTab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`+body}
 setInterval(()=>{if(A.sess==='admin'&&ADM_PASS&&page==='adm'&&!document.hidden&&!admBusy&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){const n=reqs.length;admRefresh().then(()=>{if(reqs.length!==n&&page==='adm')rr()}).catch(()=>{})}},40000);
+
+/* إشعار الأدمن بطلبات الاشتراك الجديدة */
+let seenQ=new Set();try{seenQ=new Set(JSON.parse(localStorage.getItem('miqdar_seenq')||'[]'))}catch(e){}
+const T0=document.title;
+function qBadge(n){try{const b=document.querySelector('#nav [data-p=adm]');if(b){let e=b.querySelector('.nb');if(n>0){if(!e){e=document.createElement('span');e.className='nb';b.appendChild(e)}e.textContent=n}else if(e)e.remove()}document.title=n>0?'('+n+') طلب اشتراك جديد':T0}catch(e){}}
+function qBeep(){try{const C=new(window.AudioContext||window.webkitAudioContext)(),t=C.currentTime;[[880,0],[1175,.16],[1568,.32]].forEach(([f,d])=>{const o=C.createOscillator(),g=C.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.25,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.3);o.connect(g);g.connect(C.destination);o.start(t+d);o.stop(t+d+.32)})}catch(e){}}
+function qAlert(f){const one=f.length===1,nm=one?(f[0].name||'طالب'):'',pm=one?/^\[(أسبوعي|شهري)\]/.exec(f[0].ref||''):null,msg=one?'وصل طلب اشتراك جديد من '+nm+(pm?' ('+pm[1]+')':''):(f.length===2?'وصل طلبا اشتراك جديدان':'وصلت '+f.length+' طلبات اشتراك جديدة');
+ toast(msg,7000);qBeep();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+ try{if('Notification' in window&&Notification.permission==='granted')new Notification('مِقدار - طلب اشتراك',{body:msg,tag:'miqdar-req'})}catch(e){}}
+async function qWatch(){if(!(A.sess==='admin'&&ADM_PASS&&canAny('activate','stats'))||admBusy)return;
+ const q=await rpc('admin_list_requests',{p_admin:ADM_PASS}).catch(()=>null);if(!q||!q.ok)return;
+ const n0=reqs.length;reqs=q.requests||[];const nw=reqs.filter(x=>x.status==='new'),fr=nw.filter(x=>!seenQ.has(x.id));qBadge(nw.length);
+ if(fr.length){fr.forEach(x=>seenQ.add(x.id));try{localStorage.setItem('miqdar_seenq',JSON.stringify([...seenQ].slice(-300)))}catch(e){}qAlert(fr)}
+ if(page==='adm'&&reqs.length!==n0&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))rr()}
+setInterval(qWatch,30000);setTimeout(qWatch,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)qWatch()});
+document.addEventListener('click',e=>{if(A.sess==='admin'&&'Notification' in window&&Notification.permission==='default'&&!localStorage.getItem('miqdar_np')){try{localStorage.setItem('miqdar_np','1')}catch(x){}Notification.requestPermission().catch(()=>{})}},true);
 function subAct(b){const a=b.dataset.act,id=b.dataset.id,u=id?A.users.find(x=>x.id===id):null;
  if(/^sa(gen|save|cancel|edit|tog|new|del|copy|link|wa|cp)$/.test(a))return saAct(b);
  if(a==='subopen'){subOpen();return true}
@@ -1182,7 +1225,7 @@ function subAct(b){const a=b.dataset.act,id=b.dataset.id,u=id?A.users.find(x=>x.
  if(a==='pmwa'){const p=promos.find(z=>z.id===id);if(p)window.open(waLink(pmMsg(p),''),'_blank');return true}
  if(a==='pmtg'){const p=promos.find(z=>z.id===id);if(p)admAct(()=>rpc('admin_promo_save',{p_admin:ADM_PASS,p_id:p.id,p_code:p.code,p_label:p.label||'',p_days:p.days,p_max:p.max_uses||0,p_until:p.until_at||null,p_active:!p.active,p_from:p.starts_at||null}));return true}
  if(a==='pmdel'){arm(b,()=>admAct(()=>rpc('admin_promo_delete',{p_admin:ADM_PASS,p_id:id})));return true}
- if(a==='pmsave'){pmRead();let un=null;if(pmF.until){const q=pmF.until.split('-').map(Number);un=new Date(q[0],q[1]-1,q[2]+1,0,0,0).toISOString()}let fr=null;if(pmF.from){const q=pmF.from.split('-').map(Number);fr=new Date(q[0],q[1]-1,q[2],0,0,0).toISOString()}
+ if(a==='pmsave'){pmRead();if(!pmF.label){toast('اكتبي اسم العرض، فهو يظهر لكل من يدخل بالكود',3500,1);const e=$('#pm-l');if(e)e.focus();return}let un=null;if(pmF.until){const q=pmF.until.split('-').map(Number);un=new Date(q[0],q[1]-1,q[2]+1,0,0,0).toISOString()}let fr=null;if(pmF.from){const q=pmF.from.split('-').map(Number);fr=new Date(q[0],q[1]-1,q[2],0,0,0).toISOString()}
   b.disabled=true;(async()=>{try{const r=await rpc('admin_promo_save',{p_admin:ADM_PASS,p_id:pmF.id,p_code:pmF.code,p_label:pmF.label,p_days:pmF.days,p_max:pmF.max||0,p_until:un,p_active:pmF.active,p_from:fr});
    if(r&&r.ok){pmF=null;pmErr='';toast('تم حفظ العرض ✓');await admRefresh();rr()}else{pmErr=ERRM[(r||{}).err]||'تعذّر الحفظ. تأكدي من تشغيل ملف SQL الجديد.';const e=$('#pm-e');if(e)e.textContent=pmErr;b.disabled=false}}catch(x){pmErr='تعذّر الاتصال بالسحابة.';const e=$('#pm-e');if(e)e.textContent=pmErr;b.disabled=false}})();return true}
  if(a==='stsave'){const m={jeeb_number:'#st-n',admin_wa:'#st-w',jeeb_name:'#st-nm',price_student:'#st-ps',price_spec:'#st-pa',price:'#st-psw',app_url:'#st-u'},e=$('#st-e');b.disabled=true;
@@ -2191,6 +2234,7 @@ document.addEventListener('click',e=>{
  if(subAct(b))return;
  if(a==='cso'){const p=$('#csp-'+b.dataset.g);if(!p)return;const sh=p.classList.contains('hide');document.querySelectorAll('.cs-p').forEach(x=>x.classList.add('hide'));if(sh){p.classList.remove('hide');const qi=p.querySelector('.cs-q');qi.value='';p.querySelectorAll('.cs-i').forEach(x=>x.classList.remove('hide'));p.querySelector('.cs-e').classList.add('hide');const on=p.querySelector('.cs-i.on');if(on)on.scrollIntoView({block:'nearest'});setTimeout(()=>{try{p.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(x){}},30)}return}
  if(a==='csp'){const g=b.dataset.g,id=b.dataset.id;pk[g]=id;const sl=$('#sel-'+g);if(sl)sl.value=id;const f=csGet(id),bt=$('#csb-'+g);if(bt&&f)bt.innerHTML=csLab(f)+bt.querySelector('svg').outerHTML;const p=$('#csp-'+g);p.querySelectorAll('.cs-i').forEach(x=>x.classList.toggle('on',x===b));p.classList.add('hide');{const mp=$('#mac-'+g);if(mp&&!mp.classList.contains('hide'))macFill(g)}return}
+ if(a==='vguide'){if(!GUIDE_URL){toast('الفيديو قيد الإضافة');return}const d=document.createElement('div');d.className='vz-bk';d.innerHTML=`<video src="${GUIDE_URL}" controls playsinline autoplay></video><button>إغلاق</button>`;d.onclick=e=>{if(e.target!==d.firstChild){d.querySelector('video').pause();d.remove()}};document.body.appendChild(d);return}
  if(a==='nav'){page=b.dataset.p;open=null;anim=true;if(page==='me')editing=!S.profile;if(page==='cases'){cmode='list';cid=null}qz=null;render();scrollTo(0,0)}
  else if(a==='savem'){const g=x=>Math.max(0,Math.min(100,parseInt($('#m-'+x).value)||0));S.profile.pc={c:g('c'),p:g('p'),f:g('f')};save();rr()}
  else if(a==='resetm'){delete S.profile.pc;save();rr()}
@@ -2309,6 +2353,7 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='renu'){renU=renU===b.dataset.id?null:b.dataset.id;render()}else if(a==='renx'){renU=null;render()}else if(a==='renok'){const u=A.users.find(x=>x.id===b.dataset.id),sel=$('#ren-m');if(u&&sel){const m=durRead('ren-m','ren-dd');renU=null;admAct(()=>rpc('admin_renew',{p_admin:ADM_PASS,p_id:u.id,p_months:m}))}}
  else if(a==='togu'){const u=A.users.find(x=>x.id===b.dataset.id);if(u)admAct(()=>rpc('admin_save_sub',{p_admin:ADM_PASS,p_id:u.id,p_name:null,p_phone:null,p_code:null,p_active:!u.active,p_months:null}))}
  else if(a==='newc'){const u=A.users.find(x=>x.id===b.dataset.id);if(u)admAct(()=>rpc('admin_save_sub',{p_admin:ADM_PASS,p_id:u.id,p_name:null,p_phone:null,p_code:gen(),p_active:null,p_months:null}))}
+ else if(a==='trtog'){delOpen=!delOpen;render()}else if(a==='subrest'){admAct(async()=>{const r=await rpc('admin_restore_sub',{p_admin:ADM_PASS,p_id:b.dataset.id});if(r&&r.ok)toast('تم استرجاع الاشتراك');else toast('تعذّر الاسترجاع. شغّلي ملف SQL الجديد أولًا',4000,1);return r})}else if(a==='subpurge'){arm(b,()=>admAct(()=>rpc('admin_purge_sub',{p_admin:ADM_PASS,p_id:b.dataset.id})))}
  else if(a==='delu')arm(b,()=>{const u=A.users.find(x=>x.id===b.dataset.id);if(u)admAct(()=>rpc('admin_delete_sub',{p_admin:ADM_PASS,p_id:u.id}))});
  else if(a==='logs'){admAct(async()=>{const r=await rpc('admin_list_logs',{p_admin:ADM_PASS,p_limit:100});if(r&&r.ok)admLogs=r.logs;return r})}
  else if(a==='saveu'){
