@@ -496,7 +496,20 @@ box-shadow:0 16px 28px -14px rgba(68,96,47,.85),0 2px 0 rgba(255,255,255,.5) ins
 #prt .pr-n{margin-top:10px;border:1px solid #9FB08A;padding:6px 12px;break-inside:avoid}#prt .pr-n b{font-size:11.5px;color:#2C4423}#prt .pr-n i{display:block;height:21px;border-bottom:1px dotted #8E7442}
 #prt .pr-sg{margin-top:14px}#prt .pr-sg td{width:50%;font-size:11.5px;font-weight:700;color:#2C4423;padding:6px 6px 0}#prt .pr-sg span{display:inline-block;width:62%;border-bottom:1px solid #2C4423;margin-right:8px}
 #prt .pr-f{margin-top:12px;text-align:center;font-size:9.5px;color:#7A6A47;border-top:1px solid #C9A04E;padding-top:6px}#prt .pr-e{padding:20px;text-align:center;color:#7A6A47}}
-</style>
+.mz-h{display:flex;align-items:center;gap:12px;margin-bottom:4px}.mz-i{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#EEF3E0,#D8E5C2);display:flex;align-items:center;justify-content:center;flex:none}.mz-i svg{width:26px;height:26px;stroke:#3F5E2F;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mz-h h2{margin:0;font-size:19px}.mz-h small{display:block;color:var(--mu);font-size:12.5px;font-weight:600;margin-top:2px}
+.mz-p{font-size:13px;color:var(--mu);line-height:1.7;margin:8px 0 2px}
+.mz-sec{font-size:13px;font-weight:800;color:#6b6a52;margin:18px 0 8px}
+.mz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mz-t{position:relative;border:1.5px solid rgba(176,150,100,.38);background:#FBF6EA;color:#5B5A44;border-radius:14px;padding:13px 4px;font-size:14px;font-weight:700;text-align:center;box-shadow:none;min-height:46px}
+.mz-t.on{background:#EAF2DC;border-color:#5E7F45;color:#2F4A22}
+.mz-t.on:after{content:"";position:absolute;top:6px;inset-inline-start:6px;width:15px;height:15px;border-radius:50%;background:#4F6B3A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.3l2.2 2.2 4.8-5' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.mz-fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mz-fl{display:block}.mz-fl>span{display:block;font-size:13px;font-weight:700;color:#6b6a52;margin-bottom:5px}
+.mz-in{position:relative}.mz-in input{margin:0;display:block;width:100%;box-sizing:border-box;padding-inline-end:44px;font-size:18px;font-weight:800}.mz-in input::placeholder{font-size:14px;font-weight:600;color:#a39e86}.mz-u{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);color:var(--mu);font-size:13px;font-weight:700;pointer-events:none}
+.mz-log{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.mz-c{border:1px solid rgba(176,150,100,.3);border-radius:14px;padding:9px 12px;background:#FFFEFA}.mz-c>span{display:block;font-size:12px;color:#7a7a62;font-weight:700}.mz-c b{font-size:18px;font-weight:800}.mz-c b small{font-size:12px;color:var(--mu);font-weight:600}.mz-c i{display:block;font-style:normal;font-size:12px;font-weight:800;margin-top:1px}
+details.mz-d{margin-top:16px;border:1px solid rgba(176,150,100,.3);border-radius:14px;padding:2px 14px;background:#FFFEFA}details.mz-d summary{font-weight:800;font-size:14px;padding:12px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between}details.mz-d summary::-webkit-details-marker{display:none}details.mz-d[open] summary{border-bottom:1px solid rgba(176,150,100,.25);margin-bottom:10px}
+.mz-foot{font-size:12px;color:var(--mu);margin-top:12px;line-height:1.7}</style>
 <style id="v14css">.wcb{border-top:1px solid var(--bd);margin-top:12px;padding-top:10px}.wcb h2{font-size:15px;margin:0}.dq{background:linear-gradient(180deg,#FFF9E8,#FFF3D6);border:1px solid #E6D49C;border-radius:22px;padding:12px 12px 8px;margin-bottom:14px;box-shadow:0 10px 24px -14px rgba(142,116,66,.5)}
 .dq-h{display:flex;align-items:center;gap:10px;margin:2px 4px 10px}.dq-h b{display:block;font-size:16px;color:#6E5A2E}.dq-h small{display:block;font-size:12px;color:#8E7442;font-weight:600}
 .dq-b{width:38px;height:38px;border-radius:12px;background:#44602F;color:#F6E3A1;display:flex;align-items:center;justify-content:center}.dq-b svg{width:20px;height:20px}
@@ -1846,15 +1859,18 @@ const MS_ALL=MS_T.concat(MS_D),msDef=k=>MS_ALL.find(x=>x[0]===k);
 const msDevOk=c=>!!(c.dev&&String(c.dev).trim());
 const msOn=c=>(c.ms||[]).filter(k=>msDef(k)&&(MS_T.some(x=>x[0]===k)||msDevOk(c)));
 const msVal=v=>{v=+v;return v>0&&v<=500?+v.toFixed(2):0};
-function msInputs(c){return msOn(c).map(k=>{const d=msDef(k);return `<label class="f">${d[1]} (${d[2]}) — اختياري<input id="fu-m-${k}" type="number" inputmode="decimal" step="0.1"></label>`}).join('')}
+function msInputs(c){return msOn(c).map(k=>{const d=msDef(k);return `<label class="mz-fl"><span>${d[1]}</span><div class="mz-in"><input id="fu-m-${k}" type="number" inputmode="decimal" step="0.1" placeholder="اختياري"><b class="mz-u">${d[2]}</b></div></label>`}).join('')}
 function msRead(c){const o={};msOn(c).forEach(k=>{const e=$('#fu-m-'+k),v=e?msVal(e.value):0;if(v)o[k]=v});return o}
-function msRows(c,f){const m=f.m||{};return msOn(c).filter(k=>m[k]).map(k=>{const d=msDef(k);return `<div class="kz-r"><span>${d[1]}</span><b><span dir="ltr">${m[k]}</span> ${d[2]}</b></div>`}).join('')}
-function cMeasCard(c){const on=msOn(c),ch=(k,t)=>`<button type="button" class="chp${on.indexOf(k)>=0?' on':''}" data-act="cms" data-id="${c.id}" data-k="${k}">${t}</button>`,dv=msDevOk(c);
- return `<div class="card"><h2>قياسات الجسم <small style="color:var(--mu);font-size:12px;font-weight:600">· اختياري</small></h2><div class="kz-ph">محيط الخصر والوزن ضمن القياسات دائماً (يُسجَّلان مع كل متابعة). فعّلي ما تحتاجينه من قياسات إضافية، فتظهر في تسجيل المتابعة وفي «تقرير القياسات» المطبوع. القياسات الإضافية تُحفظ على هذا الجهاز.</div>
- <div class="lbl" style="margin-top:8px">قياسات الشريط</div><div class="gch"><button type="button" class="chp on" data-act="cwl">محيط الخصر ✓</button>${MS_T.map(x=>ch(x[0],x[1])).join('')}</div>
- <div class="lbl" style="margin-top:12px">قياسات جهاز التحليل (إن توفّر جهاز)</div><label class="f">اسم الجهاز<input id="cdev" maxlength="40" placeholder="مثال: InBody 270" value="${esc(c.dev||'')}"></label>
- ${dv?`<div class="gch">${MS_D.map(x=>ch(x[0],x[1])).join('')}</div><div class="kz-ph" style="margin-top:6px">قراءات الأجهزة تختلف من شركة لأخرى، فلا تُقارني بين جهازين مختلفين.</div>`:'<div class="kz-ph">اكتبي اسم الجهاز ثم اضغطي «حفظ» لتظهر قياساته.</div>'}
- ${on.length?`<div class="lbl" style="margin-top:12px">قياسات البداية (اختياري)</div><div class="g2">${on.map(k=>{const d=msDef(k);return `<label class="f">${d[1]} (${d[2]})<input id="cm0-${k}" type="number" inputmode="decimal" step="0.1" value="${(c.m0&&c.m0[k])||''}"></label>`}).join('')}</div>`:''}
+function msRows(c,f){const m=f.m||{},pv=(c.fu||[]).filter(x=>x.no<f.no).sort((a,b)=>b.no-a.no)[0],pm=pv?(pv.m||{}):(c.m0||{}),cs=msOn(c).filter(k=>m[k]).map(k=>{const d=msDef(k),p=+pm[k]||0,df=p?+(m[k]-p).toFixed(1):null;return `<div class="mz-c"><span>${d[1]}</span><b><span dir="ltr">${m[k]}</span> <small>${d[2]}</small></b>${df?`<i class="${df<0?'dn':'up'}">${df<0?'▼':'▲'} ${Math.abs(df)} ${d[2]}</i>`:''}</div>`}).join('');return cs?`<div class="mz-log">${cs}</div>`:''}
+function cMeasCard(c){const on=msOn(c),sn=t=>t.replace('محيط ',''),tl=(k,t)=>`<button type="button" class="mz-t${on.indexOf(k)>=0?' on':''}" data-act="cms" data-id="${c.id}" data-k="${k}">${sn(t)}</button>`,dv=msDevOk(c);
+ return `<div class="card"><div class="mz-h"><span class="mz-i"><svg viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><div><h2>قياسات الجسم</h2><small>اختياري</small></div></div>
+ <div class="mz-p">الوزن ومحيط الخصر يُسجَّلان دائمًا مع كل متابعة. اختاروا القياسات الإضافية المطلوبة لهذه الحالة، فتظهر في تسجيل المتابعة وفي تقرير القياسات.</div>
+ <div class="mz-sec">قياسات الشريط</div><div class="mz-grid"><button type="button" class="mz-t on" data-act="cwl">الخصر</button>${MS_T.map(x=>tl(x[0],x[1])).join('')}</div>
+ <details class="mz-d"${dv?' open':''}><summary><span>قياسات جهاز التحليل</span><small style="color:var(--mu);font-weight:600">إن توفّر جهاز</small></summary>
+ <label class="mz-fl"><span>اسم الجهاز</span><input id="cdev" maxlength="40" placeholder="مثال: InBody 270" value="${esc(c.dev||'')}"></label>
+ ${dv?`<div class="mz-grid" style="margin-top:10px">${MS_D.map(x=>tl(x[0],x[1])).join('')}</div><div class="mz-foot">قراءات الأجهزة تختلف من شركة لأخرى، فلا تُقارن بين جهازين مختلفين.</div>`:'<div class="mz-foot">اكتب اسم الجهاز ثم اضغط «حفظ» لتظهر قياساته.</div>'}</details>
+ ${on.length?`<div class="mz-sec">قياسات البداية <small style="font-weight:600;color:var(--mu)">(اختياري)</small></div><div class="mz-fg">${on.map(k=>{const d=msDef(k);return `<label class="mz-fl"><span>${d[1]}</span><div class="mz-in"><input id="cm0-${k}" type="number" inputmode="decimal" step="0.1" value="${(c.m0&&c.m0[k])||''}"><b class="mz-u">${d[2]}</b></div></label>`}).join('')}</div>`:''}
+ <div class="mz-foot">القياسات الإضافية تُحفظ على هذا الجهاز.</div>
  <div class="acts"><button data-act="cmsave" data-id="${c.id}">حفظ</button>${c.fu.length||on.length?`<button class="s" data-act="cprintm" data-id="${c.id}">طباعة تقرير القياسات</button>`:''}</div></div>`}
 /* v14: موعد المتابعة القادمة + شريط تذكير + ملف تقويم .ics (الفاصل الافتراضي 14 يوماً، يُحفظ على هذا الجهاز) */
 const cIvl=c=>{const v=+c.iv;return v>=1&&v<=90?Math.round(v):14};
@@ -2119,7 +2135,6 @@ function pMe(){
  <div class="card"><h2>احتياجك اليومي (Harris-Benedict)</h2><div class="qres"><small>المرجع: معادلة Harris-Benedict المعتمدة في المنهج الجامعي، مع معاملات النشاط القياسية (1.2 / 1.375 / 1.55 / 1.725 / 1.9).</small></div>
  ${[['معدل الحرق الأساسي (BMR)',t.bmr+' سعرة'],['معامل النشاط',t.pal.toFixed(3).replace(/0+$/,'').replace(/\.$/,'')],['إجمالي الحرق اليومي (TDEE)',t.tdee+' سعرة'],['السعرات المستهدفة',t.k+' سعرة'],['البروتين',t.p+' غم'],['الكارب',t.c+' غم'],['الدهون',t.f+' غم']].map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>${bmiCard(p)}`}
  ${mCard(t)}
- ${meCard()}
  ${isAdm()?'':(()=>{const x=who();return x&&x.exp?`<div class="card"><h2>اشتراكك</h2><div class="kv"><span>ينتهي في</span><b>${fdate(x.exp)}</b></div><div class="kv"><span>المتبقي</span><b>${Math.max(0,Math.ceil((x.exp-Date.now())/864e5))} يوم</b></div></div>`:''})()}
  ${isAdm()?'':`<div class="card"><h2>تحديث قائمة الأصناف</h2><div class="qres"><small>إن ظهر لديكِ صنف قديم أو كسر غير صحيح، اضغطي لإعادة تحميل قائمة الأصناف والمجموعات المضمّنة في هذه النسخة. وجباتك وبياناتك وأصنافك الخاصة لا تتأثر.</small></div><button class="s full" data-act="rstcat">إعادة تحميل قائمة الأصناف</button><div class="mh" id="rst-m"></div></div>`}
 <button class="full" data-act="newcase">＋ حالة جديدة (تصفير الجدول والبيانات)</button><div class="mh" style="font-size:12px;color:var(--mu);margin:6px 0 12px;text-align:center">يُصفَّر الجدول والبيانات لتبدأي بملف فارغ. لحفظ حالة ومتابعتها استخدمي تبويب «حالاتي».</div>
