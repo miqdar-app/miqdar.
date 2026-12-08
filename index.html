@@ -1014,14 +1014,14 @@ function subPrice(pi){const p=planPrices(pi,subKind);return subPlan==='w'?p.w:p.
 function subHTML(done){const pi=payInfo||{},num=jNum(),pr=subPrice(pi),st=subKind==='student';
  if(done)return `<h2>تم إرسال طلبك ✅</h2><div class="qres"><small>سنراجع الحوالة ثم يصلك كود الاشتراك على رقم التواصل الذي كتبتِه. بعد وصوله ارجعي لصفحة الدخول واكتبيه.</small></div><div class="acts"><button data-act="sclose">تم</button><button class="s" data-act="swa">واتساب الأدمن</button></div>`;
  if(!subKind)return `<div class="sdl"><h2>الاشتراك في مِقدار</h2><div class="sdh"><small>اختاري نوع الاشتراك</small></div>
- <button type="button" class="opt" data-act="sk" data-v="student"><span>اشتراك الطالبات</span></button>
- <button type="button" class="opt" data-act="sk" data-v="specialist"><span>اشتراك الأخصائيات</span></button>
+ <button type="button" class="opt" data-act="sk" data-v="student"><span>اشتراك الطلبة والطالبات</span></button>
+ <button type="button" class="opt" data-act="sk" data-v="specialist"><span>اشتراك الأخصائيين والأخصائيات</span></button>
  <div class="acts" style="margin-top:14px"><button class="s" data-act="sclose">إغلاق</button></div>
  <button type="button" class="lnk full" data-act="swa" style="margin-top:6px;text-align:center">للمساعدة: التواصل مع الأدمن عبر واتساب</button></div>`;
- if(!subPlan)return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطالبات':'اشتراك الأخصائيات'}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div><div class="sdh"><small>اختاري المدة</small></div>
+ if(!subPlan)return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطلبة والطالبات':'اشتراك الأخصائيين والأخصائيات'}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div><div class="sdh"><small>اختاري المدة</small></div>
  ${planList(pi,subKind).map(x=>`<button type="button" class="opt" data-act="sp" data-v="${x[0]}"><span>${x[1]}</span><b>${priceB(x[2])}</b></button>`).join('')}
  <div class="acts" style="margin-top:14px"><button class="s" data-act="sclose">إغلاق</button></div></div>`;
- return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطالبات':'اشتراك الأخصائيات'}${planList(pi,subKind).length>1?' — '+(subPlan==='w'?'أسبوعي':'شهري'):''}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div>
+ return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطلبة والطالبات':'اشتراك الأخصائيين والأخصائيات'}${planList(pi,subKind).length>1?' — '+(subPlan==='w'?'أسبوعي':'شهري'):''}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div>
  <div class="tbx jbx">${num?`<div class="jb-t">حوّلي ${(()=>{const p=pSplit(pr);return p.y?'<b>'+esc(p.y)+'</b> '+(p.d?'<span style="color:var(--mu)">(ما يعادل '+esc(p.d)+')</span> ':''):''})()}عبر «جيب» إلى الحساب التالي</div><div class="jb-c"><div class="jb-top"><span class="jb-l">حساب جيب</span><span class="jb-chip"></span></div><div class="jb-row"><div class="jb-n" id="jn">${/^\d{5,}$/.test(num)?num.replace(/\B(?=(\d{3})+$)/g,' '):esc(num)}</div><button type="button" class="jb-cp" data-act="jcopy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>نسخ الرقم</button></div></div>`:`<div class="warn">لم يُضف رقم حساب جيب بعد. تواصلي مع الأدمن لمعرفة رقم التحويل.</div>`}<div class="ok2" id="jmsg"></div></div>
  <label class="f">الاسم<input id="s-n" autocomplete="name" value="${esc(subDraft.n)}"></label>
  <label class="f">رقم التواصل (واتساب)<input id="s-c" inputmode="tel" autocomplete="tel" style="direction:ltr;text-align:left" placeholder="مثال: 967777123456" value="${esc(subDraft.c)}"></label>
@@ -1072,10 +1072,10 @@ function pSubs(){
   <label class="f">رقم حساب جيب<input id="st-n" inputmode="numeric" style="direction:ltr;text-align:left" value="${esc(pi.jeeb_number||DEF_JEEB)}"></label>
   <label class="f">رقم واتساب الأدمن (للتواصل مع الطلبة)<input id="st-w" inputmode="numeric" style="direction:ltr;text-align:left" value="${esc(pi.admin_wa||DEF_WA)}" placeholder="مثال: 967779500107"></label>
   <label class="f">اسم صاحب الحساب (اختياري)<input id="st-nm" value="${esc(pi.jeeb_name||'')}"></label>
-  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الطالبات</div>
+  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الطلبة والطالبات</div>
   <div class="g2"><label class="f">أسبوعي — بالدولار<input id="st-psw" value="${esc(pSplit(planPrices(pi,'student').w).y)}" placeholder="مثال: 2 دولار"></label><label class="f">أسبوعي — ما يعادله بالريال<input id="st-pswd" value="${esc(pSplit(planPrices(pi,'student').w).d)}" placeholder="مثال: 1000 ريال"></label></div>
   <div class="g2"><label class="f">شهري — بالدولار<input id="st-ps" value="${esc(pSplit(planPrices(pi,'student').m).y)}" placeholder="مثال: 6 دولار"></label><label class="f">شهري — ما يعادله بالريال<input id="st-psd" value="${esc(pSplit(planPrices(pi,'student').m).d)}" placeholder="مثال: 3000 ريال"></label></div>
-  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الأخصائيات</div>
+  <div class="mh" style="margin:12px 0 2px;font-weight:700">أسعار اشتراك الأخصائيين والأخصائيات</div>
   <div class="g2"><label class="f">أسبوعي — بالدولار<input id="st-paw" value="${esc(pSplit(planPrices(pi,'specialist').w).y)}" placeholder="مثال: 2 دولار"></label><label class="f">أسبوعي — ما يعادله بالريال<input id="st-pawd" value="${esc(pSplit(planPrices(pi,'specialist').w).d)}" placeholder="مثال: 1000 ريال"></label></div>
   <div class="g2"><label class="f">شهري — بالدولار<input id="st-pa" value="${esc(pSplit(planPrices(pi,'specialist').m).y)}" placeholder="مثال: 6 دولار"></label><label class="f">شهري — ما يعادله بالريال<input id="st-pad" value="${esc(pSplit(planPrices(pi,'specialist').m).d)}" placeholder="مثال: 3000 ريال"></label></div>
   <label class="f">رابط التطبيق للطلبة (يظهر في رسالة الكود)<input id="st-u" style="direction:ltr;text-align:left" value="${esc(pi.app_url||'')}"></label>
@@ -1334,7 +1334,7 @@ function cV(g,t){if(g==='oth')return OTH;if(g==='meat'&&t==='vl')return MEAT_VL;
 function cCode(g,t){if(g==='oth')return 'ك. أخرى';if(g==='meat'&&t==='vl')return MCODE.vl;if(MCODE[t]&&(g==='meat'||g==='milk'))return MCODE[t];return CCODE[g]||(GR[g]?GR[g].n:g)}
 const cX=f=>isC(f)?f.mac.x.filter(a=>a&&(a[0]==='oth'||GR[a[0]])&&+a[2]>0):[];
 function cAdj(f){const a=(f&&f.mac&&f.mac.adj)||{};return{c:+a.c||0,p:+a.p||0,f:+a.f||0}}
-function cIv(f){let k=0,c=0,p=0,x=0;cX(f).forEach(([g,t,n])=>{const v=cV(g,t);k+=v.k*n;c+=v.c*n;p+=v.p*n;x+=v.f*n});const a=cAdj(f);c=Math.max(0,c+a.c);p=Math.max(0,p+a.p);x=Math.max(0,x+a.f);k+=mk4(a.c,a.p,a.f);return{k:+Math.max(0,k).toFixed(1),c:+c.toFixed(1),p:+p.toFixed(1),f:+x.toFixed(1)}}
+function cIv(f){let k=0,c=0,p=0,x=0;cX(f).forEach(([g,t,n])=>{const v=cV(g,t);k+=v.k*n;c+=v.c*n;p+=v.p*n;x+=v.f*n});const a=cAdj(f);c=Math.max(0,c+a.c);p=Math.max(0,p+a.p);x=Math.max(0,x+a.f);k+=mk4(a.c,a.p,a.f);c=+c.toFixed(1);p=+p.toFixed(1);x=+x.toFixed(1);return{k:Math.round(4*c+4*p+9*x),c,p,f:x}}
 const pIn=(f,g)=>isC(f)?(f.g===g&&GR[g]&&GR[g].nv?1:cX(f).reduce((s,[a,,n])=>(a===g||(a==='oth'&&g===f.g))?s+(+n):s,0)):(f&&f.g===g?1:0);
 const cLabel=(f,q)=>{const l=cX(f).map(([g,t,n])=>nf(n*(q||1))+' '+cCode(g,t)).join(' + '),a=cAdj(f),e=[];if(a.c)e.push((a.c>0?'+':'')+fm(a.c)+' كارب');if(a.p)e.push((a.p>0?'+':'')+fm(a.p)+' بروتين');if(a.f)e.push((a.f>0?'+':'')+fm(a.f)+' دهون');return l+(e.length?(l?' • ':'')+'تعديل: '+e.join(' ، ')+' غم':'')};
 
@@ -1505,16 +1505,18 @@ function gpUi(g,gi,x){const rest=Math.max(0,(x.N||0)-(x.sum||0)),np=Math.ceil(re
  return h+'</div>'}
 function dedHtml(f,n,g){const nvG=!!(GR[f.g]&&GR[f.g].nv),all=cX(f),xs=all.filter(a=>!(a[0]==='oth'&&nvG)),ot=nvG?all.filter(a=>a[0]==='oth').reduce((z,a)=>z+(+a[2])*n,0):0;if(!xs.length&&!(ot>0))return '';
  const rows={},tot={};xs.forEach(([a,t,q])=>{const k=a==='oth'?f.g:a,tt=a==='oth'?'':t,key=k+'|'+tt;rows[key]=(rows[key]||0)+(+q)*n;tot[k]=(tot[k]||0)+(+q)*n});
- let rem=0,h='';const sg=v=>(v>0?'+':v<0?'−':'')+R(Math.abs(v));
- const rh=Object.entries(rows).map(([key,m])=>{const [k,t]=key.split('|'),P=lastPer&&lastPer[k],all0=tot[k],rest0=P?P.N-(P.sum-all0):all0,take=Math.min(all0,Math.max(0,rest0)),pm=m*(all0?take/all0:1),pk=gv(k,qg(k).t).k,rk=pk*pm,fk=cV(k,t).k*m;rem+=rk;
+ let rem=0,dsum=0,h='';const sg=v=>(v>0?'+':v<0?'−':'')+R(Math.abs(v));
+ const rh=Object.entries(rows).map(([key,m])=>{const [k,t]=key.split('|'),P=lastPer&&lastPer[k],all0=tot[k],rest0=P?P.N-(P.sum-all0):all0,take=Math.min(all0,Math.max(0,rest0)),pm=m*(all0?take/all0:1),pk=gv(k,qg(k).t).k,rk=pk*pm,fk=cV(k,t).k*m;rem+=rk;dsum+=R(rk);
   const tl=k==='meat'&&t==='vl'?'قليلة الدهون جداً':tn(k,t),pt=tn(k,qg(k).t),note=Math.abs(rk-fk)>0.5?'<small>تُحسب داخل الأكلة بـ '+R(fk)+' سعرة'+(pt&&tl!==pt?' · خطتك: '+esc(pt):'')+'</small>':'';
   return '<div class="ir"><div class="in"><span>'+esc(GR[k].n)+(tl?' — '+esc(tl):'')+'</span>'+note+'</div><div class="ip">'+nf(m)+' حصة</div><div class="ik dn">−'+R(rk)+'</div></div>'}).join('');
- const ok=OTH.k*ot,fk=iv(f).k*n,net=fk-rem,cl=Math.abs(net)<.5?'z':net>0?'up':'dn';
- const op2=!!impOpen[f.id],ns=(Math.abs(net)<.5?'0':sg(net))+' سعرة';
+const ok=OTH.k*ot,fk=iv(f).k*n,net=fk-rem,netr=R(net),okr=R(ok),xr=netr+dsum-okr,cl=netr===0?'z':netr>0?'up':'dn';
+ const op2=!!impOpen[f.id],ns=(netr===0?'0':sg(netr))+' سعرة',xcl=xr>0?'up':'dn',addT=okr+xr;
  h='<div class="imp"><button type="button" class="ih" data-act="imp" data-id="'+f.id+'" aria-expanded="'+op2+'"><b>أثر الأكلة على خطتك</b><span class="nt '+cl+'">'+ns+'</span><i>'+(op2?'▴':'▾')+'</i></button>'
  +(!op2?'':(rh?'<div class="is">تُخصم من حصص الخطة</div>'+rh:'')
- +(ot>0?'<div class="is">تُضاف فوق الخطة</div><div class="ir"><div class="in"><span>كربوهيدرات أخرى</span><small>'+fm(OTH.c*ot)+' غم كارب</small></div><div class="ip">'+nf(ot)+' حصة</div><div class="ik up">+'+R(ok)+'</div></div>':'')
- +'<div class="if '+cl+'"><div><span>الفارق الكلي في سعراتك</span><small>سعرات الأكلة '+R(fk)+' − المخصوم '+R(rem)+'</small></div><b>'+ns+'</b></div>')+'</div>';
+ +((ot>0||xr!==0)?'<div class="is">تُضاف فوق الخطة</div>':'')
+ +(ot>0?'<div class="ir"><div class="in"><span>كربوهيدرات أخرى</span><small>'+fm(OTH.c*ot)+' غم كارب</small></div><div class="ip">'+nf(ot)+' حصة</div><div class="ik up">+'+okr+'</div></div>':'')
+ +(xr!==0?'<div class="ir"><div class="in"><span>فرق نوع الحصة والماكروز</span><small>حصص الأكلة بقيمتها الفعلية مقابل قيمتها في خطتك</small></div><div class="ip"></div><div class="ik '+xcl+'">'+sg(xr)+'</div></div>':'')
+ +'<div class="if '+cl+'"><div><span>الفارق الكلي في سعراتك</span><small>المضاف '+addT+' − المخصوم '+dsum+'</small></div><b>'+ns+'</b></div>')+'</div>';
  return h}
 function gcard(g,x){
  const G=GR[g],q=qg(g),std=t=>{const v=gv(g,t);return `${v.c} كارب • ${v.p} بروتين • ${v.f} دهون (${v.k} سعرة)`};
