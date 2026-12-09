@@ -166,6 +166,7 @@ button.xs2{padding:6px 10px;font-size:12px}
 .wsb .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:transparent;border:0;box-shadow:none;padding:0;text-align:right;color:inherit}.wsb .hd b{display:block;font-size:14px;color:#2f4a1d;font-weight:900}.wsb .hd small{display:block;font-size:11px;color:var(--mu);font-weight:700;margin-top:2px}.wsb .hd i{font-style:normal;font-size:11.5px;font-weight:800;color:#44602F;background:#EEF3E3;border-radius:10px;padding:4px 11px}.wsb .t{margin-top:6px}
 @media print{#prt .sumfit{zoom:.78}#prt .smsec{break-inside:avoid;page-break-inside:avoid}#prt .sh{break-after:avoid}}
 .prdp{margin:12px 0 0}.prdp>b{display:block;font-size:13px;color:#2f4a1d;font-weight:900;margin-bottom:6px}
+#pxo{position:fixed;inset:0;z-index:9999;background:rgba(30,40,20,.55);display:flex;align-items:center;justify-content:center;padding:16px}#pxo .pxc{background:#FFFDF6;border-radius:20px;padding:18px;max-width:380px;width:100%;box-shadow:0 20px 50px -10px rgba(0,0,0,.4)}#pxo h3{margin:0 0 8px;font-size:17px;color:#2f4a1d}#pxo p,#pxo li{font-size:13.5px;line-height:1.8;color:#4a5440}#pxo ol{margin:6px 0 12px;padding-inline-start:20px}#pxo .pxb{display:flex;gap:8px}#pxo .pxb button{flex:1}
 .hb.sx b{font-style:normal;font-family:inherit;animation:none;font-size:13px}.hb.sx{margin:8px 0 0}.svr{display:flex;justify-content:space-between;gap:10px;background:#FBF6EA;border:1px solid rgba(176,150,100,.38);border-radius:14px;padding:10px 12px;margin:0 0 8px}.svr b{display:block;font-size:14.5px;color:#43382E}.svr small{display:block;color:#6b6250;font-size:12px;line-height:1.6}.svr .svk{white-space:nowrap;font-weight:800;color:#3f5a2a;font-size:13px}.svt{background:#EEF1E1;border-radius:14px;padding:10px 12px;font-size:13px;color:#2f4a1d;font-weight:700;line-height:1.7}.sve{text-align:center;color:#6b6250;padding:22px 8px;font-size:14px}.cs-ls.sv{overflow:auto;padding:4px 14px 14px}
 .toast.terr{background:#9B2C2C}.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#3a3a2c;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;z-index:300;max-width:88vw;text-align:center}
 dialog#sdlg{max-height:92vh;overflow:auto}
@@ -1750,11 +1751,17 @@ function prHTML(){
  ${PRS().fv!==240?`<div class="pw-hgn" style="margin:0 0 6px">القبضة محسوبة على قياس ${PRS().fv} مل لهذا المريض (الكوب القياسي 240 مل)</div>`:''}${PRS().hg&&!prNoHg?HG_HTML:''}<div class="pc-nb"><b>ملاحظات وتعليمات</b><i></i><i></i></div>
  ${PR_SIG}
  <div class="pc-f">جدول إرشادي، يُتّبع حسب توجيهات أخصائي/ة التغذية · مِقدار ${location.host?'· '+esc(location.host):''}</div></div></div>`}
+const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),IS_STD=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+const IN_APP=/Instagram|FBAN|FBAV|FB_IAB|Snapchat|TikTok|musical_ly|Line\/|Twitter|LinkedInApp/i.test(navigator.userAgent);
+function prIosBox(){if(document.getElementById('pxo'))return;const d=document.createElement('div');d.id='pxo';d.innerHTML=`<div class="pxc"><h3>${IN_APP?'افتحي الموقع في المتصفح':'الطباعة على الآيفون'}</h3><p>${IN_APP?'أنتِ تفتحين الموقع من داخل تطبيق آخر (مثل إنستغرام)، والمتصفح المدمج فيه لا يدعم الطباعة ولا حفظ PDF. اضغطي النقاط الثلاث (⋯) أعلى الصفحة ثم «فتح في Safari» أو «Open in browser»، أو اضغطي الزر أدناه، ثم اطبعي من هناك:':'الطباعة وحفظ PDF لا تعملان من التطبيق المثبّت على الشاشة الرئيسية في الآيفون، وهذا قيد من آبل. افتحي الموقع من متصفح Safari ثم:'}</p><ol><li>اضغطي زر المشاركة في أسفل Safari.</li><li>اختاري «طباعة».</li><li>لحفظ PDF: افتحي المعاينة بتكبيرها بإصبعين، ثم زر المشاركة، ثم «حفظ في الملفات».</li></ol><div class="pxb"><button type="button" id="pxop">${IN_APP?'نسخ الرابط':'فتح الموقع في المتصفح'}</button><button type="button" class="s" id="pxcl">إغلاق</button></div></div>`;document.body.appendChild(d);d.querySelector('#pxcl').onclick=()=>d.remove();d.querySelector('#pxop').onclick=()=>{const u=location.origin+location.pathname;if(IN_APP){try{navigator.clipboard.writeText(u).then(()=>toast('نُسخ الرابط. الصقيه في Safari',3000),()=>toast(u,6000))}catch(e){toast(u,6000)}}else{try{window.open(u,'_blank')}catch(e){}}d.remove()}}
+function prGo(t){const p=document.getElementById('prt');if(p)void p.offsetHeight;if(IS_IOS){const d=new Date();document.title='Miqdar-Plan-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}const rs=()=>setTimeout(()=>{if(t)document.title=t},800);
+ if(IN_APP||IS_IOS&&IS_STD){prIosBox();rs();return}
+ try{window.print();if(IS_IOS)toast('إن لم تظهر نافذة الطباعة: اضغطي زر المشاركة في Safari ثم «طباعة»',6000)}catch(e){if(IS_IOS)prIosBox();else toast('تعذّرت الطباعة من هذا المتصفح',2600,1)}rs()}
 function printPlan(){
  const {per}=totals();if(!Object.values(per).some(x=>x.n>0)){toast('حددي حصصاً وصنّفيها على الوجبات أولاً',2600,1);return}
  let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
  p.innerHTML=mwG(prHTML());const t=document.title;document.title='جدول-وجبات'+(prName.trim()?'-'+prName.trim():'');
- setTimeout(()=>{try{window.print()}catch(e){toast('تعذّرت الطباعة من هذا المتصفح',2600,1)}setTimeout(()=>{document.title=t},800)},120)}
+ prGo(t)}
 
 function mealTiles(D,tk){return '<div class="mt2w">'+MEALS.map(([k,n,ic],i)=>{const m=D[i],p=tk?Math.round(m.k/tk*100):0;return `<button type="button" class="mt2${i===mSel?' on':''}" data-act="msel" data-i="${i}"><span class="mt2i">${ic}</span><b>${n}</b><span class="mt2k">${R(m.k)}</span><i class="mt2b"><u style="width:${p}%"></u></i><small>${p}%</small></button>`}).join('')+`<button type="button" class="mt2 mtall${mSel>=MEALS.length?' on':''}" data-act="msel" data-i="${MEALS.length}"><span class="mt2i">📋</span><b>الجدول الكلي</b><small>كل الوجبات في جدول واحد</small></button></div>`}
 function mrow2(g,id,name,sub,n,v,m,pl){const a=`data-g="${g}" data-i="${id}" data-m="${m}"`;
@@ -1977,7 +1984,7 @@ function meCard(){const p=S.profile;if(!p)return '';const m=meS(),pc=meCase(),on
 function mePrint(){if(!meS().log.length){toast('سجّلي قياساً واحداً على الأقل',2400,1);return}
  let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
  p.innerHTML=mwG(prMeasHtml(meCase()));const t=document.title;document.title='تقرير-قياساتي';
- setTimeout(()=>{try{window.print()}catch(e){toast('تعذّرت الطباعة من هذا المتصفح',2600,1)}setTimeout(()=>{document.title=t},800)},120)}
+ prGo(t)}
 function meSetDev(){const m=meS(),d=$('#medev');if(d)m.dev=d.value.trim().slice(0,40);const w=$('#me-wt');if(w){const v=+w.value;m.wt=v>=30&&v<=300?v:0}}
 function hq(q,g,nm){const s=PRS(),m=/^(\d+(?:\.\d+)?)\s*غم(?:\s*مطبوخ)?$/.exec(String(q).trim());
  if(!m||g!=='meat')return esc(q);const gr=+m[1],cheese=/جبن|جبنة/.test(nm||'');let lab;
@@ -2056,7 +2063,7 @@ function prMeasHtml(c){
 function printMeasures(id){const c=cget(id);if(!c)return;
  let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
  p.innerHTML=mwG(prMeasHtml(c));const t=document.title;document.title='تقرير-قياسات-'+c.name;
- setTimeout(()=>{try{window.print()}catch(e){toast('تعذّرت الطباعة من هذا المتصفح',2600,1)}setTimeout(()=>{document.title=t},800)},120)}
+ prGo(t)}
 /* طباعة صفحة الملخص */
 function prSumHtml(){
  const t=targets(S.profile),{T,per}=totals(),D=dist(),nm=(S.wc&&cget(S.wc)?cget(S.wc).name:(prName||'').trim()),ltr=v=>'<span dir="ltr">'+v+'</span>';
@@ -2080,7 +2087,7 @@ function printSummary(){
  const {per}=totals();if(!S.profile||!Object.values(per).some(x=>x.n>0)){toast('حددي حصصاً أولاً من الرئيسية',2600,1);return}
  let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
  p.innerHTML=mwG(prSumHtml());const t=document.title;document.title='ملخص-الخطة'+(prName.trim()?'-'+prName.trim():'');
- setTimeout(()=>{try{window.print()}catch(e){toast('تعذّرت الطباعة من هذا المتصفح',2600,1)}setTimeout(()=>{document.title=t},800)},120)}
+ prGo(t)}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='pr-cn')prsSet({cn:e.target.value.slice(0,50)});if(e.target&&e.target.id==='pr-fv'){const v=+e.target.value;if(v>=120&&v<=400)prsSet({fv:Math.round(v)})}});
 document.addEventListener('change',e=>{const t=e.target;if(!(t&&t.id==='pr-lg'&&t.files&&t.files[0]))return;const f=t.files[0];
  if(!/^image\//.test(f.type)){toast('اختاري صورة (PNG أو JPG)',2400,1);return}
@@ -2227,7 +2234,7 @@ function prCaseHtml(c){
 function printCase(id){const c=cget(id);if(!c)return;
  let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
  p.innerHTML=mwG(prCaseHtml(c));const t=document.title;document.title='ملف-حالة-'+c.name;
- setTimeout(()=>{try{window.print()}catch(e){toast('تعذّرت الطباعة من هذا المتصفح',2600,1)}setTimeout(()=>{document.title=t},800)},120)}
+ prGo(t)}
 function mealNames(m){const names=[];Object.entries(m.g).forEach(([g,x])=>{x.items.forEach(y=>{const f=y.f,nm=(VEGS[f.id]&&g==='veg')?vegLbl(f.id):f.name;if(nm&&names.indexOf(nm)<0)names.push(nm)});if(x.rest>0){const nm=GR[g].n+(GR[g].ty&&x.t&&!isGen(g,x.t)?' · '+tn(g,x.t):'');if(names.indexOf(nm)<0)names.push(nm)}});return names}
 function mealSumCard(D){const T=D.reduce((a,m)=>({k:a.k+m.k,c:a.c+m.c,p:a.p+m.p,f:a.f+m.f}),{k:0,c:0,p:0,f:0});
  const rows=MEALS.map(([k,n,ic],i)=>{const m=D[i],nm=mealNames(m);return `<tr class="mh2"><td class="mn"><b>${ic} ${n}</b></td><td>${R(m.c)}</td><td>${R(m.p)}</td><td>${R(m.f)}</td><td class="kcal">${R(m.k)}</td></tr><tr class="mi3"><td colspan="5">${nm.length?nm.map(x=>'<span class="ni">'+esc(x)+'</span>').join(' <u>•</u> '):'لا أصناف'}</td></tr>`}).join('');
@@ -2364,7 +2371,7 @@ function wkSumHtml(){
 function wkDoPrint(html,title){
  let p=document.getElementById('prt');if(!p){p=document.createElement('div');p.id='prt';document.body.appendChild(p)}
  p.innerHTML=mwG(html);const t=document.title;document.title=title+(prName.trim()?'-'+prName.trim():'');
- setTimeout(()=>{try{window.print()}catch(e){toast('تعذّرت الطباعة من هذا المتصفح',2600,1)}setTimeout(()=>{document.title=t},800)},120)}
+ prGo(t)}
 function wkDayTag(i,sn){const t0=sn?wkTpOf(sn):'عادي',tp=t0!=='عادي'?' · '+t0:'';return 'يوم '+WK_D[i]+tp}
 function wkPrintSum(){if(!S.profile||!wkData().n){toast('احفظي يوماً واحداً على الأقل',2600,1);return}wkDoPrint(wkSumHtml(),'ملخص-الأسبوع')}
 function wkPrint(){if(!S.profile||!wkData().n){toast('احفظي يوماً واحداً على الأقل',2600,1);return}const W=wkS();let pg=wkSumHtml();W.d.forEach((d,i)=>{if(d)pg+=wkDayPage(d,wkDayTag(i,d),1)});wkDoPrint(pg,'الخطة-الأسبوعية')}
@@ -2455,7 +2462,7 @@ function render(){
  const me=who();$('#nav').classList.toggle('hide',!me);
  const wmEl=$('#wm');wmEl.classList.toggle('hide',!me);
  if(!me){const st=A.sess;if(st){A.sess=null;saveA()}$('#app').className='enter';$('#app').innerHTML=stfMode?pStaff():pLogin();if(st||loginMsg){const e=$('#l-e');e.style.color='var(--rd)';e.textContent=loginMsg||('انتهت الجلسة. '+NA)}return}
- wmEl.textContent=wm(me);
+ wmEl.textContent=wm(me)+'  ·  v50';
  if(page==='adm'&&!me.admin)page='home';
  const stf=!!(me.admin&&me.sub),sp=stf?staffPages():[];if(stf&&!sp.includes(page)){page=sp[0];open=null;editing=false}
  $('#nav').classList.toggle('hide',stf);
