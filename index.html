@@ -839,7 +839,16 @@ function loadA(){let d=null;try{d=JSON.parse(lsGet(AK))}catch(e){}
 const findU=u=>A.users.find(x=>nz(x.user)===nz(u));
 const isAdm=()=>{const m=who();return !!(m&&m.admin)};
 function saveA(){try{lsSet(AK,JSON.stringify(A))}catch(e){}if(A.sess==='admin'&&ADM_PASS&&can('foods')){if(cloudReady){if(catSig()!==lastSig)schedPub()}else if(A.pubSig&&catSig()!==A.pubSig)toast('⚠️ لم يتصل التطبيق بقاعدة البيانات بعد؛ التعديل محفوظ على هذا الجهاز وسيُرفع تلقائياً عند الاتصال',4500,1)}}
-function devId(){let d='';try{d=lsGet('wajbati_dev_v1')||''}catch(e){}if(!d){d='d'+Array.from(crypto.getRandomValues(new Uint8Array(9)),n=>n.toString(36).padStart(2,'0')).join('')+Date.now().toString(36);try{lsSet('wajbati_dev_v1',d)}catch(e){}}return d}
+/* v59: معرّف الجهاز يُشتقّ من مواصفات الجهاز نفسه (لا من مساحة تخزين المتصفح) حتى يظهر الجهاز الواحد كجهاز واحد
+   سواء فُتح الموقع من الشاشة الرئيسية أو من سفاري أو كروم أو متصفح انستقرام (لكلٍّ منها تخزين منفصل على الآيفون) */
+function cyr53(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,c;i<str.length;i++){c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+ h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+function fpId(){try{const sc=[+screen.width||0,+screen.height||0].sort((a,b)=>a-b);let gl='';
+  try{const c=document.createElement('canvas'),g=c.getContext('webgl')||c.getContext('experimental-webgl');if(g){const e=g.getExtension('WEBGL_debug_renderer_info');gl=e?g.getParameter(e.UNMASKED_VENDOR_WEBGL)+'|'+g.getParameter(e.UNMASKED_RENDERER_WEBGL):String(g.getParameter(g.RENDERER))}}catch(e){}
+  let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  const k=['mq1',sc[0],sc[1],window.devicePixelRatio||1,navigator.platform||'',navigator.hardwareConcurrency||0,navigator.maxTouchPoints||0,screen.colorDepth||0,tz,(navigator.languages&&navigator.languages[0])||navigator.language||'',gl].join('~');
+  return 'f'+cyr53(k,1).toString(36)+cyr53(k,7).toString(36)}catch(e){return ''}}
+function devId(){let d='';try{d=lsGet('wajbati_dev_v1')||''}catch(e){}if(!d){d=fpId()||('d'+Array.from(crypto.getRandomValues(new Uint8Array(9)),n=>n.toString(36).padStart(2,'0')).join('')+Date.now().toString(36));try{lsSet('wajbati_dev_v1',d)}catch(e){}}return d}
 const NDEV='هذا الكود وصل إلى الحد الأقصى (جهازان). إذا غيّرتِ جهازك فتواصلي مع الأدمن لفك الارتباط.';
 const NA='عذراً، هذا الحساب غير مصرّح له بالدخول';
 const stfSub=()=>!!(ADM_PASS&&ADM_PASS.slice(0,3)==='sa:');
@@ -910,7 +919,7 @@ async function syncCat(){const x=who();if(!x||x.admin)return;
   if(r&&r.ok){const s0=catSig(),sb=r.sub;if(sb&&sb.expires_at){x.exp=Date.parse(sb.expires_at);x.name=sb.name||x.name}const ov=cat2ov(r);if(ov){applyOv(ov);saveA();if(catSig()!==s0&&!open)render()}else saveA()}
   else if(r&&r.err&&r.err!=='invalid'){loginMsg=ERRM[r.err]||NA;A.sess=null;saveA();render()}}
  catch(e){}}
-async function studentLogin(cands){const e=$('#l-e'),dv=devId();let err='',r=null,code='';
+async function studentLogin(cands){const e=$('#l-e'),dv=fpId()||devId();try{lsSet('wajbati_dev_v1',dv)}catch(x){}let err='',r=null,code='';
  for(const c of cands.slice(0,6)){try{const q=await rpc('activate_code',{p_code:c,p_device:dv});if(q&&q.ok){r=q;code=c;break}if(q&&q.err&&(!err||err==='not_found'||err==='invalid'))err=q.err}catch(x){e.textContent=NETM;return}}
  if(!r){e.textContent=ERRM[err]||ERRM.not_found;return}
  const u=mkU({id:r.id,name:r.name,phone:r.phone,user:code,pass:code,active:true,dev:dv,devAt:Date.now(),exp:Date.parse(r.expires_at),months:r.months,mig:true});
@@ -2513,7 +2522,7 @@ function render(){
  const me=who();$('#nav').classList.toggle('hide',!me);
  const wmEl=$('#wm');wmEl.classList.toggle('hide',!me);
  if(!me){const st=A.sess;if(st){A.sess=null;saveA()}$('#app').className='enter';$('#app').innerHTML=stfMode?pStaff():pLogin();if(st||loginMsg){const e=$('#l-e');e.style.color='var(--rd)';e.textContent=loginMsg||('انتهت الجلسة. '+NA)}return}
- wmEl.textContent=wm(me)+'  ·  v58';
+ wmEl.textContent=wm(me)+'  ·  v59';
  if(page==='adm'&&!me.admin)page='home';
  const stf=!!(me.admin&&me.sub),sp=stf?staffPages():[];if(stf&&!sp.includes(page)){page=sp[0];open=null;editing=false}
  $('#nav').classList.toggle('hide',stf);
