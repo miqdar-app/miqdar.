@@ -1467,10 +1467,10 @@ const adjOf=p=>p.goal==='keep'?0:(p.goal==='loss'?-1:1)*adjVal(p);
 const bmrEq=p=>p&&p.goal==='loss'?'mif':'har';
 const EQN={mif:'Mifflin-St Jeor',har:'Harris-Benedict'};
 const eqNote=(g)=>{const m=g==='loss';return '<div class="eqn '+(m?'m':'h')+'"><b>المعادلة المستخدمة: '+(m?EQN.mif:EQN.har)+'</b><small>'+(m?'لأن هدفك إنزال الوزن':'لأن هدفك الثبات أو زيادة الوزن')+'</small></div>'};
-const eqF=(c,eq)=>eq==='mif'?`10×${c.w} + 6.25×${c.h} − 5×${c.a} ${c.sex==='m'?'+ 5':'− 161'}`:(c.sex==='m'?`66 + 13.7×${c.w} + 5×${c.h} − 6.8×${c.a}`:`655 + 9.7×${c.w} + 1.85×${c.h} − 4.7×${c.a}`);
+const eqF=(c,eq)=>eq==='mif'?`10×${c.w} + 6.25×${c.h} − 5×${c.a} ${c.sex==='m'?'+ 5':'− 161'}`:(c.sex==='m'?`66 + 13.7×${c.w} + 5×${c.h} − 6.8×${c.a}`:`655 + 9.6×${c.w} + 1.8×${c.h} − 4.7×${c.a}`);
 function targets(p){
  if(p.a<18){const k=+p.kc||0,pc=p.pc||{c:55,p:15,f:30};return{child:true,pal:0,bmr:0,tdee:0,k:R(k),pc,p:R(k*pc.p/400),c:R(k*pc.c/400),f:R(k*pc.f/900)}}
- const eq=bmrEq(p),bmr=eq==='mif'?10*p.w+6.25*p.h-5*p.a+(p.sex==='m'?5:-161):(p.sex==='m'?66+13.7*p.w+5*p.h-6.8*p.a:655+9.7*p.w+1.85*p.h-4.7*p.a);
+ const eq=bmrEq(p),bmr=eq==='mif'?10*p.w+6.25*p.h-5*p.a+(p.sex==='m'?5:-161):(p.sex==='m'?66+13.7*p.w+5*p.h-6.8*p.a:655+9.6*p.w+1.8*p.h-4.7*p.a);
  const pal=p.pal||[0,1.2,1.375,1.55,1.725][p.act],tdee=bmr*pal;
  const k=Math.max(1200,tdee+adjOf(p));
  const pr=p.w*{loss:2,keep:1.6,gain:1.8}[p.goal],fa=k*.25/9,ca=Math.max(0,(k-pr*4-fa*9)/4);
@@ -1835,7 +1835,7 @@ function adjHTML(g,v,m){
  return `<div class="adj"><div class="adjt">${lab}</div><div class="adjr">${[250,300,500].map(n=>`<button type="button" class="chp${v===n?' on':''}" data-act="adjq" data-m="${m}" data-v="${n}">${n}</button>`).join('')}<label class="adjin"><input type="number" inputmode="numeric" min="200" max="750" step="10" id="adj-${m}" data-m="${m}" value="${v}"><span>سعرة</span></label></div><span class="adjn" id="adjw-${m}">اختاري رقماً سريعاً أو اكتبي أي مقدار من 200 إلى 750 سعرة.</span></div>`}
 function adjLive(p){const t=targets(p);return 'الهدف: '+GOAL[p.goal]+' · السعرات المستهدفة '+t.k+' سعرة (إجمالي الحرق '+t.tdee+(p.goal==='loss'?' − ':' + ')+adjVal(p)+')'}
 function adjPrev(){const e=$('#adjprev');if(!e)return;const a=+$('#p-a').value,w=+$('#p-w').value,h=+$('#p-h').value;
- if(!(a>=18&&w>=8&&h>=70&&qz&&qDone(qz))){e.innerHTML='<small>أكملي البيانات والاستبيان لتظهر السعرات المستهدفة التقريبية.</small>';return}
+ if(!(a>=18&&w>=8&&w<=300&&h>=70&&h<=230&&qz&&qDone(qz))){e.innerHTML='<small>أكملي البيانات والاستبيان لتظهر السعرات المستهدفة التقريبية.</small>';return}
  const o={sex:$('#p-sex').value,a,w,h,goal:fg,adj:fadj,pal:palOf(qz)},t=targets(o),ad=adjOf(o);
  e.innerHTML=eqNote(fg)+'<b>السعرات المستهدفة التقريبية: '+t.k+' سعرة</b><small>إجمالي الحرق '+t.tdee+(ad===0?' · بدون تعديل (ثبات)':(ad<0?' − ':' + ')+Math.abs(ad))+(t.tdee+ad<1200?' · وُضع الحد الأدنى 1200 سعرة':'')+'</small>'}
 function adjSync(m){const v=m==='form'?(fadj>0?fadj:adjDef(fg)):adjVal(S.profile);document.querySelectorAll('.adjr [data-act=adjq][data-m='+m+']').forEach(b=>b.classList.toggle('on',+b.dataset.v===v))}
@@ -2513,7 +2513,7 @@ function render(){
  const me=who();$('#nav').classList.toggle('hide',!me);
  const wmEl=$('#wm');wmEl.classList.toggle('hide',!me);
  if(!me){const st=A.sess;if(st){A.sess=null;saveA()}$('#app').className='enter';$('#app').innerHTML=stfMode?pStaff():pLogin();if(st||loginMsg){const e=$('#l-e');e.style.color='var(--rd)';e.textContent=loginMsg||('انتهت الجلسة. '+NA)}return}
- wmEl.textContent=wm(me)+'  ·  v56';
+ wmEl.textContent=wm(me)+'  ·  v58';
  if(page==='adm'&&!me.admin)page='home';
  const stf=!!(me.admin&&me.sub),sp=stf?staffPages():[];if(stf&&!sp.includes(page)){page=sp[0];open=null;editing=false}
  $('#nav').classList.toggle('hide',stf);
@@ -2655,7 +2655,7 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='cancel'){editing=false;qz=null;fg=null;fadj=null;render()}
  else if(a==='savep'){
   const n={sex:$('#p-sex').value,a:+$('#p-a').value,w:+$('#p-w').value,h:+$('#p-h').value,goal:fg||'keep'};if(n.goal!=='keep'){const av=fadj>0?fadj:adjDef(n.goal);if(!(av>=200&&av<=750)){$('#p-e').textContent='مقدار العجز أو الفائض يجب أن يكون بين 200 و750 سعرة.';return}n.adj=av}
-  if(!(n.a>=2&&n.a<=100&&n.w>=8&&n.h>=70)){$('#p-e').textContent='أدخل العمر والوزن والطول بقيم صحيحة.';return}
+  if(!(n.a>=2&&n.a<=100&&n.w>=8&&n.w<=300&&n.h>=70&&n.h<=230)){$('#p-e').textContent='أدخل العمر والوزن والطول بقيم صحيحة (الوزن حتى 300 كجم والطول بين 70 و230 سم).';return}
   {const pr0=$('#qz-pm');if(pr0&&pr0.value.trim()!==''&&!pmOk(pr0.value)){$('#p-e').textContent='معامل النشاط يجب أن يكون رقماً بين 1.1 و2.4، أو اتركه فارغاً.';return}}
   if(n.a>=18&&!qDone(qz)){$('#p-e').textContent='أجب عن كل أسئلة استبيان النشاط (أو اكتب معامل النشاط مباشرة).';return}
   if(qDone(qz)){n.qz=Object.assign({},qz);n.pal=palOf(qz)}{const wv=($('#p-wc')||{value:''}).value.trim();if(wv!==''){const w2=+wv;if(!(w2>=40&&w2<=250)){$('#p-e').textContent='محيط الخصر يجب أن يكون بين 40 و250 سم (أو اتركيه فارغاً).';return}n.wc=w2}else if(S.profile&&S.profile.wc)n.wc=S.profile.wc}if(S.profile&&S.profile.pc)n.pc=S.profile.pc;if(S.profile&&S.profile.kc)n.kc=S.profile.kc;const first=!S.profile;S.profile=n;setTimeout(()=>toast('تم الحساب بمعادلة '+(n.goal==='loss'?EQN.mif:EQN.har),3200),250);if(n.wc&&n.a>=18)wcAdd(n.wc,n.w);editing=false;qz=null;fg=null;fadj=null;save();if(first)page='home';render();scrollTo(0,0)}
