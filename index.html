@@ -688,7 +688,7 @@ button[disabled]{opacity:.45;pointer-events:none}
 /* v60: تثبيت الشاشة عند الكتابة — منع تكبير iOS التلقائي وحجز مساحة الكيبورد وإخفاء شريط التنقل أثناء الكتابة */
 @media (max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:16px!important}}
 body.kbf #nav{display:none!important}
-body.kb::after{content:'';display:block;height:45vh;pointer-events:none}
+body.kb::after{content:'';display:block;height:var(--kbh,0px);pointer-events:none}
 </style>
 <!-- ===== مساعد مِقدار (Botpress Webchat) — إضافة معزولة، لا تلمس أي دالة في التطبيق ===== -->
 <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
@@ -2538,7 +2538,7 @@ function render(){
  const me=who();$('#nav').classList.toggle('hide',!me);
  const wmEl=$('#wm');wmEl.classList.toggle('hide',!me);
  if(!me){const st=A.sess;if(st){A.sess=null;saveA()}$('#app').className='enter';$('#app').innerHTML=stfMode?pStaff():pLogin();if(st||loginMsg){const e=$('#l-e');e.style.color='var(--rd)';e.textContent=loginMsg||('انتهت الجلسة. '+NA)}return}
- wmEl.textContent=wm(me)+'  ·  v62';
+ wmEl.textContent=wm(me)+'  ·  v63';
  if(page==='adm'&&!me.admin)page='home';
  const stf=!!(me.admin&&me.sub),sp=stf?staffPages():[];if(stf&&!sp.includes(page)){page=sp[0];open=null;editing=false}
  $('#nav').classList.toggle('hide',stf);
@@ -2887,9 +2887,12 @@ const dl=document.getElementById('dlg');if(dl)dl.addEventListener('close',close)
 function isF(e){return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!/^(checkbox|radio|button|submit|file|range|color)$/i.test(e.type||'')}
 function off(){if(isF(document.activeElement))return;B.classList.remove('kbf');
  if(!B.classList.contains('kb'))return;
- var pad=Math.round(innerHeight*.45),max=document.documentElement.scrollHeight-pad-innerHeight;
- if(scrollY<=max+1)B.classList.remove('kb')}
-document.addEventListener('focusin',function(e){if(isF(e.target)){clearTimeout(t);B.classList.add('kb');B.classList.add('kbf')}});
+ var pad=Math.round(parseFloat(B.style.getPropertyValue('--kbh'))||0),max=document.documentElement.scrollHeight-pad-innerHeight;
+ if(scrollY<=max+1){B.classList.remove('kb');B.style.removeProperty('--kbh')}}
+/* v63: الفراغ أسفل الصفحة بقدر ارتفاع الكيبورد الفعلي فقط (بدل 45% ثابتة) */
+function kbh(){var v=window.visualViewport;if(!v||!B.classList.contains('kb'))return;var h=Math.round(Math.max(0,innerHeight-v.height-v.offsetTop));B.style.setProperty('--kbh',(h>80?h:0)+'px')}
+if(window.visualViewport){visualViewport.addEventListener('resize',kbh);visualViewport.addEventListener('scroll',kbh)}
+document.addEventListener('focusin',function(e){if(isF(e.target)){clearTimeout(t);B.classList.add('kb');B.classList.add('kbf');setTimeout(kbh,150);setTimeout(kbh,500)}});
 document.addEventListener('focusout',function(){clearTimeout(t);t=setTimeout(off,250)});
 document.addEventListener('click',function(e){if(!B.classList.contains('kb')||isF(e.target))return;clearTimeout(t);t=setTimeout(off,300)},true);
 addEventListener('scroll',function(){if(B.classList.contains('kb')&&!isF(document.activeElement)){clearTimeout(t);t=setTimeout(off,200)}},{passive:true});
