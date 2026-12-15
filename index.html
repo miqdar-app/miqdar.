@@ -697,7 +697,7 @@ body.mq-bp-hide .bpFab,body.mq-bp-hide .bpWebchat,body.mq-bp-hide #bp-web-widget
 @media print{.bpFab,.bpWebchat,#bp-web-widget,[id^="bp-web"],[class*="bpContainer"]{display:none!important}}
 </style>
 </head>
-<body>
+<body><button id="miqdar-bp-open" type="button" aria-hidden="true" tabindex="-1" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none"></button>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lgr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9DB383"/><stop offset=".55" stop-color="#6A8A4C"/><stop offset="1" stop-color="#3E5A2B"/></linearGradient><g id="lf"><path d="M0 0C18-34 74-44 118-12 86 26 30 32 0 0Z" fill="url(#lgr)"/><path d="M0 0C40-8 80-14 116-12" stroke="#E6EFD3" stroke-width="1.4" fill="none" opacity=".75"/><path d="M30-6L44-22M52-9L64-26M74-11L82-26M34 -1L48 12M58-4L70 8M80-7L90 4" stroke="#E6EFD3" stroke-width=".8" fill="none" opacity=".5"/></g></defs></svg>
 <svg class="cn tl" viewBox="0 0 200 200" aria-hidden="true"><use href="#lf" transform="translate(-8 34) rotate(18) scale(1.1)"/><use href="#lf" transform="translate(-6 96) rotate(58)"/><use href="#lf" transform="translate(22 -6) rotate(-8) scale(.9)"/><use href="#lf" transform="translate(-4 150) rotate(80) scale(.8)"/></svg><svg class="cn tr" viewBox="0 0 200 200" aria-hidden="true"><use href="#lf" transform="translate(-8 34) rotate(18) scale(1.1)"/><use href="#lf" transform="translate(-6 96) rotate(58)"/><use href="#lf" transform="translate(22 -6) rotate(-8) scale(.9)"/></svg><svg class="cn bl" viewBox="0 0 200 200" aria-hidden="true"><use href="#lf" transform="translate(-8 34) rotate(18) scale(1.1)"/><use href="#lf" transform="translate(-6 96) rotate(58)"/><use href="#lf" transform="translate(22 -6) rotate(-8) scale(.9)"/></svg><svg class="cn br" viewBox="0 0 200 200" aria-hidden="true"><use href="#lf" transform="translate(-8 34) rotate(18) scale(1.1)"/><use href="#lf" transform="translate(-6 96) rotate(58)"/><use href="#lf" transform="translate(22 -6) rotate(-8) scale(.9)"/><use href="#lf" transform="translate(-4 150) rotate(80) scale(.8)"/></svg>
 <div id="wm" class="hide"></div>
@@ -2946,7 +2946,7 @@ var CSS=':host{all:initial}*{box-sizing:border-box}'
 +'.cp{border:1px solid var(--bd);background:var(--pp);color:var(--ol);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;text-align:right}.cp:active{background:var(--ml)}'
 +'.ft{flex:none;border-top:1px solid var(--bd);background:var(--bg);padding:9px 10px 11px}'
 +'.sr{width:100%;border:1px solid var(--bd);background:#fff;border-radius:13px;padding:10px 13px;font-family:inherit;font-size:16px;color:var(--tx,#3A3226);direction:rtl;outline:none;box-shadow:0 1px 0 rgba(255,255,255,.8) inset}.sr::placeholder{color:#a79a85}.sr:focus{border-color:var(--ol);box-shadow:0 0 0 3px rgba(68,96,47,.14)}'
-+'.ls{margin-top:8px;max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}'
++'.ls{margin-top:8px;max-height:clamp(84px,17vh,140px);overflow-y:auto;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}'
 +'.cta{display:block;margin:10px 0 2px;padding:9px 16px;border:0;border-radius:12px;background:linear-gradient(180deg,#58773F,#44602F);color:#F4E8CF;font:inherit;font-weight:700;font-size:15px;cursor:pointer;width:100%}.cta:disabled{opacity:.55;cursor:default}'
 +'.qb{display:flex;align-items:center;gap:9px;text-align:right;width:100%;border:1px solid var(--bd);background:var(--pp);color:var(--tx,#3A3226);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;line-height:1.55}.qb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gd);flex:none}.qb:active,.qb:hover{background:var(--ml);border-color:rgba(68,96,47,.3)}'
 +'.em{font-size:12.5px;color:var(--mu,#85796A);padding:6px 4px;line-height:1.7}'
@@ -2993,19 +2993,25 @@ function free(){var q=sr.value.trim();if(!q||busy)return;var ts=toks(q),ix=filt(
   var bp=window.botpress;
   if(bp&&typeof bp.open==='function'&&typeof bp.sendMessage==='function'){
    var m=say('لا يوجد جواب جاهز لهذا السؤال. يمكنك سؤال المساعد الذكي (يُرسل سؤالك إلى مزوّد الخدمة وقد يُحفظ لديه، فلا تكتب فيه بيانات شخصية). أو '+adm,'b');
-   var bt=el('button','cta','اسأل المساعد الذكي');bt.type='button';bt.addEventListener('click',function(){bt.disabled=true;askBot(q)});m.appendChild(bt)
+   var bt=el('button','cta','اسأل المساعد الذكي');bt.type='button';bt.addEventListener('click',function(){askBot(q)});m.appendChild(bt)
   }else{say('لا أملك جواباً مؤكداً عن هذا السؤال. '+adm,'b')}})}
-function askBot(q){var b=window.botpress,sent=false;close();
+var asking=false;
+function askBot(q){if(asking)return;asking=true;setTimeout(function(){asking=false},9000);
+ var b=window.botpress,sent=false;close();
  function go(){if(sent)return;try{b.sendMessage(q);sent=true}catch(e){}}
  try{b.on&&b.on('webchat:ready',go)}catch(e){}
- try{b.open()}catch(e){}
- [500,1200,2500,4500].forEach(function(t){setTimeout(go,t)})}
+ /* الفتح عبر العنصر الموثّق في Botpress (Element Selector = miqdar-bp-open)، وإن لم يوجد فواجهة open() */
+ var t=document.getElementById('miqdar-bp-open'),ok=false;
+ try{if(t){t.click();ok=true}}catch(e){}
+ if(!ok){try{b.open()}catch(e){}}
+ [600,1500,3000,5000].forEach(function(ms){setTimeout(go,ms)});
+ setTimeout(function(){if(!sent){open();say('تعذّر فتح المساعد الذكي الآن. للمساعدة تواصل مع الإدارة عبر زر «للمساعدة: التواصل مع الأدمن عبر واتساب» في نافذة «اشتراك جديد».','b')}},8000)}
 function intro(){ch.innerHTML='';
  say('أهلاً بك في مِقدار 🌿 أنا مساعدك الذكي لمساعدتك في الاشتراك، حساب السعرات، الحصص، والطباعة. اختر سؤالاً من الأسفل أو ابحث بكلمة مفتاحية.','b');
  ch.appendChild(el('div','m nt','تنبيه: لا تكتب هنا كود اشتراكك أو بياناتك الصحية أو المالية.'));drawList()}
 var isOpen=false,started=false;
-function open(){if(!started){intro();started=true}isOpen=true;pn.classList.add('on');host.classList.add('mg-open');fab.classList.add('hid');vv()}
-function close(){isOpen=false;pn.classList.remove('on');host.classList.remove('mg-open');fab.classList.remove('hid');sr.blur();pn.style.bottom='';pn.style.maxHeight=''}
+function open(){if(!started){intro();started=true}isOpen=true;try{document.documentElement.style.overflow='hidden'}catch(e){}pn.classList.add('on');host.classList.add('mg-open');fab.classList.add('hid');vv()}
+function close(){isOpen=false;try{document.documentElement.style.overflow=''}catch(e){}pn.classList.remove('on');host.classList.remove('mg-open');fab.classList.remove('hid');sr.blur();pn.style.bottom='';pn.style.maxHeight=''}
 fab.addEventListener('click',open);cl.addEventListener('click',close);
 sr.addEventListener('input',drawList);
 sr.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();free()}});
