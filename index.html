@@ -1672,7 +1672,7 @@ function gcard(g,x){
 function addItem(id,n){const e=ex();e.items[id]=+((e.items[id]||0)+n).toFixed(2);save()}
 function pFoods(){
  const chips=[['all','الكل'],...Object.entries(GR).map(([k,G])=>[k,G.n])];
- return `<h1>الأطعمة (المرجع الأردني)</h1><input id="fq" placeholder="ابحث عن صنف…" value="${esc(fq)}" style="margin-bottom:10px">
+ return `<h1>الأطعمة (المرجع الأردني)</h1><input id="fq" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="ابحث عن صنف…" value="${esc(fq)}" style="margin-bottom:10px">
  <div class="chips">${chips.map(([k,n])=>`<button class="${ff===k?'on':''}" data-act="filt" data-k="${k}">${n}</button>`).join('')}</div>
  <div class="card" id="fl"></div>${can('foods')?'<button class="full" data-act="add">+ إضافة صنف جديد</button>':''}${stfSub()&&can('foods')?admExtra().replace(/\u0001\w+\u0002/g,''):''}`;
 }
@@ -2538,7 +2538,7 @@ function render(){
  const me=who();$('#nav').classList.toggle('hide',!me);
  const wmEl=$('#wm');wmEl.classList.toggle('hide',!me);
  if(!me){const st=A.sess;if(st){A.sess=null;saveA()}$('#app').className='enter';$('#app').innerHTML=stfMode?pStaff():pLogin();if(st||loginMsg){const e=$('#l-e');e.style.color='var(--rd)';e.textContent=loginMsg||('انتهت الجلسة. '+NA)}return}
- wmEl.textContent=wm(me)+'  ·  v61';
+ wmEl.textContent=wm(me)+'  ·  v62';
  if(page==='adm'&&!me.admin)page='home';
  const stf=!!(me.admin&&me.sub),sp=stf?staffPages():[];if(stf&&!sp.includes(page)){page=sp[0];open=null;editing=false}
  $('#nav').classList.toggle('hide',stf);
@@ -2893,7 +2893,10 @@ document.addEventListener('focusin',function(e){if(isF(e.target)){clearTimeout(t
 document.addEventListener('focusout',function(){clearTimeout(t);t=setTimeout(off,250)});
 document.addEventListener('click',function(e){if(!B.classList.contains('kb')||isF(e.target))return;clearTimeout(t);t=setTimeout(off,300)},true);
 addEventListener('scroll',function(){if(B.classList.contains('kb')&&!isF(document.activeElement)){clearTimeout(t);t=setTimeout(off,200)}},{passive:true});
-try{var r0=window.render;if(typeof r0==='function'){window.render=function(){var o=r0.apply(this,arguments);if(!isF(document.activeElement)){B.classList.remove('kbf');B.classList.remove('kb')}return o}}}catch(e){}
+/* v62: إيقاف اقتراحات المتصفح المحفوظة (القائمة السوداء) والتصحيح التلقائي في خانات الكتابة — لا يغيّر أي حساب */
+function nf(){try{document.querySelectorAll('input,textarea').forEach(function(i){var ty=(i.type||'text').toLowerCase();if(/^(checkbox|radio|button|submit|file|range|color|hidden|password)$/.test(ty))return;i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('autocapitalize','off');i.setAttribute('spellcheck','false')})}catch(e){}}
+nf();document.addEventListener('focusin',nf,true);
+try{var r0=window.render;if(typeof r0==='function'){window.render=function(){var o=r0.apply(this,arguments);nf();if(!isF(document.activeElement)){B.classList.remove('kbf');B.classList.remove('kb')}return o}}}catch(e){}
 })();
 </script>
 <style id="miqdar-guide-host-css">
