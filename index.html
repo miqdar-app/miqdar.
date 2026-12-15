@@ -684,7 +684,12 @@ button[disabled]{opacity:.45;pointer-events:none}
 #prt .smm{font-size:9.5px;color:#5B6657;font-weight:600}#prt .smm b{color:#1F2A24}#prt .smm i{font-style:normal;float:left;color:#8A9186;font-weight:800}
 #prt .smi{margin-top:3px;font-size:9px;color:#7A8573;line-height:1.5}
 #prt .dvn{margin-top:7px;font-size:9.5px;color:#8E7442;font-weight:700}#prt .nxt{margin-top:8px;font-size:9.5px;color:#8E7442;font-weight:700}}
-.kz-ph b{font-weight:800}.prc .gch{margin:6px 0}.prc input[type=file]{padding:8px;font-size:13px}</style>
+.kz-ph b{font-weight:800}.prc .gch{margin:6px 0}.prc input[type=file]{padding:8px;font-size:13px}
+/* v60: تثبيت الشاشة عند الكتابة — منع تكبير iOS التلقائي وحجز مساحة الكيبورد وإخفاء شريط التنقل أثناء الكتابة */
+@media (max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:16px!important}}
+body.kbf #nav{display:none!important}
+body.kb::after{content:'';display:block;height:45vh;pointer-events:none}
+</style>
 <!-- ===== مساعد مِقدار (Botpress Webchat) — إضافة معزولة، لا تلمس أي دالة في التطبيق ===== -->
 <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
 <script src="https://files.bpcontent.cloud/2026/12/15/06/20261215062832-RLTBJ6U3.js" defer></script>
@@ -1494,8 +1499,7 @@ function targets(p){
  const pal=p.pal||[0,1.2,1.375,1.55,1.725][p.act],tdee=bmr*pal;
  const k=Math.max(1200,tdee+adjOf(p));
  const pr=p.w*{loss:2,keep:1.6,gain:1.8}[p.goal],fa=k*.25/9,ca=Math.max(0,(k-pr*4-fa*9)/4);
- const d={c:R(ca*4/k*100),p:R(pr*4/k*100)};d.f=100-d.c-d.p;const m=p.pc;
- return{eq,pal,bmr:R(bmr),tdee:R(tdee),k:R(k),pc:m||d,p:m?R(k*m.p/400):R(pr),c:m?R(k*m.c/400):R(ca),f:m?R(k*m.f/900):R(fa)};
+ const m=p.pc||{c:50,p:20,f:30};
 }
 function ring(lab,req,used){
  const rem=req-used,o=rem<-.5,C=2*Math.PI*34,pc=Math.min(1,used/Math.max(1,req));
@@ -1962,7 +1966,7 @@ const cGoal=c=>c.wt<c.w0?['إنقاص وزن','']:c.wt>c.w0?['زيادة وزن'
 const sg=(v,u,d)=>'<span dir="ltr">'+(v>0?'+':v<0?'−':'')+Math.abs(+(+v).toFixed(d==null?1:d))+'</span> '+u;
 function cPlan(c,w,used){
  w=+w||c.w0;used=used==null?c.fu.length:used;
- const t=targets({sex:c.sex,a:c.a,w,h:c.h,pal:c.pal,goal:'keep'}),rem=+(c.wt-w).toFixed(2),ml=Math.max(1,c.months-used),pm=rem/ml,pw=pm/4.345,adj=pm*7700/30;
+ const cg=c.wt<c.w0?'loss':c.wt>c.w0?'gain':'keep',t=targets({sex:c.sex,a:c.a,w,h:c.h,pal:c.pal,goal:cg}),rem=+(c.wt-w).toFixed(2),ml=Math.max(1,c.months-used),pm=rem/ml,pw=pm/4.345,adj=pm*7700/30;
  let k=t.tdee+adj,note='';
  if(k<1200){k=1200;note='وُضع الحد الأدنى 1200 سعرة؛ المعدل المطلوب أسرع من الآمن، يُنصح بتمديد المدة.'}
  else if(Math.abs(pw)>1)note='المعدل الأسبوعي أعلى من 1 كجم؛ يُنصح بتمديد المدة لتغيير آمن ومستدام.';
@@ -2533,7 +2537,7 @@ function render(){
  const me=who();$('#nav').classList.toggle('hide',!me);
  const wmEl=$('#wm');wmEl.classList.toggle('hide',!me);
  if(!me){const st=A.sess;if(st){A.sess=null;saveA()}$('#app').className='enter';$('#app').innerHTML=stfMode?pStaff():pLogin();if(st||loginMsg){const e=$('#l-e');e.style.color='var(--rd)';e.textContent=loginMsg||('انتهت الجلسة. '+NA)}return}
- wmEl.textContent=wm(me)+'  ·  v59';
+ wmEl.textContent=wm(me)+'  ·  v61';
  if(page==='adm'&&!me.admin)page='home';
  const stf=!!(me.admin&&me.sub),sp=stf?staffPages():[];if(stf&&!sp.includes(page)){page=sp[0];open=null;editing=false}
  $('#nav').classList.toggle('hide',stf);
@@ -2876,6 +2880,21 @@ inp.addEventListener('input',()=>pkSync());
 const dl=document.getElementById('dlg');if(dl)dl.addEventListener('close',close);
 })();
 </script>
+<script>
+/* v60: وضع الكيبورد — لا يغيّر أي حساب. kbf = أثناء التركيز على خانة كتابة (يخفي شريط التنقل)، kb = حجز مساحة أسفل الصفحة حتى لا تقفز الشاشة */
+(function(){var t=null,B=document.body;
+function isF(e){return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!/^(checkbox|radio|button|submit|file|range|color)$/i.test(e.type||'')}
+function off(){if(isF(document.activeElement))return;B.classList.remove('kbf');
+ if(!B.classList.contains('kb'))return;
+ var pad=Math.round(innerHeight*.45),max=document.documentElement.scrollHeight-pad-innerHeight;
+ if(scrollY<=max+1)B.classList.remove('kb')}
+document.addEventListener('focusin',function(e){if(isF(e.target)){clearTimeout(t);B.classList.add('kb');B.classList.add('kbf')}});
+document.addEventListener('focusout',function(){clearTimeout(t);t=setTimeout(off,250)});
+document.addEventListener('click',function(e){if(!B.classList.contains('kb')||isF(e.target))return;clearTimeout(t);t=setTimeout(off,300)},true);
+addEventListener('scroll',function(){if(B.classList.contains('kb')&&!isF(document.activeElement)){clearTimeout(t);t=setTimeout(off,200)}},{passive:true});
+try{var r0=window.render;if(typeof r0==='function'){window.render=function(){var o=r0.apply(this,arguments);if(!isF(document.activeElement)){B.classList.remove('kbf');B.classList.remove('kb')}return o}}}catch(e){}
+})();
+</script>
 <style id="miqdar-guide-host-css">
 /* مساعد مِقدار — قواعد على مستوى الصفحة فقط (كل تنسيقات المرشد الداخلية داخل Shadow DOM) */
 #miqdar-guide-root{position:static}
@@ -2922,8 +2941,9 @@ var CSS=':host{all:initial}*{box-sizing:border-box}'
 +'.fab{position:fixed;left:14px;bottom:calc(var(--nb,74px) + 10px);z-index:35;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 6px;border-radius:999px;border:1px solid var(--gd);background:linear-gradient(180deg,var(--ol2),var(--ol));color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 10px 20px -10px rgba(68,96,47,.75),0 2px 6px rgba(110,85,45,.18),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .15s,box-shadow .15s}'
 +'.fab:active{transform:scale(.97)}.fab .bd{width:40px;height:40px;border-radius:50%;background:none;border:0;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}.fab .bd svg{width:40px;height:40px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}.ai{font-size:10px;font-weight:800;letter-spacing:.6px;color:#F4E8CF;border:1px solid rgba(226,199,131,.75);border-radius:6px;padding:0 5px;line-height:16px;margin-inline-start:-2px;direction:ltr}'
 +'.fab.hid{display:none}'
-+'.pn{position:fixed;left:12px;bottom:calc(var(--nb,74px) + 10px + 56px);z-index:36;width:360px;max-width:calc(100vw - 24px);height:72vh;max-height:72vh;display:flex;flex-direction:column;background:var(--pp);border-radius:22px;border:1px solid var(--bd);box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 28px 60px -22px rgba(70,55,25,.5),0 4px 14px rgba(110,85,45,.12);overflow:hidden;transform-origin:bottom left;opacity:0;transform:scale(.94) translateY(10px);pointer-events:none;visibility:hidden;transition:opacity .2s ease,transform .22s ease,visibility 0s linear .22s}'
-+'.pn.on{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .2s ease,transform .22s ease}'
++'.bdp{position:fixed;inset:0;z-index:35;background:rgba(40,32,18,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}.bdp.on{opacity:1;visibility:visible;transition:opacity .2s ease}'
++'.pn{position:fixed;left:50%;top:50%;z-index:36;width:min(420px,calc(100vw - 24px));height:min(640px,calc(100vh - 32px));height:min(640px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--pp);border-radius:22px;border:1px solid var(--bd);box-shadow:0 1px 0 rgba(255,255,255,.85) inset,0 30px 70px -20px rgba(40,30,10,.6),0 4px 14px rgba(110,85,45,.14);overflow:hidden;opacity:0;transform:translate(-50%,-47%) scale(.96);pointer-events:none;visibility:hidden;transition:opacity .2s ease,transform .22s ease,visibility 0s linear .22s}'
++'.pn.on{opacity:1;transform:translate(-50%,-50%);pointer-events:auto;visibility:visible;transition:opacity .2s ease,transform .22s ease}'
 +'.hd{display:flex;align-items:center;gap:11px;padding:13px 14px;background:linear-gradient(180deg,var(--ol2),var(--ol));color:#fff;flex:none;position:relative}'
 +'.hd:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gd),transparent);opacity:.9}'
 +'.hd .av{width:48px;height:48px;border-radius:50%;background:none;border:0;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 3px 8px rgba(0,0,0,.18)}.hd .av svg{width:48px;height:48px}.hd b .ai{margin-inline-start:7px;vertical-align:2px}'
@@ -2944,8 +2964,8 @@ var CSS=':host{all:initial}*{box-sizing:border-box}'
 +'.rw{align-self:flex-end;display:flex;align-items:flex-end;gap:7px;max-width:94%;flex-direction:row-reverse}.rw .m{max-width:none;flex:0 1 auto}.mv{width:28px;height:28px;border-radius:50%;background:none;border:0;display:flex;flex:none;margin-bottom:2px}.mv svg{width:28px;height:28px}.mv svg{width:23px;height:23px}'
 +'.chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}'
 +'.cp{border:1px solid var(--bd);background:var(--pp);color:var(--ol);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;text-align:right}.cp:active{background:var(--ml)}'
-+'.ft{flex:none;border-top:1px solid var(--bd);background:var(--bg);padding:9px 10px 11px}'
-+'.sr{width:100%;border:1px solid var(--bd);background:#fff;border-radius:13px;padding:10px 13px;font-family:inherit;font-size:16px;color:var(--tx,#3A3226);direction:rtl;outline:none;box-shadow:0 1px 0 rgba(255,255,255,.8) inset}.sr::placeholder{color:#a79a85}.sr:focus{border-color:var(--ol);box-shadow:0 0 0 3px rgba(68,96,47,.14)}'
++'.ft{flex:none;border-top:1px solid var(--bd);background:var(--bg);padding:10px 10px 12px;display:flex;gap:8px;align-items:center}.sd{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,var(--ol2),var(--ol));color:#F4E8CF;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--gd)}.sd svg{width:20px;height:20px;transform:scaleX(-1)}.sd:active{transform:scale(.95)}.ql{align-self:stretch;display:flex;flex-direction:column;gap:7px;margin:2px 0 4px}.ql .qb{box-shadow:0 3px 10px -8px rgba(110,85,45,.5)}.qh{font-size:12.5px;color:var(--mu,#85796A);font-weight:700;padding:0 4px}'
++'.sr{flex:1;min-width:0;width:100%;border:1px solid var(--bd);background:#fff;border-radius:13px;padding:10px 13px;font-family:inherit;font-size:16px;color:var(--tx,#3A3226);direction:rtl;outline:none;box-shadow:0 1px 0 rgba(255,255,255,.8) inset}.sr::placeholder{color:#a79a85}.sr:focus{border-color:var(--ol);box-shadow:0 0 0 3px rgba(68,96,47,.14)}'
 +'.ls{margin-top:8px;max-height:clamp(84px,17vh,140px);overflow-y:auto;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain}'
 +'.cta{display:block;margin:10px 0 2px;padding:9px 16px;border:0;border-radius:12px;background:linear-gradient(180deg,#58773F,#44602F);color:#F4E8CF;font:inherit;font-weight:700;font-size:15px;cursor:pointer;width:100%}.cta:disabled{opacity:.55;cursor:default}'
 +'.qb{display:flex;align-items:center;gap:9px;text-align:right;width:100%;border:1px solid var(--bd);background:var(--pp);color:var(--tx,#3A3226);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;line-height:1.55}.qb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gd);flex:none}.qb:active,.qb:hover{background:var(--ml);border-color:rgba(68,96,47,.3)}'
@@ -2953,15 +2973,15 @@ var CSS=':host{all:initial}*{box-sizing:border-box}'
 +'.bk{align-self:flex-end;background:none;color:var(--ol);font-size:12.5px;font-weight:700;padding:2px 6px;text-decoration:underline;text-underline-offset:3px}'
 +'@media(prefers-reduced-motion:reduce){.pn,.m,.dot,.ty i,.fab{animation:none!important;transition:none!important}}';
 var LN=0;function LOGO(){var n=++LN,x=('<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1E3B8"/><stop offset=".5" stop-color="#C9A95F"/><stop offset="1" stop-color="#F1E3B8"/></linearGradient><linearGradient id="ml" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F7EEC9"/><stop offset=".5" stop-color="#DCC587"/><stop offset="1" stop-color="#F3E7BC"/></linearGradient><radialGradient id="md" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#6F8B4E"/><stop offset=".6" stop-color="#4A6634"/><stop offset="1" stop-color="#34492A"/></radialGradient></defs><circle cx="100" cy="100" r="90" fill="#FBF5E4"/><circle cx="100" cy="100" r="90" fill="none" stroke="url(#mg)" stroke-width="6"/><circle cx="100" cy="100" r="70" fill="url(#md)"/><circle cx="100" cy="100" r="70" fill="none" stroke="url(#mg)" stroke-width="3"/><path d="M100 152V104" stroke="url(#ml)" stroke-width="4" stroke-linecap="round"/><path d="M100 114C76 114 60 98 60 74C84 74 100 90 100 114Z" fill="url(#ml)"/><path d="M100 106C124 106 140 90 140 66C116 66 100 82 100 106Z" fill="url(#ml)" opacity=".92"/></svg>').replace(/id="m(g|l|d)"/g,'id="m$1'+n+'"').replace(/url\(#m(g|l|d)\)/g,'url(#m$1'+n+')');return x}
-sh.innerHTML='<style>'+CSS+'</style><div class="w">'
+sh.innerHTML='<style>'+CSS+'</style><div class="w"><div class="bdp" id="bdp"></div>'
 +'<button class="fab" type="button" id="fab"><span class="bd">'+LOGO()+'</span><span>مساعد مِقدار</span><span class="ai">AI</span></button>'
 +'<div class="pn" id="pn" role="dialog" aria-modal="false" aria-label="مساعد مِقدار">'
 +'<div class="hd"><div class="av">'+LOGO()+'</div><div class="tt"><b>مساعد مِقدار<span class="ai">AI</span></b><small><span class="dot"></span>متصل الآن • مساعدك الذكي في المنصة</small></div><button class="x" type="button" id="cl" aria-label="إغلاق">✕</button></div>'
 +'<div class="ch" id="ch"></div>'
-+'<div class="ft"><input class="sr" id="sr" type="search" placeholder="ابحث بكلمة مفتاحية أو اكتب سؤالك" autocomplete="off" enterkeyhint="search"><div class="ls" id="ls"></div></div>'
++'<div class="ft"><input class="sr" id="sr" type="text" placeholder="اكتب سؤالك هنا" autocomplete="off" enterkeyhint="send"><button class="sd" type="button" id="sd" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 21 3l-5.5 18-3.5-7.5L3 11.5z"/><path d="M12 13.5 21 3"/></svg></button></div>'
 +'</div></div>';
 var $=function(i){return sh.getElementById(i)};
-var fab=$('fab'),pn=$('pn'),ch=$('ch'),sr=$('sr'),ls=$('ls'),cl=$('cl');
+var fab=$('fab'),pn=$('pn'),ch=$('ch'),sr=$('sr'),ls={scrollTop:0},cl=$('cl'),bdp=$('bdp'),sd=$('sd');
 /* تطبيع الحروف العربية: أ/إ/آ→ا ، ة→ه ، ى→ي ، إزالة التشكيل والتطويل */
 function nz(s){return String(s||'').toLowerCase().replace(/[ً-ٰٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^ء-يa-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
 QA.forEach(function(x){x.n=nz(x.q+' '+x.k)});
@@ -2977,27 +2997,28 @@ function toBottom(){var go=function(){try{ch.scrollTo({top:ch.scrollHeight,behav
 function av(){var v=el('span','mv');v.innerHTML=LOGO();return v}
 function say(t,c){var m=el('div','m '+c,t);if(c==='b'){var r=el('div','rw');r.appendChild(m);r.appendChild(av());ch.appendChild(r)}else ch.appendChild(m);toBottom();return m}
 var busy=false;
-function drawList(){var q=sr.value,ix=filt(q);ls.innerHTML='';
- if(!ix.length){var e=el('div','em','لا توجد نتيجة مطابقة لـ «'+q.trim()+'». جرّب كلمة أخرى، أو اضغط Enter لأوجّهك للتواصل مع الإدارة.');ls.appendChild(e);return}
- ix.forEach(function(i){var b=el('button','qb',QA[i].q);b.type='button';b.addEventListener('click',function(){ask(i,QA[i].q)});ls.appendChild(b)})}
+function drawList(){}
+function showList(){var o=ch.querySelectorAll('.ql,.bk');for(var z=0;z<o.length;z++)o[z].parentNode.removeChild(o[z]);
+ var w=el('div','ql');QA.forEach(function(x,i){var b=el('button','qb',x.q);b.type='button';b.addEventListener('click',function(){ask(i,x.q)});w.appendChild(b)});ch.appendChild(w);toBottom()}
 function chips(ix){var w=el('div','chs');ix.forEach(function(i){var b=el('button','cp',QA[i].q);b.type='button';b.addEventListener('click',function(){ask(i,QA[i].q)});w.appendChild(b)});return w}
 function reply(build){busy=true;var t=el('div','rw');var tb=el('div','ty');tb.innerHTML='<i></i><i></i><i></i>';t.appendChild(tb);t.appendChild(av());ch.appendChild(t);toBottom();
  setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);build();busy=false;toBottom()},350)}
 function ask(i,txt){if(busy)return;say(txt,'u');
- reply(function(){say(QA[i].a,'b');var b=el('button','bk','رجوع للأسئلة');b.type='button';b.addEventListener('click',function(){sr.value='';drawList();ls.scrollTop=0;try{sr.focus({preventScroll:true})}catch(e){}});ch.appendChild(b)})}
-function free(){var q=sr.value.trim();if(!q||busy)return;var ts=toks(q),ix=filt(q);say(q,'u');sr.value='';drawList();
+ reply(function(){say(QA[i].a,'b');var b=el('button','bk','عرض الأسئلة الشائعة');b.type='button';b.addEventListener('click',showList);ch.appendChild(b);toBottom()})}
+function free(){var q=sr.value.trim();if(!q||busy)return;var ts=toks(q),ix=filt(q);say(q,'u');sr.value='';var ol=ch.querySelectorAll('.ql,.bk');for(var z=0;z<ol.length;z++)ol[z].parentNode.removeChild(ol[z]);
  var best=ix.length&&ts.length?score(QA[ix[0]],ts):0;
  reply(function(){
-  if(ix.length&&best>=Math.max(1,ts.length*.6)&&(ix.length===1||best>score(QA[ix[1]],ts))){say(QA[ix[0]].a,'b');return}
+  if(ix.length&&best>=Math.max(1,ts.length*.6)&&(ix.length===1||best>score(QA[ix[1]],ts))){say(QA[ix[0]].a,'b');more();return}
   var DOM=['اشترك','كود','دخول','تسجيل','جهاز','حساب','سعر','حصص','حصه','حصت','وجب','طباع','pdf','بديل','بدائل','اطعم','طعام','اكل','وزن','طول','عمر','نشاط','هدف','انقاص','نزول','زياد','ثبات','ماء','بروتين','كارب','دهون','سعر','حاله','حالات','خطه','خطط','جدول','ادمن','اداره','واتس','جيب','تحويل','تجديد','انتها','موقع','تطبيق','مقدار','bmi','tdee','bmr','سعرات','كالوري','عميل','مريض','تنزيل','تثبيت','شاشه','لوحه','تحكم','قائمه','ثيم','وضع','مفضل','حفظ','مشكل','لا يعمل','ما يفتح'];
   var inDom=false,tk=nz(q).split(' ');outer:for(var i2=0;i2<tk.length;i2++){var t0=tk[i2],vs=[t0,t0.replace(/^(وال|بال|لل|كال|فال|ال)/,''),t0.replace(/^[وبلكف]/,'')];for(var a2=0;a2<vs.length;a2++){for(var k=0;k<DOM.length;k++){if(vs[a2].indexOf(DOM[k])===0){inDom=true;break outer}}}}
   var adm='للمساعدة تواصل مع الإدارة عبر زر «للمساعدة: التواصل مع الأدمن عبر واتساب» في نافذة «اشتراك جديد».';
-  if(!inDom){say('أنا مساعد مِقدار، أساعدك في استخدام التطبيق فقط: الاشتراك والكود وحساب السعرات والحصص والوجبات والطباعة. لا أستطيع الإجابة عن غير ذلك. '+adm,'b');return}
+  if(!inDom){say('أنا مساعد مِقدار، أساعدك في استخدام التطبيق فقط: الاشتراك والكود وحساب السعرات والحصص والوجبات والطباعة. لا أستطيع الإجابة عن غير ذلك. '+adm,'b');more();return}
   var bp=window.botpress;
   if(bp&&typeof bp.open==='function'&&typeof bp.sendMessage==='function'){
    var m=say('لا يوجد جواب جاهز لهذا السؤال. يمكنك سؤال المساعد الذكي (يُرسل سؤالك إلى مزوّد الخدمة وقد يُحفظ لديه، فلا تكتب فيه بيانات شخصية). أو '+adm,'b');
    var bt=el('button','cta','اسأل المساعد الذكي');bt.type='button';bt.addEventListener('click',function(){askBot(q)});m.appendChild(bt)
-  }else{say('لا أملك جواباً مؤكداً عن هذا السؤال. '+adm,'b')}})}
+  }else{say('لا أملك جواباً مؤكداً عن هذا السؤال. '+adm,'b')}more()})}
+function more(){var b=el('button','bk','عرض الأسئلة الشائعة');b.type='button';b.addEventListener('click',showList);ch.appendChild(b);toBottom()}
 var asking=false;
 function askBot(q){if(asking)return;asking=true;setTimeout(function(){asking=false},9000);
  var b=window.botpress,sent=false;close();
@@ -3010,19 +3031,20 @@ function askBot(q){if(asking)return;asking=true;setTimeout(function(){asking=fal
  [600,1500,3000,5000].forEach(function(ms){setTimeout(go,ms)});
  setTimeout(function(){if(!sent){open();say('تعذّر فتح المساعد الذكي الآن. للمساعدة تواصل مع الإدارة عبر زر «للمساعدة: التواصل مع الأدمن عبر واتساب» في نافذة «اشتراك جديد».','b')}},8000)}
 function intro(){ch.innerHTML='';
- say('أهلاً بك في مِقدار 🌿 أنا مساعدك الذكي لمساعدتك في الاشتراك، حساب السعرات، الحصص، والطباعة. اختر سؤالاً من الأسفل أو ابحث بكلمة مفتاحية.','b');
- ch.appendChild(el('div','m nt','تنبيه: لا تكتب هنا كود اشتراكك أو بياناتك الصحية أو المالية.'));drawList()}
+ say('أهلاً بك في مِقدار. أساعدك في الاشتراك وحساب السعرات والحصص والطباعة. اختر سؤالاً من القائمة أو اكتب سؤالك في الأسفل.','b');
+ ch.appendChild(el('div','m nt','تنبيه: لا تكتب هنا كود اشتراكك أو بياناتك الصحية أو المالية.'));showList();[0,90,200].forEach(function(ms){setTimeout(function(){ch.scrollTop=0},ms)})}
 var isOpen=false,started=false;
-function open(){if(!started){intro();started=true}isOpen=true;try{document.documentElement.style.overflow='hidden'}catch(e){}pn.classList.add('on');host.classList.add('mg-open');fab.classList.add('hid');vv()}
-function close(){isOpen=false;try{document.documentElement.style.overflow=''}catch(e){}pn.classList.remove('on');host.classList.remove('mg-open');fab.classList.remove('hid');sr.blur();pn.style.bottom='';pn.style.maxHeight=''}
+function open(){if(!started){intro();started=true}isOpen=true;try{document.documentElement.style.overflow='hidden'}catch(e){}pn.classList.add('on');bdp.classList.add('on');host.classList.add('mg-open');fab.classList.add('hid');vv()}
+function close(){isOpen=false;try{document.documentElement.style.overflow=''}catch(e){}pn.classList.remove('on');bdp.classList.remove('on');host.classList.remove('mg-open');fab.classList.remove('hid');sr.blur();rs()}
+function rs(){pn.style.top='';pn.style.height='';pn.style.transform=''}
 fab.addEventListener('click',open);cl.addEventListener('click',close);
-sr.addEventListener('input',drawList);
+bdp.addEventListener('click',close);sd.addEventListener('click',free);
 sr.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();free()}});
 document.addEventListener('keydown',function(e){if(isOpen&&e.key==='Escape')close()});
 document.addEventListener('pointerdown',function(e){if(!isOpen)return;var p=e.composedPath?e.composedPath():[];if(p.indexOf(host)<0)close()},true);
 /* عند ظهور الكيبورد: ارفع النافذة فوقه (visualViewport) بدل أن تختفي خلفه */
 function vv(){if(!isOpen)return;var v=window.visualViewport;if(!v)return;var off=Math.max(0,window.innerHeight-v.height-v.offsetTop);
- if(off>80){pn.style.bottom=(off+8)+'px';pn.style.maxHeight=Math.max(220,v.height-16)+'px'}else{pn.style.bottom='';pn.style.maxHeight=''}}
+ if(off>80){var h=Math.max(260,v.height-16);pn.style.height=h+'px';pn.style.top=(v.offsetTop+8)+'px';pn.style.transform='translateX(-50%)'}else rs()}
 if(window.visualViewport){visualViewport.addEventListener('resize',vv);visualViewport.addEventListener('scroll',vv)}
 /* إخفاء المرشد في وضع المشرفين وصفحة الإدارة: يُفحص بعد كل رسم للصفحة، دون تعديل render */
 function pos(){var n=document.getElementById('nav'),h=0;try{if(n&&!n.classList.contains('hide')&&getComputedStyle(n).display!=='none')h=n.offsetHeight}catch(e){}host.style.setProperty('--nb',(h||16)+'px')}
