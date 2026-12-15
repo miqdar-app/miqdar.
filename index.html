@@ -865,7 +865,7 @@ function fpId(){try{const sc=[+screen.width||0,+screen.height||0].sort((a,b)=>a-
   const k=['mq1',sc[0],sc[1],window.devicePixelRatio||1,navigator.platform||'',navigator.hardwareConcurrency||0,navigator.maxTouchPoints||0,screen.colorDepth||0,tz,(navigator.languages&&navigator.languages[0])||navigator.language||'',gl].join('~');
   return 'f'+cyr53(k,1).toString(36)+cyr53(k,7).toString(36)}catch(e){return ''}}
 function devId(){let d='';try{d=lsGet('wajbati_dev_v1')||''}catch(e){}if(!d){d=fpId()||('d'+Array.from(crypto.getRandomValues(new Uint8Array(9)),n=>n.toString(36).padStart(2,'0')).join('')+Date.now().toString(36));try{lsSet('wajbati_dev_v1',d)}catch(e){}}return d}
-const NDEV='هذا الكود وصل إلى الحد الأقصى (جهازان). إذا غيّرتِ جهازك فتواصلي مع الأدمن لفك الارتباط.';
+const NDEV='هذا الكود وصل إلى الحد الأقصى (جهازان). إذا غيّرت جهازك فتواصل مع الأدمن لفك الارتباط.';
 const NA='عذراً، هذا الحساب غير مصرّح له بالدخول';
 const stfSub=()=>!!(ADM_PASS&&ADM_PASS.slice(0,3)==='sa:');
 const isOwner=()=>A.sess==='admin'&&!!ADM_PASS&&!stfSub();
@@ -880,7 +880,9 @@ function who(){if(A.sess==='admin')return ADM_PASS?{admin:true,sub:stfSub(),name
 const gen=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[n%31]).join('');
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function toks(v){const a=[nz(v)];String(v||'').split(/[^A-Za-z0-9٠-٩۰-۹]+/).forEach(t=>{if(nz(t))a.push(nz(t))});return a}
-const ERRM={forbidden:'ليست لديك صلاحية لهذا الإجراء.',off:'هذا الحساب موقوف. تواصلي مع المشرف العام.',taken:'اسم المستخدم مستخدم من قبل.',reserved:'هذا الاسم محجوز، اختاري اسماً آخر.',bad_user:'اسم المستخدم: من 2 إلى 30 حرفاً بلا مسافات ولا نقطتين (:).',bad_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً فقط.',invalid:'الكود غير صالح.',not_found:'كود الاشتراك غير صحيح. تأكدي منه أو تواصلي مع الأدمن.',inactive:'هذا الاشتراك موقوف حالياً. تواصلي مع الأدمن لتفعيله.',expired:'انتهى اشتراكك. تواصلي مع الأدمن لتجديده.',device_locked:NDEV,promo_full:'اكتمل عدد المستفيدين من هذا العرض. تواصلي مع الأدمن.',promo_ended:'انتهى هذا العرض. تواصلي مع الأدمن.',promo_not_started:'لم يبدأ هذا العرض بعد. تابعي الحساب لمعرفة موعد البدء.',bad_window:'آخر يوم لازم يكون بعد يوم البداية.',short_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً.',code_taken:'هذا الكود مستخدم من قبل.',not_bound:'يجب تفعيل الكود على هذا الجهاز أولاً.',locked:'محاولات خاطئة كثيرة. حاولي بعد 10 دقائق.',bad:'كلمة سر المشرف غير صحيحة.'};
+const TRIAL_CODE='TRIAL';
+const TRM={not_found:'التجربة المجانية غير متاحة حالياً. تواصل مع الأدمن للاشتراك.',promo_ended:'انتهت فترة التجربة المجانية. تواصل مع الأدمن للاشتراك.',promo_full:'اكتمل عدد التجارب المجانية حالياً. تواصل مع الأدمن للاشتراك.',promo_not_started:'التجربة المجانية لم تبدأ بعد. تابع حساب مِقدار لمعرفة موعد البدء.',invalid:'تعذّر بدء التجربة. أعيدي المحاولة.'};
+const ERRM={forbidden:'ليست لديك صلاحية لهذا الإجراء.',off:'هذا الحساب موقوف. تواصلي مع المشرف العام.',taken:'اسم المستخدم مستخدم من قبل.',reserved:'هذا الاسم محجوز، اختاري اسماً آخر.',bad_user:'اسم المستخدم: من 2 إلى 30 حرفاً بلا مسافات ولا نقطتين (:).',bad_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً فقط.',invalid:'الكود غير صالح.',not_found:'كود الاشتراك غير صحيح. تأكد منه أو تواصل مع الأدمن.',inactive:'هذا الاشتراك موقوف حالياً. تواصل مع الأدمن لتفعيله.',expired:'انتهى اشتراكك. تواصل مع الأدمن لتجديده.',device_locked:NDEV,promo_full:'اكتمل عدد المستفيدين من هذا العرض. تواصل مع الأدمن.',promo_ended:'انتهى هذا العرض. تواصل مع الأدمن.',promo_not_started:'لم يبدأ هذا العرض بعد. تابع حساب مِقدار لمعرفة موعد البدء.',bad_window:'آخر يوم لازم يكون بعد يوم البداية.',short_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً.',code_taken:'هذا الكود مستخدم من قبل.',not_bound:'يجب تفعيل الكود على هذا الجهاز أولاً.',bad_phone:'أدخلي رقم واتساب صحيحاً (من 8 إلى 15 رقماً).',phone_used:'هذا الرقم استُخدم في تجربة أو اشتراك سابق. تواصل مع الأدمن للاشتراك.',locked:'محاولات خاطئة كثيرة. حاولي بعد 10 دقائق.',bad:'كلمة سر المشرف غير صحيحة.'};
 const NETM='تعذّر الاتصال بالإنترنت أو بالخادم. تأكدي من الاتصال ثم أعيدي المحاولة.';
 async function rpc(fn,args){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{}),signal:c.signal});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&(j.message||j.hint))||('HTTP '+r.status));return j}finally{clearTimeout(t)}}
 // ---- تحويل الأصناف/المجموعات بين السحابة والنموذج المحلي (طبقة فوق الأصناف الافتراضية) ----
@@ -935,9 +937,23 @@ async function syncCat(){const x=who();if(!x||x.admin)return;
   if(r&&r.ok){const s0=catSig(),sb=r.sub;if(sb&&sb.expires_at){x.exp=Date.parse(sb.expires_at);x.name=sb.name||x.name}const ov=cat2ov(r);if(ov){applyOv(ov);saveA();if(catSig()!==s0&&!open)render()}else saveA()}
   else if(r&&r.err&&r.err!=='invalid'){loginMsg=ERRM[r.err]||NA;A.sess=null;saveA();render()}}
  catch(e){}}
-async function studentLogin(cands){const e=$('#l-e'),dv=fpId()||devId();try{lsSet('wajbati_dev_v1',dv)}catch(x){}let err='',r=null,code='';
- for(const c of cands.slice(0,6)){try{const q=await rpc('activate_code',{p_code:c,p_device:dv});if(q&&q.ok){r=q;code=c;break}if(q&&q.err&&(!err||err==='not_found'||err==='invalid'))err=q.err}catch(x){e.textContent=NETM;return}}
- if(!r){e.textContent=ERRM[err]||ERRM.not_found;return}
+async function doTrial(){if(admBusy)return;const e=$('#l-te'),i=$('#l-tph'),ph=((i||{}).value||'').replace(/[^0-9]/g,'');
+ e.style.color='var(--rd)';
+ if(ph.length<8||ph.length>15){e.textContent=ERRM.bad_phone;return}
+ admBusy=true;const bt=document.querySelector('button[data-act=trialgo]');if(bt)bt.textContent='جارٍ التفعيل…';
+ try{await studentLogin([TRIAL_CODE],ph,true)}
+ finally{admBusy=false;const b2=document.querySelector('button[data-act=trialgo]');if(b2)b2.textContent='ابدأ التجربة'}}
+function askPhone(){const e=$('#l-e');
+ if(!$('#l-ph')){const lb=document.createElement('label');lb.className='f';lb.id='l-phw';
+  lb.innerHTML='رقم واتساب لتفعيل التجربة<input id="l-ph" inputmode="tel" autocomplete="off" spellcheck="false" placeholder="مثال: 777123456" style="direction:ltr;text-align:center;letter-spacing:1px">';
+  const p=$('#l-p'),w=p&&p.closest('label');if(w&&w.parentNode)w.parentNode.insertBefore(lb,w.nextSibling)}
+ e.style.color='var(--g2)';e.textContent='هذا عرض تجربة مجانية. أدخلي رقم واتساب لتفعيله، ولكل رقم تجربة واحدة فقط.';
+ const i=$('#l-ph');if(i)i.focus()}
+async function studentLogin(cands,phArg,isTrial){const e=$(isTrial?'#l-te':'#l-e'),dv=fpId()||devId();try{lsSet('wajbati_dev_v1',dv)}catch(x){}let err='',r=null,code='',needPh=false;
+ const ph=(phArg!=null?String(phArg):(($('#l-ph')||{}).value||'')).trim();
+ for(const c of cands.slice(0,6)){try{const a={p_code:c,p_device:dv};if(ph)a.p_phone=ph;const q=await rpc('activate_code',a);if(q&&q.ok){r=q;code=c;break}if(q&&q.err==='need_phone'){needPh=true;continue}if(q&&q.err&&(!err||err==='not_found'||err==='invalid'))err=q.err}catch(x){e.textContent=NETM;return}}
+ if(!r&&needPh){askPhone();return}
+ if(!r){e.style.color='var(--rd)';e.textContent=(isTrial&&TRM[err])||ERRM[err]||ERRM.not_found;return}
  const u=mkU({id:r.id,name:r.name,phone:r.phone,user:code,pass:code,active:true,dev:dv,devAt:Date.now(),exp:Date.parse(r.expires_at),months:r.months,mig:true});
  A.users=[u];A.sess=u.user;loginMsg='';saveA();
  try{const k=await rpc('get_catalog',{p_code:code,p_device:dv});if(k&&k.ok){const ov=cat2ov(k);if(ov)applyOv(ov)}}catch(x){}
@@ -963,7 +979,7 @@ function doRecover(){
  const x=nz(u)==='admin'?{active:true}:findU(u);
  let m='تمت إعادة تهيئة الحسابات بنجاح. اكتبي اسم المستخدم وكلمة المرور ثم اضغطي «دخول».',c='var(--g2)';
  if(nz(u)&&!x){m='لم نجد هذا الحساب في هذه النسخة. تأكدي من اسم المستخدم أو اطلبي نسخة محدّثة من الأدمن.';c='var(--rd)'}
- else if(x&&!x.active){m='الحساب موجود لكنه موقوف. تواصلي مع الأدمن لتفعيله.';c='var(--rd)'}
+ else if(x&&!x.active){m='الحساب موجود لكنه موقوف. تواصل مع الأدمن لتفعيله.';c='var(--rd)'}
  e.style.color=c;e.textContent=m}
 function wm(m){return m.admin?(m.sub?'مشرف مساعد: '+m.name:'المشرف العام'):'نسخة مرخصة لـ: '+m.name}
 function pLogin(){return `<div class="lgw"><div class="lgc"><svg class="bowl" viewBox="0 0 200 200" role="img" aria-label="شعار مِقدار"><defs>
@@ -986,9 +1002,14 @@ function pLogin(){return `<div class="lgw"><div class="lgc"><svg class="bowl" vi
  <div class="gsel" role="group" aria-label="الصيغة"><button type="button" data-act="setg" data-v="f" class="${G==='f'?'on':''}">أنثى</button><button type="button" data-act="setg" data-v="m" class="${G==='m'?'on':''}">ذكر</button></div>
  <label class="f">كود الاشتراك<input id="l-p" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="اكتبي كود الاشتراك (6 خانات)" style="direction:ltr;text-align:center;letter-spacing:2px"></label>
  <div class="err" id="l-e"></div><button class="full" data-act="login">دخول</button>
+  <button type="button" class="s full" data-act="trialopen" style="margin-top:10px;border-color:#BF9B58;color:#6B5420;font-weight:800">جرّب مجاناً لمدة يومين</button>
+  <div id="l-trial" style="display:none;margin-top:10px;padding:14px;border:1px solid #E6DCC3;border-radius:18px;background:#FBF6E6">
+   <label class="f" style="margin-bottom:8px">رقم واتساب لتفعيل التجربة<input id="l-tph" inputmode="tel" autocomplete="off" spellcheck="false" placeholder="مثال: 777123456" style="direction:ltr;text-align:center;letter-spacing:1px"></label>
+   <div style="font-size:12.5px;color:var(--mu);margin:0 0 8px;text-align:center">يومان مجاناً لتجربة الموقع كاملاً. لكل رقم تجربة واحدة فقط.</div>
+   <div class="err" id="l-te"></div><button type="button" class="full" data-act="trialgo">ابدأ التجربة</button></div>
   <button class="s full" data-act="subopen" style="margin-top:10px">💳 اشتراك جديد</button>
  <details style="margin-top:12px;text-align:right;color:var(--mu);font-size:14px"><summary>تفعيل الحساب بكود الاشتراك</summary><textarea id="l-c" placeholder="الصقي كود التفعيل الخاص بكِ هنا..." style="direction:ltr;font-size:12px"></textarea><button class="s full" data-act="impc">تفعيل الحساب</button></details>
- <div class="tg">غذاؤك محسوب، واختياراتك أذكى</div><div style="text-align:center;font-size:11px;color:var(--mu);opacity:.7;margin-top:6px">الإصدار 61 · 27 نوفمبر</div><div class="stl"><button type="button" class="alk" data-act="stfopen">🛡️ دخول المشرفين</button></div></div></div>`}
+ <div class="tg">غذاؤك محسوب، واختياراتك أذكى</div><div style="text-align:center;font-size:11px;color:var(--mu);opacity:.7;margin-top:6px">الإصدار 64 · 15 ديسمبر</div><div class="stl"><button type="button" class="alk" data-act="stfopen">🛡️ دخول المشرفين</button></div></div></div>`}
 function pStaff(){const sv=(pLogin().match(/<svg class="bowl"[\s\S]*?<\/svg>/)||[''])[0];
  return `<div class="lgw"><div class="lgc">${sv}<div class="bw">مِقدار</div><div class="rule"><i></i><span>MIQDAR</span><i></i></div>
  <h1 class="lt">دخول المشرفين</h1><p class="ls2">للمشرف العام والمشرفين المساعدين فقط</p>
@@ -1142,7 +1163,7 @@ function subHTML(done){const pi=payInfo||{},num=jNum(),pr=subPrice(pi),st=subKin
  ${planList(pi,subKind).map(x=>`<button type="button" class="opt" data-act="sp" data-v="${x[0]}"><span>${x[1]}</span><b>${priceB(x[2])}</b></button>`).join('')}
  <div class="acts" style="margin-top:14px"><button class="s" data-act="sclose">إغلاق</button></div></div>`;
  return `<div class="sdl"><div class="sdt"><h2>${st?'اشتراك الطلبة والطالبات':'اشتراك الأخصائيين والأخصائيات'}${planList(pi,subKind).length>1?' — '+(subPlan==='w'?'أسبوعي':'شهري'):''}</h2><button type="button" class="lnk" data-act="skb">تغيير النوع</button></div>
- <div class="tbx jbx">${num?`<div class="jb-t">حوّلي ${(()=>{const p=pSplit(pr);return p.y?'<b>'+esc(p.y)+'</b> '+(p.d?'<span style="color:var(--mu)">(ما يعادل '+esc(p.d)+')</span> ':''):''})()}عبر «جيب» إلى الحساب التالي</div><div class="jb-c"><div class="jb-top"><span class="jb-l">حساب جيب</span><span class="jb-chip"></span></div><div class="jb-row"><div class="jb-n" id="jn">${/^\d{5,}$/.test(num)?num.replace(/\B(?=(\d{3})+$)/g,' '):esc(num)}</div><button type="button" class="jb-cp" data-act="jcopy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>نسخ الرقم</button></div></div>`:`<div class="warn">لم يُضف رقم حساب جيب بعد. تواصلي مع الأدمن لمعرفة رقم التحويل.</div>`}<div class="ok2" id="jmsg"></div></div>
+ <div class="tbx jbx">${num?`<div class="jb-t">حوّلي ${(()=>{const p=pSplit(pr);return p.y?'<b>'+esc(p.y)+'</b> '+(p.d?'<span style="color:var(--mu)">(ما يعادل '+esc(p.d)+')</span> ':''):''})()}عبر «جيب» إلى الحساب التالي</div><div class="jb-c"><div class="jb-top"><span class="jb-l">حساب جيب</span><span class="jb-chip"></span></div><div class="jb-row"><div class="jb-n" id="jn">${/^\d{5,}$/.test(num)?num.replace(/\B(?=(\d{3})+$)/g,' '):esc(num)}</div><button type="button" class="jb-cp" data-act="jcopy"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>نسخ الرقم</button></div></div>`:`<div class="warn">لم يُضف رقم حساب جيب بعد. تواصل مع الأدمن لمعرفة رقم التحويل.</div>`}<div class="ok2" id="jmsg"></div></div>
  <label class="f">الاسم<input id="s-n" autocomplete="name" value="${esc(subDraft.n)}"></label>
  <label class="f">رقم التواصل (واتساب)<input id="s-c" inputmode="tel" autocomplete="tel" style="direction:ltr;text-align:left" placeholder="مثال: 967777123456" value="${esc(subDraft.c)}"></label>
  ${st?`<div class="f">بطاقة الجامعة أو أي إثبات</div>${subProof?`<div class="pfv"><img src="${subProof}" alt="الإثبات"><div><b>تم إرفاق الصورة</b><button type="button" class="lnk" data-act="sprd">تغيير</button></div></div>`:`<button type="button" class="s pfb2" data-act="sprf">إرفاق صورة</button>`}<input type="file" id="s-p" accept="image/*" hidden>${subMsg?`<div class="err" style="margin-top:6px">${esc(subMsg)}</div>`:''}`:''}
@@ -1413,7 +1434,7 @@ function admExtra(){
  <div class="qres" style="margin-top:10px"><small><b>بعد كل تعديل:</b> الصقي النص أعلاه مكان الأسطر الخمسة في أول الكود (<span dir="ltr">CATALOG_VER · DEFAULT_USERS · EXTRA_FOODS · HIDDEN_FOODS · EXTRA_GROUPS</span>) ثم أرسلي الملف الجديد؛ أول دخول للطالبة ينظّف الأصناف القديمة العالقة على جهازها دون المساس ببياناتها ووجباتها. وبدلاً من تعديل الكود يمكنك إرسال «كود تحديث الأصناف» لتلصقه الطالب/ة في خانة التفعيل.</small></div>
  <button class="s full" data-act="dlfull" style="margin-top:6px">تنزيل ملف التطبيق الكامل محدّثاً (مطابق لحساب المشرف)</button><div class="mh" id="dl-msg" style="margin-top:4px"></div>
  <button class="s full" data-act="catc" style="margin-top:6px">${showCode==='cat'?'إخفاء كود تحديث الأصناف':'كود تحديث الأصناف والمجموعات'}</button>${showCode==='cat'?`<textarea id="xc-cat" readonly style="min-height:90px;direction:ltr;text-align:left;font-size:12px">${esc(encCat())}</textarea><button class="s full" data-act="cpy" data-id="cat" style="margin-top:6px">نسخ الكود</button>`:''}</div>`:''}`}
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='l-p'||e.target.id==='l-u'))doLogin();else if(e.key==='Enter'&&(e.target.id==='st-user'||e.target.id==='st-code'))stfLogin()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='l-p'||e.target.id==='l-u'||e.target.id==='l-ph'))doLogin();else if(e.key==='Enter'&&e.target.id==='l-tph')doTrial();else if(e.key==='Enter'&&(e.target.id==='st-user'||e.target.id==='st-code'))stfLogin()});
 function all0(){const h=(A.hidden||[]).concat(HIDDEN_FOODS),m=new Map();BASE.concat(EXTRA).forEach(f=>m.set(f.id,f));const sg=f=>f.g+'|'+f.name+'|'+f.d,xs=new Set(EXTRA.map(sg));(A.foods||[]).forEach(f=>{if(f.id[0]==='b'||!xs.has(sg(f)))m.set(f.id,f)});return[...m.values()].filter(f=>!h.includes(f.id)&&GR[f.g])}
 const all=()=>all0().concat(((typeof S!=='undefined'&&S&&S.mine)||[]).filter(f=>f&&GR[f.g]));
 const byId=id=>all().find(f=>f.id===id)||((typeof S!=='undefined'&&S&&S.ex&&S.ex.cu&&S.ex.cu[id])||null);
@@ -2538,7 +2559,7 @@ function render(){
  const me=who();$('#nav').classList.toggle('hide',!me);
  const wmEl=$('#wm');wmEl.classList.toggle('hide',!me);
  if(!me){const st=A.sess;if(st){A.sess=null;saveA()}$('#app').className='enter';$('#app').innerHTML=stfMode?pStaff():pLogin();if(st||loginMsg){const e=$('#l-e');e.style.color='var(--rd)';e.textContent=loginMsg||('انتهت الجلسة. '+NA)}return}
- wmEl.textContent=wm(me)+'  ·  v63';
+ wmEl.textContent=wm(me)+'  ·  v64';
  if(page==='adm'&&!me.admin)page='home';
  const stf=!!(me.admin&&me.sub),sp=stf?staffPages():[];if(stf&&!sp.includes(page)){page=sp[0];open=null;editing=false}
  $('#nav').classList.toggle('hide',stf);
@@ -2688,7 +2709,7 @@ if(a==='delt')arm(b,()=>{const g=b.dataset.g,k=b.dataset.t,G=GR[g];if(b.dataset.
  else if(a==='goal'){fg=b.dataset.v;toast('المعادلة: '+(fg==='loss'?EQN.mif:EQN.har),2400);if(fg==='keep')fadj=null;else if(!(fadj>0))fadj=adjDef(fg);b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('#adjbox').innerHTML=adjHTML(fg,fadj>0?fadj:adjDef(fg),'form');adjPrev()}
  else if(a==='adjq'){adjApply(b.dataset.m,+b.dataset.v)}
  else if(a==='redo'){qz={};editing=true;render();$('#qzt').scrollIntoView({behavior:'smooth'})}
- else if(a==='login')doLogin();
+ else if(a==='login')doLogin();else if(a==='trialopen'){const t=$('#l-trial');if(t){const sh=t.style.display==='none';t.style.display=sh?'block':'none';if(sh){const i=$('#l-tph');if(i)i.focus();t.scrollIntoView({block:'center',behavior:'smooth'})}}}else if(a==='trialgo')doTrial();
  else if(a==='stfopen'){loginMsg='';stfMode=true;render();scrollTo(0,0)}else if(a==='stfback'){loginMsg='';stfMode=false;render();scrollTo(0,0)}else if(a==='stflogin')stfLogin();
  else if(a==='recover')doRecover();
  else if(a==='impc'){const c=String($('#l-c').value||'').split(/[^A-Za-z0-9]+/).filter(Boolean);if(c.length>1)c.push(c.join(''));doLogin(c.length?c:['']) }
@@ -2928,7 +2949,7 @@ var QA=[
 {q:'انتهى اشتراكي، هل تضيع بياناتي؟',k:'انتهى خلص انتهت المده تجديد تجديد الاشتراك بياناتي تضيع شلت اختفت',
  a:'بياناتك الشخصية وجدول الحصص محفوظة على جهازك، والحالات المحفوظة في السحابة تُسترجع عند الدخول بنفس الكود بعد التجديد. للتجديد اضغط زر «تجديد الاشتراك» أو تواصل مع الإدارة.'},
 {q:'كيف تُحسب السعرات والماكروز؟',k:'سعرات حساب معادله bmr tdee ماكروز بروتين دهون كارب نشاط معامل احسب',
- a:'يُحسب معدل الحرق الأساسي (BMR) بمعادلة Mifflin-St Jeor عند هدف إنقاص الوزن، وبمعادلة Harris-Benedict عند الثبات أو الزيادة، ثم يُضرب بمعامل النشاط (TDEE) مع تعديل (−500 للإنقاص، +300 للزيادة، وحد أدنى 1200 سعرة). البروتين افتراضياً 2 أو 1.6 أو 1.8 غم/كجم، والدهون 25%، والكارب المتبقي.'},
+ a:'يُحسب معدل الحرق الأساسي (BMR) بمعادلة Mifflin-St Jeor عند هدف إنقاص الوزن، وبمعادلة Harris-Benedict عند الثبات أو الزيادة، ثم يُضرب بمعامل النشاط (TDEE) مع تعديل (−500 للإنقاص، +300 للزيادة، وحد أدنى 1200 سعرة). نسب الماكروز الافتراضية للبالغين 50% كارب و20% بروتين و30% دهون من السعرات، ويمكنك تعديلها وحفظها من بطاقة «نسب الماكروز».'},
 {q:'كيف أحدد الحصص وأوزعها على الوجبات؟',k:'حصص حصه توزيع تقريبي وجبات صبوح غداء عشاء سناك الرئيسيه اوزع',
  a:'من «الرئيسية» اضبط عدد حصص كل مجموعة يدوياً أو اضغط «توزيع تقريبي للحصص»، ثم انتقل إلى تبويب «الوجبات» لنقل أنصاف الحصص بين الصبوح والغداء والعشاء والسناك.'},
 {q:'لماذا لا أستطيع زيادة الحصص من صفحة الوجبات؟',k:'ازيد زياده الحصص الوجبات ما اقدر ازيد اضيف حصص من الوجبات',
