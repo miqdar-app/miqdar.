@@ -881,8 +881,8 @@ const gen=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>'ABCDEFGHJ
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 function toks(v){const a=[nz(v)];String(v||'').split(/[^A-Za-z0-9٠-٩۰-۹]+/).forEach(t=>{if(nz(t))a.push(nz(t))});return a}
 const TRIAL_CODE='TRIAL';
-const TRM={not_found:'التجربة المجانية غير متاحة حالياً. تواصل مع الأدمن للاشتراك.',promo_ended:'انتهت فترة التجربة المجانية. تواصل مع الأدمن للاشتراك.',promo_full:'اكتمل عدد التجارب المجانية حالياً. تواصل مع الأدمن للاشتراك.',promo_not_started:'التجربة المجانية لم تبدأ بعد. تابع حساب مِقدار لمعرفة موعد البدء.',invalid:'تعذّر بدء التجربة. أعيدي المحاولة.'};
-const ERRM={forbidden:'ليست لديك صلاحية لهذا الإجراء.',off:'هذا الحساب موقوف. تواصلي مع المشرف العام.',taken:'اسم المستخدم مستخدم من قبل.',reserved:'هذا الاسم محجوز، اختاري اسماً آخر.',bad_user:'اسم المستخدم: من 2 إلى 30 حرفاً بلا مسافات ولا نقطتين (:).',bad_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً فقط.',invalid:'الكود غير صالح.',not_found:'كود الاشتراك غير صحيح. تأكد منه أو تواصل مع الأدمن.',inactive:'هذا الاشتراك موقوف حالياً. تواصل مع الأدمن لتفعيله.',expired:'انتهى اشتراكك. تواصل مع الأدمن لتجديده.',device_locked:NDEV,promo_full:'اكتمل عدد المستفيدين من هذا العرض. تواصل مع الأدمن.',promo_ended:'انتهى هذا العرض. تواصل مع الأدمن.',promo_not_started:'لم يبدأ هذا العرض بعد. تابع حساب مِقدار لمعرفة موعد البدء.',bad_window:'آخر يوم لازم يكون بعد يوم البداية.',short_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً.',code_taken:'هذا الكود مستخدم من قبل.',not_bound:'يجب تفعيل الكود على هذا الجهاز أولاً.',bad_phone:'أدخلي رقم واتساب صحيحاً (من 8 إلى 15 رقماً).',phone_used:'هذا الرقم استُخدم في تجربة أو اشتراك سابق. تواصل مع الأدمن للاشتراك.',locked:'محاولات خاطئة كثيرة. حاولي بعد 10 دقائق.',bad:'كلمة سر المشرف غير صحيحة.'};
+const TRM={not_found:'التجربة المجانية غير متاحة حالياً. تواصل مع الأدمن للاشتراك.',promo_ended:'انتهت فترة التجربة المجانية. تواصل مع الأدمن للاشتراك.',promo_full:'اكتمل عدد التجارب المجانية حالياً. تواصل مع الأدمن للاشتراك.',promo_not_started:'التجربة المجانية لم تبدأ بعد. تابع حساب مِقدار لمعرفة موعد البدء.',invalid:'تعذّر بدء التجربة. أعيدي المحاولة.',trial_pending:'وصل طلبك للأدمن. بعد الموافقة عليه اضغط «تحقق من الموافقة».',trial_rejected:'لم تتم الموافقة على طلب التجربة. تواصل مع الأدمن للاشتراك.',trial_device_used:'هذا الجهاز استخدم التجربة المجانية سابقاً. تواصل مع الأدمن للاشتراك.'};
+const ERRM={forbidden:'ليست لديك صلاحية لهذا الإجراء.',off:'هذا الحساب موقوف. تواصلي مع المشرف العام.',taken:'اسم المستخدم مستخدم من قبل.',reserved:'هذا الاسم محجوز، اختاري اسماً آخر.',bad_user:'اسم المستخدم: من 2 إلى 30 حرفاً بلا مسافات ولا نقطتين (:).',bad_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً فقط.',invalid:'الكود غير صالح.',not_found:'كود الاشتراك غير صحيح. تأكد منه أو تواصل مع الأدمن.',inactive:'هذا الاشتراك موقوف حالياً. تواصل مع الأدمن لتفعيله.',expired:'انتهى اشتراكك. تواصل مع الأدمن لتجديده.',device_locked:NDEV,promo_full:'اكتمل عدد المستفيدين من هذا العرض. تواصل مع الأدمن.',promo_ended:'انتهى هذا العرض. تواصل مع الأدمن.',promo_not_started:'لم يبدأ هذا العرض بعد. تابع حساب مِقدار لمعرفة موعد البدء.',bad_window:'آخر يوم لازم يكون بعد يوم البداية.',short_code:'الكود: من 4 إلى 24 حرفاً إنجليزياً أو أرقاماً.',code_taken:'هذا الكود مستخدم من قبل.',not_bound:'يجب تفعيل الكود على هذا الجهاز أولاً.',bad_phone:'أدخلي رقم واتساب صحيحاً (من 8 إلى 15 رقماً).',phone_used:'هذا الرقم استُخدم في تجربة أو اشتراك سابق. تواصل مع الأدمن للاشتراك.',trial_pending:'وصل طلبك للأدمن. بعد الموافقة عليه ادخل بنفس الكود.',trial_rejected:'لم تتم الموافقة على طلب التجربة. تواصل مع الأدمن للاشتراك.',trial_device_used:'هذا الجهاز استخدم التجربة المجانية سابقاً. تواصل مع الأدمن للاشتراك.',locked:'محاولات خاطئة كثيرة. حاولي بعد 10 دقائق.',bad:'كلمة سر المشرف غير صحيحة.'};
 const NETM='تعذّر الاتصال بالإنترنت أو بالخادم. تأكدي من الاتصال ثم أعيدي المحاولة.';
 async function rpc(fn,args){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args||{}),signal:c.signal});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&(j.message||j.hint))||('HTTP '+r.status));return j}finally{clearTimeout(t)}}
 // ---- تحويل الأصناف/المجموعات بين السحابة والنموذج المحلي (طبقة فوق الأصناف الافتراضية) ----
@@ -922,6 +922,7 @@ function trashCard(){const L=delSubs.slice().sort((a,b)=>Date.parse(b.delAt)-Dat
 async function admRefresh(){const own=isOwner(),[r,q,z]=await Promise.all([rpc('admin_list_subs',{p_admin:ADM_PASS}),rpc('admin_list_requests',{p_admin:ADM_PASS}).catch(()=>({__x:1})),own?rpc('admin_sub_list',{p_admin:ADM_PASS}).catch(()=>null):Promise.resolve(null)]);
  const pz=can('codes')?await rpc('admin_promo_list',{p_admin:ADM_PASS}).catch(()=>null):null;if(pz&&pz.ok)promos=pz.promos||[];
  const pu=can('codes')?await rpc('admin_promo_users',{p_admin:ADM_PASS}).catch(()=>null):null;if(pu&&pu.ok)pmUsers=pu.users||[];
+ const tq=can('codes')?await rpc('admin_trial_requests',{p_admin:ADM_PASS}).catch(()=>null):null;if(tq&&tq.ok)trReqs=tq.requests||[];
  if(q&&q.__x)reqErr='sql';else if(q&&q.ok){reqs=q.requests||[];reqErr=''}
  loadPay();if(own&&z&&z.ok)saList=z.subs||[];if(r&&r.ok===false&&r.err==='off'){stfOut('off');return r}if(r&&r.ok){delSubs=r.subs.filter(x=>x.deleted_at).map(x=>Object.assign(subToU(x),{delAt:x.deleted_at,by:x.processed_by||''}));A.users=r.subs.filter(x=>!x.deleted_at).map(x=>Object.assign(subToU(x),{act:x.activated_at,seen:x.last_seen,dlv:!!x.delivered,src:x.source||'manual',by:x.processed_by||''}));try{lsSet(AK,JSON.stringify(A))}catch(e){}}return r}
 async function adminSync(){if(!ADM_PASS)return;
@@ -938,12 +939,14 @@ async function syncCat(){const x=who();if(!x||x.admin)return;
   if(r&&r.ok){const s0=catSig(),sb=r.sub;if(sb&&sb.expires_at){x.exp=Date.parse(sb.expires_at);x.name=sb.name||x.name}const ov=cat2ov(r);if(ov){applyOv(ov);saveA();if(catSig()!==s0&&!open)render()}else saveA()}
   else if(r&&r.err&&r.err!=='invalid'){loginMsg=ERRM[r.err]||NA;A.sess=null;saveA();render()}}
  catch(e){}}
-async function doTrial(){if(admBusy)return;const e=$('#l-te'),i=$('#l-tph'),ph=((i||{}).value||'').replace(/[^0-9]/g,'');
+function trialPend(){return lsGet('mq_trial_pend')==='1'}
+function trialUi(){const p=trialPend(),w=$('#l-tphw'),n=$('#l-tn'),b=document.querySelector('button[data-act=trialgo]');if(w)w.style.display=p?'none':'';if(n)n.textContent=p?'طلبك عند الأدمن. بعد موافقته اضغط «تحقق من الموافقة» لتبدأ التجربة.':'يومان مجاناً لتجربة الموقع كاملاً. لكل رقم تجربة واحدة فقط، وتُفعَّل بموافقة الأدمن.';if(b)b.textContent=p?'تحقق من الموافقة':'إرسال الطلب'}
+async function doTrial(){if(admBusy)return;const e=$('#l-te'),i=$('#l-tph'),pend=trialPend(),ph=pend?'':((i||{}).value||'').replace(/[^0-9]/g,'');
  e.style.color='var(--rd)';
- if(ph.length<8||ph.length>15){e.textContent=ERRM.bad_phone;return}
- admBusy=true;const bt=document.querySelector('button[data-act=trialgo]');if(bt)bt.textContent='جارٍ التفعيل…';
+ if(!pend&&(ph.length<8||ph.length>15)){e.textContent=ERRM.bad_phone;return}
+ admBusy=true;const bt=document.querySelector('button[data-act=trialgo]');if(bt)bt.textContent='جارٍ الإرسال…';
  try{await studentLogin([TRIAL_CODE],ph,true)}
- finally{admBusy=false;const b2=document.querySelector('button[data-act=trialgo]');if(b2)b2.textContent='ابدأ التجربة'}}
+ finally{admBusy=false;trialUi()}}
 function askPhone(){const e=$('#l-e');
  if(!$('#l-ph')){const lb=document.createElement('label');lb.className='f';lb.id='l-phw';
   lb.innerHTML='رقم واتساب لتفعيل التجربة<input id="l-ph" inputmode="tel" autocomplete="off" spellcheck="false" placeholder="مثال: 777123456" style="direction:ltr;text-align:center;letter-spacing:1px">';
@@ -954,7 +957,8 @@ async function studentLogin(cands,phArg,isTrial){const e=$(isTrial?'#l-te':'#l-e
  const ph=(phArg!=null?String(phArg):(($('#l-ph')||{}).value||'')).trim();
  for(const c of cands.slice(0,6)){try{const a={p_code:c,p_device:dv};if(ph)a.p_phone=ph;const q=await rpc('activate_code',a);if(q&&q.ok){r=q;code=c;break}if(q&&q.err==='need_phone'){needPh=true;continue}if(q&&q.err&&(!err||err==='not_found'||err==='invalid'))err=q.err}catch(x){e.textContent=NETM;return}}
  if(!r&&needPh){askPhone();return}
- if(!r){e.style.color='var(--rd)';e.textContent=(isTrial&&TRM[err])||ERRM[err]||ERRM.not_found;return}
+ if(!r){if(err==='trial_pending'){lsSet('mq_trial_pend','1');if(isTrial)trialUi()}e.style.color=err==='trial_pending'?'var(--g2)':'var(--rd)';e.textContent=(isTrial&&TRM[err])||ERRM[err]||ERRM.not_found;return}
+ if(trialPend())lsSet('mq_trial_pend','0');
  const u=mkU({id:r.id,name:r.name,phone:r.phone,user:code,pass:code,active:true,dev:dv,devAt:Date.now(),exp:Date.parse(r.expires_at),months:r.months,mig:true});
  A.users=[u];A.sess=u.user;loginMsg='';saveA();
  try{const k=await rpc('get_catalog',{p_code:code,p_device:dv});if(k&&k.ok){const ov=cat2ov(k);if(ov)applyOv(ov)}}catch(x){}
@@ -1005,12 +1009,12 @@ function pLogin(){return `<div class="lgw"><div class="lgc"><svg class="bowl" vi
  <div class="err" id="l-e"></div><button class="full" data-act="login">دخول</button>
   <button type="button" class="s full" data-act="trialopen" style="margin-top:10px;border-color:#BF9B58;color:#6B5420;font-weight:800">جرّب مجاناً لمدة يومين</button>
   <div id="l-trial" style="display:none;margin-top:10px;padding:14px;border:1px solid #E6DCC3;border-radius:18px;background:#FBF6E6">
-   <label class="f" style="margin-bottom:8px">رقم واتساب لتفعيل التجربة<input id="l-tph" inputmode="tel" autocomplete="off" spellcheck="false" placeholder="مثال: 777123456" style="direction:ltr;text-align:center;letter-spacing:1px"></label>
-   <div style="font-size:12.5px;color:var(--mu);margin:0 0 8px;text-align:center">يومان مجاناً لتجربة الموقع كاملاً. لكل رقم تجربة واحدة فقط.</div>
-   <div class="err" id="l-te"></div><button type="button" class="full" data-act="trialgo">ابدأ التجربة</button></div>
+   <label class="f" id="l-tphw" style="margin-bottom:8px;${trialPend()?'display:none':''}">رقم واتساب لتفعيل التجربة<input id="l-tph" inputmode="tel" autocomplete="off" spellcheck="false" placeholder="مثال: 777123456" style="direction:ltr;text-align:center;letter-spacing:1px"></label>
+   <div id="l-tn" style="font-size:12.5px;color:var(--mu);margin:0 0 8px;text-align:center">${trialPend()?'طلبك عند الأدمن. بعد موافقته اضغط «تحقق من الموافقة» لتبدأ التجربة.':'يومان مجاناً لتجربة الموقع كاملاً. لكل رقم تجربة واحدة فقط، وتُفعَّل بموافقة الأدمن.'}</div>
+   <div class="err" id="l-te"></div><button type="button" class="full" data-act="trialgo">${trialPend()?'تحقق من الموافقة':'إرسال الطلب'}</button></div>
   <button class="s full" data-act="subopen" style="margin-top:10px">💳 اشتراك جديد</button>
  <details style="margin-top:12px;text-align:right;color:var(--mu);font-size:14px"><summary>تفعيل الحساب بكود الاشتراك</summary><textarea id="l-c" placeholder="الصقي كود التفعيل الخاص بكِ هنا..." style="direction:ltr;font-size:12px"></textarea><button class="s full" data-act="impc">تفعيل الحساب</button></details>
- <div class="tg">غذاؤك محسوب، واختياراتك أذكى</div><div style="text-align:center;font-size:11px;color:var(--mu);opacity:.7;margin-top:6px">الإصدار 65 · 15 ديسمبر</div><div class="stl"><button type="button" class="alk" data-act="stfopen">🛡️ دخول المشرفين</button></div></div></div>`}
+ <div class="tg">غذاؤك محسوب، واختياراتك أذكى</div><div style="text-align:center;font-size:11px;color:var(--mu);opacity:.7;margin-top:6px">الإصدار 67 · 15 ديسمبر</div><div class="stl"><button type="button" class="alk" data-act="stfopen">🛡️ دخول المشرفين</button></div></div></div>`}
 function pStaff(){const sv=(pLogin().match(/<svg class="bowl"[\s\S]*?<\/svg>/)||[''])[0];
  return `<div class="lgw"><div class="lgc">${sv}<div class="bw">مِقدار</div><div class="rule"><i></i><span>MIQDAR</span><i></i></div>
  <h1 class="lt">دخول المشرفين</h1><p class="ls2">للمشرف العام والمشرفين المساعدين فقط</p>
@@ -1124,7 +1128,7 @@ function adCard(){return `\u0001set\u0002<div class="card"><h2>بطاقة إعل
 
 /* ===== الاشتراك: طلب من الطالب/ة + طلبات/أكواد/إعدادات في لوحة المشرف ===== */
 const DEF_JEEB='8018706',DEF_WA='779500107';
-let reqs=[],reqErr='',payInfo=null,bkN=25,bkM=2,promos=[],pmF=null,pmErr='',pmUsers=[],pmUOpen=false;
+let reqs=[],reqErr='',payInfo=null,bkN=25,bkM=2,promos=[],pmF=null,pmErr='',pmUsers=[],pmUOpen=false,trReqs=[];
 const jNum=()=>((payInfo&&payInfo.jeeb_number)||'').trim()||DEF_JEEB;
 const waNum=()=>String((payInfo&&payInfo.admin_wa)||'').replace(/[^0-9]/g,'')||DEF_WA;
 const waAdmin=()=>window.open(waLink('مرحباً، أريد الاشتراك في تطبيق مِقدار',waNum().length>=10&&waNum()[0]!=='0'?waNum():'967'+waNum().replace(/^0+/,'')),'_blank');
@@ -1278,8 +1282,12 @@ function pmMsg(p){return 'مرحباً 🌿\nعرض خاص من تطبيق مِ�
 function pmState(p){if(!p.active)return['موقوف','nw'];if(p.starts_at&&Date.parse(p.starts_at)>Date.now())return['لم يبدأ بعد','nw'];if(p.until_at&&Date.parse(p.until_at)<=Date.now())return['انتهى الوقت','nw'];if(p.max_uses&&p.used>=p.max_uses)return['اكتمل العدد','nw'];return['يعمل ✓','dl']}
 function pmRead(){if(!pmF||!$('#pm-c'))return;pmF.code=cl($('#pm-c').value).replace(/[^A-Za-z0-9]/g,'').toUpperCase();pmF.label=cl($('#pm-l').value);pmF.days=Math.max(1,Math.min(365,Math.round(+$('#pm-d').value)||pmF.days||7));const m=Math.round(+$('#pm-x').value);pmF.max=m>0?m:0;pmF.until=$('#pm-u').value||'';pmF.from=($('#pm-f')||{}).value||'';pmF.active=$('#pm-a').value==='1'}
 function pmuMsg(live){return live?'مرحباً، معك مِقدار | MIQDAR. تجربتك المجانية في الموقع جارية حالياً. إذا احتجت أي مساعدة في الاستخدام فاكتب لنا هنا.':'مرحباً، معك مِقدار | MIQDAR. انتهت تجربتك المجانية في الموقع، ويسعدنا أن تكمل معنا بالاشتراك. اكتب لنا هنا لنرسل لك التفاصيل.'}
+function pmrMsg(ap){return ap?'مرحباً، معك مِقدار | MIQDAR. تمت الموافقة على تجربتك المجانية. افتح الموقع واضغط «جرّب مجاناً لمدة يومين» ثم «تحقق من الموافقة»، وتبدأ مدة اليومين من لحظة دخولك.':'مرحباً، معك مِقدار | MIQDAR. وصلنا طلب التجربة المجانية من هذا الرقم. هل أنت من أرسل الطلب؟ اكتب نعم ونفعّل لك التجربة.'}
+function pmReqHtml(){if(!trReqs.length)return '';
+ return `<div style="margin-top:12px;border-top:1px solid var(--bd);padding-top:12px"><div style="font-weight:800;margin-bottom:6px">طلبات التجربة (${trReqs.length})</div>`+trReqs.map(q=>{const ap=q.status==='approved';
+  return `<div class="fi" style="padding:10px 0;align-items:flex-start"><div><span class="codev" style="direction:ltr;display:inline-block">${esc(q.phone)}</span> <span class="bd ${ap?'dl':'nw'}">${ap?'موافَق، بانتظار دخوله':'بانتظار الموافقة'}</span><div class="mm"><span>وصل: <b>${pmDateS(q.created_at)}</b></span></div></div><div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="s xs2" data-act="pmrwa" data-id="${q.id}">واتساب</button>${ap?'':`<button class="xs2" data-act="pmrok" data-id="${q.id}">موافقة</button><button class="s xs2" data-act="pmrno" data-id="${q.id}">رفض</button>`}</div></div>`}).join('')+'</div>'}
 function pmUsersHtml(){const n=pmUsers.length;
- let h=`<div style="margin-top:12px;border-top:1px solid var(--bd);padding-top:12px"><button class="s full" data-act="pmusr">${pmUOpen?'إخفاء المجرّبين':'المجرّبون ('+n+')'}</button>`;
+ let h=pmReqHtml()+`<div style="margin-top:12px;border-top:1px solid var(--bd);padding-top:12px"><button class="s full" data-act="pmusr">${pmUOpen?'إخفاء المجرّبين':'المجرّبون ('+n+')'}</button>`;
  if(pmUOpen){
   if(!n)h+='<div style="color:var(--mu);text-align:center;padding:10px;font-size:13px">لا يوجد مجرّبون بعد.</div>';
   else h+=`<div style="margin:8px 0"><button class="xs2" data-act="pmucp">نسخ كل الأرقام</button></div>`+pmUsers.map(u=>{
@@ -1373,6 +1381,9 @@ function subAct(b){const a=b.dataset.act,id=b.dataset.id,u=id?A.users.find(x=>x.
  if(a==='pmcancel'){pmF=null;pmErr='';rr();return true}
  if(a==='pmd'){pmRead();pmF.days=+b.dataset.v;rr();return true}
  if(a==='pmed'){const p=promos.find(z=>z.id===id);if(p){pmF={id:p.id,code:p.code,label:p.label||'',days:p.days,max:p.max_uses||0,until:pmDate(p.until_at),from:pmDateS(p.starts_at),active:p.active};pmErr='';rr()}return true}
+ if(a==='pmrwa'){const q=trReqs.find(z=>z.id===id);if(q){if(!waNorm(q.phone))toast('الرقم غير صالح للواتساب',3000,1);else window.open(waLink(pmrMsg(q.status==='approved'),q.phone),'_blank')}return true}
+ if(a==='pmrok'){admAct(()=>rpc('admin_trial_decide',{p_admin:ADM_PASS,p_id:id,p_approve:true}));return true}
+ if(a==='pmrno'){arm(b,()=>admAct(()=>rpc('admin_trial_decide',{p_admin:ADM_PASS,p_id:id,p_approve:false})));return true}
  if(a==='pmusr'){pmUOpen=!pmUOpen;rr();return true}
  if(a==='pmucp'){const t=pmUsers.map(u=>u.phone).filter(Boolean).join('\n');copyTxt(t).then(ok=>toast(ok?'تم نسخ الأرقام ✓':'تعذّر النسخ'));return true}
  if(a==='pmuwa'){const u=pmUsers.find(z=>z.id===id);if(u){if(!waNorm(u.phone))toast('الرقم غير صالح للواتساب',3000,1);else window.open(waLink(pmuMsg(u.expires_at&&Date.parse(u.expires_at)>Date.now()),u.phone),'_blank')}return true}
@@ -2573,7 +2584,7 @@ function render(){
  const me=who();$('#nav').classList.toggle('hide',!me);
  const wmEl=$('#wm');wmEl.classList.toggle('hide',!me);
  if(!me){const st=A.sess;if(st){A.sess=null;saveA()}$('#app').className='enter';$('#app').innerHTML=stfMode?pStaff():pLogin();if(st||loginMsg){const e=$('#l-e');e.style.color='var(--rd)';e.textContent=loginMsg||('انتهت الجلسة. '+NA)}return}
- wmEl.textContent=wm(me)+'  ·  v65';
+ wmEl.textContent=wm(me)+'  ·  v67';
  if(page==='adm'&&!me.admin)page='home';
  const stf=!!(me.admin&&me.sub),sp=stf?staffPages():[];if(stf&&!sp.includes(page)){page=sp[0];open=null;editing=false}
  $('#nav').classList.toggle('hide',stf);
