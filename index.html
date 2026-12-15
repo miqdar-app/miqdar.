@@ -684,12 +684,7 @@ button[disabled]{opacity:.45;pointer-events:none}
 #prt .smm{font-size:9.5px;color:#5B6657;font-weight:600}#prt .smm b{color:#1F2A24}#prt .smm i{font-style:normal;float:left;color:#8A9186;font-weight:800}
 #prt .smi{margin-top:3px;font-size:9px;color:#7A8573;line-height:1.5}
 #prt .dvn{margin-top:7px;font-size:9.5px;color:#8E7442;font-weight:700}#prt .nxt{margin-top:8px;font-size:9.5px;color:#8E7442;font-weight:700}}
-.kz-ph b{font-weight:800}.prc .gch{margin:6px 0}.prc input[type=file]{padding:8px;font-size:13px}
-/* v60: تثبيت الشاشة عند الكتابة — منع تكبير iOS التلقائي وحجز مساحة الكيبورد وإخفاء شريط التنقل أثناء الكتابة */
-@media (max-width:900px){input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=button]):not([type=submit]),select,textarea{font-size:16px!important}}
-body.kbf #nav{display:none!important}
-body.kb::after{content:'';display:block;height:45vh;pointer-events:none}
-</style>
+.kz-ph b{font-weight:800}.prc .gch{margin:6px 0}.prc input[type=file]{padding:8px;font-size:13px}</style>
 <!-- ===== مساعد مِقدار (Botpress Webchat) — إضافة معزولة، لا تلمس أي دالة في التطبيق ===== -->
 <script src="https://cdn.botpress.cloud/webchat/v3.7/inject.js"></script>
 <script src="https://files.bpcontent.cloud/2026/12/15/06/20261215062832-RLTBJ6U3.js" defer></script>
@@ -1967,7 +1962,7 @@ const cGoal=c=>c.wt<c.w0?['إنقاص وزن','']:c.wt>c.w0?['زيادة وزن'
 const sg=(v,u,d)=>'<span dir="ltr">'+(v>0?'+':v<0?'−':'')+Math.abs(+(+v).toFixed(d==null?1:d))+'</span> '+u;
 function cPlan(c,w,used){
  w=+w||c.w0;used=used==null?c.fu.length:used;
- const cg=c.wt<c.w0?'loss':c.wt>c.w0?'gain':'keep',t=targets({sex:c.sex,a:c.a,w,h:c.h,pal:c.pal,goal:cg}),rem=+(c.wt-w).toFixed(2),ml=Math.max(1,c.months-used),pm=rem/ml,pw=pm/4.345,adj=pm*7700/30;
+ const t=targets({sex:c.sex,a:c.a,w,h:c.h,pal:c.pal,goal:'keep'}),rem=+(c.wt-w).toFixed(2),ml=Math.max(1,c.months-used),pm=rem/ml,pw=pm/4.345,adj=pm*7700/30;
  let k=t.tdee+adj,note='';
  if(k<1200){k=1200;note='وُضع الحد الأدنى 1200 سعرة؛ المعدل المطلوب أسرع من الآمن، يُنصح بتمديد المدة.'}
  else if(Math.abs(pw)>1)note='المعدل الأسبوعي أعلى من 1 كجم؛ يُنصح بتمديد المدة لتغيير آمن ومستدام.';
@@ -2538,7 +2533,7 @@ function render(){
  const me=who();$('#nav').classList.toggle('hide',!me);
  const wmEl=$('#wm');wmEl.classList.toggle('hide',!me);
  if(!me){const st=A.sess;if(st){A.sess=null;saveA()}$('#app').className='enter';$('#app').innerHTML=stfMode?pStaff():pLogin();if(st||loginMsg){const e=$('#l-e');e.style.color='var(--rd)';e.textContent=loginMsg||('انتهت الجلسة. '+NA)}return}
- wmEl.textContent=wm(me)+'  ·  v60';
+ wmEl.textContent=wm(me)+'  ·  v59';
  if(page==='adm'&&!me.admin)page='home';
  const stf=!!(me.admin&&me.sub),sp=stf?staffPages():[];if(stf&&!sp.includes(page)){page=sp[0];open=null;editing=false}
  $('#nav').classList.toggle('hide',stf);
@@ -2879,21 +2874,6 @@ box.addEventListener('click',e=>{
  inp.value=build(o);pkSync();close()});
 inp.addEventListener('input',()=>pkSync());
 const dl=document.getElementById('dlg');if(dl)dl.addEventListener('close',close);
-})();
-</script>
-<script>
-/* v60: وضع الكيبورد — لا يغيّر أي حساب. kbf = أثناء التركيز على خانة كتابة (يخفي شريط التنقل)، kb = حجز مساحة أسفل الصفحة حتى لا تقفز الشاشة */
-(function(){var t=null,B=document.body;
-function isF(e){return !!e&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!/^(checkbox|radio|button|submit|file|range|color)$/i.test(e.type||'')}
-function off(){if(isF(document.activeElement))return;B.classList.remove('kbf');
- if(!B.classList.contains('kb'))return;
- var pad=Math.round(innerHeight*.45),max=document.documentElement.scrollHeight-pad-innerHeight;
- if(scrollY<=max+1)B.classList.remove('kb')}
-document.addEventListener('focusin',function(e){if(isF(e.target)){clearTimeout(t);B.classList.add('kb');B.classList.add('kbf')}});
-document.addEventListener('focusout',function(){clearTimeout(t);t=setTimeout(off,250)});
-document.addEventListener('click',function(e){if(!B.classList.contains('kb')||isF(e.target))return;clearTimeout(t);t=setTimeout(off,300)},true);
-addEventListener('scroll',function(){if(B.classList.contains('kb')&&!isF(document.activeElement)){clearTimeout(t);t=setTimeout(off,200)}},{passive:true});
-try{var r0=window.render;if(typeof r0==='function'){window.render=function(){var o=r0.apply(this,arguments);if(!isF(document.activeElement)){B.classList.remove('kbf');B.classList.remove('kb')}return o}}}catch(e){}
 })();
 </script>
 <script>
