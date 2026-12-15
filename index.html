@@ -2989,7 +2989,10 @@ function free(){var q=sr.value.trim();if(!q||busy)return;var ts=toks(q),ix=filt(
  var best=ix.length&&ts.length?score(QA[ix[0]],ts):0;
  reply(function(){
   if(ix.length&&best>=Math.max(1,ts.length*.6)&&(ix.length===1||best>score(QA[ix[1]],ts))){say(QA[ix[0]].a,'b');return}
+  var DOM=['اشترك','كود','دخول','تسجيل','جهاز','حساب','سعر','حصص','حصه','حصت','وجب','طباع','pdf','بديل','بدائل','اطعم','طعام','اكل','وزن','طول','عمر','نشاط','هدف','انقاص','نزول','زياد','ثبات','ماء','بروتين','كارب','دهون','سعر','حاله','حالات','خطه','خطط','جدول','ادمن','اداره','واتس','جيب','تحويل','تجديد','انتها','موقع','تطبيق','مقدار','bmi','tdee','bmr','سعرات','كالوري','عميل','مريض','تنزيل','تثبيت','شاشه','لوحه','تحكم','قائمه','ثيم','وضع','مفضل','حفظ','مشكل','لا يعمل','ما يفتح'];
+  var inDom=false,tk=nz(q).split(' ');outer:for(var i2=0;i2<tk.length;i2++){var t0=tk[i2],vs=[t0,t0.replace(/^(وال|بال|لل|كال|فال|ال)/,''),t0.replace(/^[وبلكف]/,'')];for(var a2=0;a2<vs.length;a2++){for(var k=0;k<DOM.length;k++){if(vs[a2].indexOf(DOM[k])===0){inDom=true;break outer}}}}
   var adm='للمساعدة تواصل مع الإدارة عبر زر «للمساعدة: التواصل مع الأدمن عبر واتساب» في نافذة «اشتراك جديد».';
+  if(!inDom){say('أنا مساعد مِقدار، أساعدك في استخدام التطبيق فقط: الاشتراك والكود وحساب السعرات والحصص والوجبات والطباعة. لا أستطيع الإجابة عن غير ذلك. '+adm,'b');return}
   var bp=window.botpress;
   if(bp&&typeof bp.open==='function'&&typeof bp.sendMessage==='function'){
    var m=say('لا يوجد جواب جاهز لهذا السؤال. يمكنك سؤال المساعد الذكي (يُرسل سؤالك إلى مزوّد الخدمة وقد يُحفظ لديه، فلا تكتب فيه بيانات شخصية). أو '+adm,'b');
@@ -3029,7 +3032,6 @@ try{var r0=window.render;if(typeof r0==='function'){window.render=function(){var
 sync();addEventListener('resize',pos);addEventListener('orientationchange',pos);setTimeout(pos,800);
 })();
 </script>
-
 <script>
 /* مساعد مِقدار (Botpress): ضبط موضع الزر فوق شريط التنقل وإخفاؤه في الإدارة/وضع المشرفين.
    لا يعدّل أي دالة؛ يغلّف render بنداء الأصلية ثم يفحص الحالة فقط. */
