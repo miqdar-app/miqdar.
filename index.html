@@ -921,6 +921,7 @@ function trashCard(){const L=delSubs.slice().sort((a,b)=>Date.parse(b.delAt)-Dat
  ${delOpen?(L.length?`<div class="qres" style="margin-top:8px"><small>الاشتراك المحذوف يبقى هنا بكل بياناته وحالات صاحبه، ويمكنك استرجاعه بضغطة. «حذف نهائي» لا رجعة فيه.</small></div>`+L.map(u=>`<div class="fi" style="display:block;padding:10px 0;border-top:1px solid var(--bd)"><div><b>${esc(u.name||'بدون اسم')}</b> <span class="codev">${esc(u.pass)}</span></div><small style="color:var(--mu)">${esc(u.phone||'')}${u.phone?' • ':''}حُذف ${fdate(u.delAt)}${u.by?' • بواسطة: '+esc(u.by):''}</small><div style="display:flex;gap:6px;margin-top:8px"><button class="s xs2" data-act="subrest" data-id="${u.id}">استرجاع</button><button class="r xs2" data-act="subpurge" data-id="${u.id}">حذف نهائي</button></div></div>`).join(''):'<div class="mh" style="margin-top:8px">لا توجد اشتراكات محذوفة.</div>'):''}</div>`}
 async function admRefresh(){const own=isOwner(),[r,q,z]=await Promise.all([rpc('admin_list_subs',{p_admin:ADM_PASS}),rpc('admin_list_requests',{p_admin:ADM_PASS}).catch(()=>({__x:1})),own?rpc('admin_sub_list',{p_admin:ADM_PASS}).catch(()=>null):Promise.resolve(null)]);
  const pz=can('codes')?await rpc('admin_promo_list',{p_admin:ADM_PASS}).catch(()=>null):null;if(pz&&pz.ok)promos=pz.promos||[];
+ const pu=can('codes')?await rpc('admin_promo_users',{p_admin:ADM_PASS}).catch(()=>null):null;if(pu&&pu.ok)pmUsers=pu.users||[];
  if(q&&q.__x)reqErr='sql';else if(q&&q.ok){reqs=q.requests||[];reqErr=''}
  loadPay();if(own&&z&&z.ok)saList=z.subs||[];if(r&&r.ok===false&&r.err==='off'){stfOut('off');return r}if(r&&r.ok){delSubs=r.subs.filter(x=>x.deleted_at).map(x=>Object.assign(subToU(x),{delAt:x.deleted_at,by:x.processed_by||''}));A.users=r.subs.filter(x=>!x.deleted_at).map(x=>Object.assign(subToU(x),{act:x.activated_at,seen:x.last_seen,dlv:!!x.delivered,src:x.source||'manual',by:x.processed_by||''}));try{lsSet(AK,JSON.stringify(A))}catch(e){}}return r}
 async function adminSync(){if(!ADM_PASS)return;
@@ -1009,7 +1010,7 @@ function pLogin(){return `<div class="lgw"><div class="lgc"><svg class="bowl" vi
    <div class="err" id="l-te"></div><button type="button" class="full" data-act="trialgo">ابدأ التجربة</button></div>
   <button class="s full" data-act="subopen" style="margin-top:10px">💳 اشتراك جديد</button>
  <details style="margin-top:12px;text-align:right;color:var(--mu);font-size:14px"><summary>تفعيل الحساب بكود الاشتراك</summary><textarea id="l-c" placeholder="الصقي كود التفعيل الخاص بكِ هنا..." style="direction:ltr;font-size:12px"></textarea><button class="s full" data-act="impc">تفعيل الحساب</button></details>
- <div class="tg">غذاؤك محسوب، واختياراتك أذكى</div><div style="text-align:center;font-size:11px;color:var(--mu);opacity:.7;margin-top:6px">الإصدار 64 · 15 ديسمبر</div><div class="stl"><button type="button" class="alk" data-act="stfopen">🛡️ دخول المشرفين</button></div></div></div>`}
+ <div class="tg">غذاؤك محسوب، واختياراتك أذكى</div><div style="text-align:center;font-size:11px;color:var(--mu);opacity:.7;margin-top:6px">الإصدار 65 · 15 ديسمبر</div><div class="stl"><button type="button" class="alk" data-act="stfopen">🛡️ دخول المشرفين</button></div></div></div>`}
 function pStaff(){const sv=(pLogin().match(/<svg class="bowl"[\s\S]*?<\/svg>/)||[''])[0];
  return `<div class="lgw"><div class="lgc">${sv}<div class="bw">مِقدار</div><div class="rule"><i></i><span>MIQDAR</span><i></i></div>
  <h1 class="lt">دخول المشرفين</h1><p class="ls2">للمشرف العام والمشرفين المساعدين فقط</p>
@@ -1123,7 +1124,7 @@ function adCard(){return `\u0001set\u0002<div class="card"><h2>بطاقة إعل
 
 /* ===== الاشتراك: طلب من الطالب/ة + طلبات/أكواد/إعدادات في لوحة المشرف ===== */
 const DEF_JEEB='8018706',DEF_WA='779500107';
-let reqs=[],reqErr='',payInfo=null,bkN=25,bkM=2,promos=[],pmF=null,pmErr='';
+let reqs=[],reqErr='',payInfo=null,bkN=25,bkM=2,promos=[],pmF=null,pmErr='',pmUsers=[],pmUOpen=false;
 const jNum=()=>((payInfo&&payInfo.jeeb_number)||'').trim()||DEF_JEEB;
 const waNum=()=>String((payInfo&&payInfo.admin_wa)||'').replace(/[^0-9]/g,'')||DEF_WA;
 const waAdmin=()=>window.open(waLink('مرحباً، أريد الاشتراك في تطبيق مِقدار',waNum().length>=10&&waNum()[0]!=='0'?waNum():'967'+waNum().replace(/^0+/,'')),'_blank');
@@ -1276,6 +1277,16 @@ function pmDate(t){if(!t)return '';const d=new Date(t);d.setDate(d.getDate()-1);
 function pmMsg(p){return 'مرحباً 🌿\nعرض خاص من تطبيق مِقدار | MIQDAR 🎁\n\n🔑 كود العرض: '+p.code+'\n⏳ مدة الاستخدام: '+p.days+(p.days===1?' يوم':p.days<=10?' أيام':' يوماً')+' مجاناً (تبدأ من لحظة أول دخول)'+(p.starts_at?'\n📅 يبدأ العرض من: '+pmDateS(p.starts_at):'')+(p.until_at?'\n📅 العرض متاح حتى: '+pmDate(p.until_at):'')+'\n\nطريقة التفعيل:\n1) افتحي الرابط: '+appUrl()+'\n2) اكتبي الكود في خانة «كود الاشتراك / كلمة المرور» ثم اضغطي «دخول».\n\n⚠️ الكود يعمل على جهاز واحد لكل شخص، والعرض لعدد محدود.'}
 function pmState(p){if(!p.active)return['موقوف','nw'];if(p.starts_at&&Date.parse(p.starts_at)>Date.now())return['لم يبدأ بعد','nw'];if(p.until_at&&Date.parse(p.until_at)<=Date.now())return['انتهى الوقت','nw'];if(p.max_uses&&p.used>=p.max_uses)return['اكتمل العدد','nw'];return['يعمل ✓','dl']}
 function pmRead(){if(!pmF||!$('#pm-c'))return;pmF.code=cl($('#pm-c').value).replace(/[^A-Za-z0-9]/g,'').toUpperCase();pmF.label=cl($('#pm-l').value);pmF.days=Math.max(1,Math.min(365,Math.round(+$('#pm-d').value)||pmF.days||7));const m=Math.round(+$('#pm-x').value);pmF.max=m>0?m:0;pmF.until=$('#pm-u').value||'';pmF.from=($('#pm-f')||{}).value||'';pmF.active=$('#pm-a').value==='1'}
+function pmuMsg(live){return live?'مرحباً، معك مِقدار | MIQDAR. تجربتك المجانية في الموقع جارية حالياً. إذا احتجت أي مساعدة في الاستخدام فاكتب لنا هنا.':'مرحباً، معك مِقدار | MIQDAR. انتهت تجربتك المجانية في الموقع، ويسعدنا أن تكمل معنا بالاشتراك. اكتب لنا هنا لنرسل لك التفاصيل.'}
+function pmUsersHtml(){const n=pmUsers.length;
+ let h=`<div style="margin-top:12px;border-top:1px solid var(--bd);padding-top:12px"><button class="s full" data-act="pmusr">${pmUOpen?'إخفاء المجرّبين':'المجرّبون ('+n+')'}</button>`;
+ if(pmUOpen){
+  if(!n)h+='<div style="color:var(--mu);text-align:center;padding:10px;font-size:13px">لا يوجد مجرّبون بعد.</div>';
+  else h+=`<div style="margin:8px 0"><button class="xs2" data-act="pmucp">نسخ كل الأرقام</button></div>`+pmUsers.map(u=>{
+   const ex=u.expires_at?Date.parse(u.expires_at):0,live=ex>Date.now(),left=live?Math.max(1,Math.ceil((ex-Date.now())/36e5)):0;
+   const lt=left>=24?Math.floor(left/24)+' يوم':left+' ساعة';
+   return `<div class="fi" style="padding:10px 0;align-items:flex-start"><div><span class="codev" style="direction:ltr;display:inline-block">${esc(u.phone||'بلا رقم')}</span> <span class="bd ${live?'dl':'nw'}">${live?'جارية':'منتهية'}</span><div class="mm"><span>بدأت: <b>${pmDateS(u.started_at)}</b></span><span>${live?'تنتهي بعد: <b>'+lt+'</b>':'انتهت: <b>'+pmDateS(u.expires_at)+'</b>'}</span></div></div><div style="display:flex;gap:4px"><button class="s xs2" data-act="pmuwa" data-id="${u.id}">واتساب</button></div></div>`}).join('')}
+ return h+'</div>'}
 function pmCard(){
  const row=p=>{const st=pmState(p);return `<div class="fi" style="padding:10px 0;align-items:flex-start"><div><span class="codev">${esc(p.code)}</span> <span class="bd ${st[1]}">${st[0]}</span>${p.label?`<div style="font-weight:700;margin-top:2px">${esc(p.label)}</div>`:''}<div class="mm"><span>المدة: <b>${p.days}</b> يوم</span><span>الدخول: <b>${p.used}</b>${p.max_uses?' / '+p.max_uses:' (بلا حد)'}</span><span>ما زال يعمل: <b>${p.live}</b></span>${p.starts_at?`<span>يبدأ: <b>${pmDateS(p.starts_at)}</b></span>`:''}${p.until_at?`<span>آخر يوم: <b>${pmDate(p.until_at)}</b></span>`:''}</div></div>
   <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end"><button class="xs2" data-act="pmcp" data-id="${p.id}">نسخ</button><button class="s xs2" data-act="pmwa" data-id="${p.id}">واتساب</button><button class="s xs2" data-act="pmed" data-id="${p.id}">تعديل</button><button class="s xs2" data-act="pmtg" data-id="${p.id}">${p.active?'إيقاف':'تشغيل'}</button><button class="r xs2" data-act="pmdel" data-id="${p.id}">حذف</button></div></div>`};
@@ -1292,7 +1303,7 @@ function pmCard(){
   <div style="display:flex;gap:6px"><button class="full" data-act="pmsave">حفظ</button><button class="s full" data-act="pmcancel">إلغاء</button></div></div>`:'';
  return `<div class="card"><h2>🎁 كود عروض (يدخل به أكثر من شخص)</h2><div class="qres"><small>انشري كوداً واحداً فقط. كل شخص يدخل به على جهازه فتبدأ مدته المجانية من لحظة دخوله، ولا يعمل قبل يوم البداية ولا بعد نهاية آخر يوم. «إيقاف» أو انتهاء آخر يوم يقفل الكود على الجميع، حتى من دخل سابقاً (يخرجون خلال دقيقة ونصف تقريباً من فتحهم للموقع)، و«تشغيل» يعيد فتحه. عند اكتمال العدد يتوقف الدخول الجديد فقط. «حذف» يحذف الكود ويُنهي وصول كل من دخل به.</small></div>
   ${f}${pmF?'':`<button class="full" data-act="pmnew" style="margin:6px 0">+ إنشاء كود عروض</button>`}
-  ${promos.length?promos.map(row).join(''):'<div style="color:var(--mu);text-align:center;padding:8px">لا توجد عروض بعد.</div>'}</div>`}
+  ${promos.length?promos.map(row).join(''):'<div style="color:var(--mu);text-align:center;padding:8px">لا توجد عروض بعد.</div>'}${pmUsersHtml()}</div>`}
 function admTabs(){const nw=reqs.filter(q=>q.status==='new').length,t=[];
  if(canAny('activate','stats'))t.push(['req','📥 الطلبات'+(nw?' ('+nw+')':'')]);
  if(canAny('activate','codes','stats'))t.push(['subs','👩‍🎓 الاشتراكات']);
@@ -1362,6 +1373,9 @@ function subAct(b){const a=b.dataset.act,id=b.dataset.id,u=id?A.users.find(x=>x.
  if(a==='pmcancel'){pmF=null;pmErr='';rr();return true}
  if(a==='pmd'){pmRead();pmF.days=+b.dataset.v;rr();return true}
  if(a==='pmed'){const p=promos.find(z=>z.id===id);if(p){pmF={id:p.id,code:p.code,label:p.label||'',days:p.days,max:p.max_uses||0,until:pmDate(p.until_at),from:pmDateS(p.starts_at),active:p.active};pmErr='';rr()}return true}
+ if(a==='pmusr'){pmUOpen=!pmUOpen;rr();return true}
+ if(a==='pmucp'){const t=pmUsers.map(u=>u.phone).filter(Boolean).join('\n');copyTxt(t).then(ok=>toast(ok?'تم نسخ الأرقام ✓':'تعذّر النسخ'));return true}
+ if(a==='pmuwa'){const u=pmUsers.find(z=>z.id===id);if(u){if(!waNorm(u.phone))toast('الرقم غير صالح للواتساب',3000,1);else window.open(waLink(pmuMsg(u.expires_at&&Date.parse(u.expires_at)>Date.now()),u.phone),'_blank')}return true}
  if(a==='pmcp'){const p=promos.find(z=>z.id===id);if(p)copyTxt(p.code).then(ok=>toast(ok?'تم نسخ الكود ✓':'تعذّر النسخ'));return true}
  if(a==='pmwa'){const p=promos.find(z=>z.id===id);if(p)window.open(waLink(pmMsg(p),''),'_blank');return true}
  if(a==='pmtg'){const p=promos.find(z=>z.id===id);if(p)admAct(()=>rpc('admin_promo_save',{p_admin:ADM_PASS,p_id:p.id,p_code:p.code,p_label:p.label||'',p_days:p.days,p_max:p.max_uses||0,p_until:p.until_at||null,p_active:!p.active,p_from:p.starts_at||null}));return true}
@@ -2559,7 +2573,7 @@ function render(){
  const me=who();$('#nav').classList.toggle('hide',!me);
  const wmEl=$('#wm');wmEl.classList.toggle('hide',!me);
  if(!me){const st=A.sess;if(st){A.sess=null;saveA()}$('#app').className='enter';$('#app').innerHTML=stfMode?pStaff():pLogin();if(st||loginMsg){const e=$('#l-e');e.style.color='var(--rd)';e.textContent=loginMsg||('انتهت الجلسة. '+NA)}return}
- wmEl.textContent=wm(me)+'  ·  v64';
+ wmEl.textContent=wm(me)+'  ·  v65';
  if(page==='adm'&&!me.admin)page='home';
  const stf=!!(me.admin&&me.sub),sp=stf?staffPages():[];if(stf&&!sp.includes(page)){page=sp[0];open=null;editing=false}
  $('#nav').classList.toggle('hide',stf);
