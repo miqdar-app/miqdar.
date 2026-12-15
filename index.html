@@ -1499,7 +1499,8 @@ function targets(p){
  const pal=p.pal||[0,1.2,1.375,1.55,1.725][p.act],tdee=bmr*pal;
  const k=Math.max(1200,tdee+adjOf(p));
  const pr=p.w*{loss:2,keep:1.6,gain:1.8}[p.goal],fa=k*.25/9,ca=Math.max(0,(k-pr*4-fa*9)/4);
- const m=p.pc||{c:50,p:20,f:30};
+ const m=p.pc||{c:50,p:20,f:30};/* v61: النسب الافتراضية للبالغين ثابتة 50/20/30 (كارب/بروتين/دهون)، والتعديل المحفوظ يغلبها */
+ return{eq,pal,bmr:R(bmr),tdee:R(tdee),k:R(k),pc:m,p:R(k*m.p/400),c:R(k*m.c/400),f:R(k*m.f/900)};
 }
 function ring(lab,req,used){
  const rem=req-used,o=rem<-.5,C=2*Math.PI*34,pc=Math.min(1,used/Math.max(1,req));
